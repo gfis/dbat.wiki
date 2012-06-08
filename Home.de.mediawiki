@@ -81,7 +81,7 @@ Ein JDBC-Treiber für '''[http://www.sqlite.org SQLite3]''' ist voreingestellt. 
 ===Web-Anwendung===
 Das Paket enthält eine Datei ''dbat.war'', die in einen Servlet-Container (Tomcat) geladen werden kann. Im Browser ruft man dann:
  http://localhost:8080/dbat
-Datenbankabfragen und die Präsentation der Ergebnisse werden mit Hilfe sogenannter '''[[Dbat-Spezifikation|Spezifikationsdateien]]''' in XML formuliert. Das XML-Schema enthält u.a. Elemente für:
+Datenbankabfragen und die Präsentation der Ergebnisse werden mit Hilfe sogenannter [[Dbat-Spezifikation.de|Spezifikationsdateien]] in XML formuliert. Das XML-Schema enthält u.a. Elemente für:
 * SELECT-Anweisungen und deren Bestandteile (INSERT/UPDATE/DELETE sind ebenfalls geplant)
 * HTML-Elemente, insbesondere Überschriften und HTML-Formulare mit Eingabefeldern
 * Gestaltung der Spaltenwerte mit 
