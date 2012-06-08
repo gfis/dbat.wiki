@@ -11,7 +11,7 @@ Das Werkzeug kann aufgerufen werden:
 * als Service (SOAP über http)
 SQL-Anweisungen (SELECT, INSERT, DELETE, CREATE usw.) werden direkt hinter dem Aufruf oder gesammelt in einer Steuerdatei angegeben. 
 
-Die Darstellung der Ergebnisse einer SELECT-Anweisung kann in einer Reihe von [[#Ausgabeformate|Ausgabeformaten] erfolgen, darunter:
+Die Darstellung der Ergebnisse einer SELECT-Anweisung kann in einer Reihe von [[#Ausgabeformate|Ausgabeformaten]] erfolgen, darunter:
 * in Tab-getrennter Form (Default, kann in Excel importiert werden)
 * Excel-2003-XML-Format
 * durch Trennzeichen getrennt
@@ -81,7 +81,7 @@ Ein JDBC-Treiber für '''[http://www.sqlite.org SQLite3]''' ist voreingestellt. 
 ===Web-Anwendung===
 Das Paket enthält eine Datei ''dbat.war'', die in einen Servlet-Container (Tomcat) geladen werden kann. Im Browser ruft man dann:
  http://localhost:8080/dbat
-Datenbankabfragen und die Präsentation der Ergebnisse werden mit Hilfe sogenannter [[Dbat-Spezifikation.de|Spezifikationsdateien]] in XML formuliert. Das XML-Schema enthält u.a. Elemente für:
+Datenbankabfragen und die Präsentation der Ergebnisse werden mit Hilfe sogenannter '''[[Spezifikationsdatei.de|Spezifikationsdateien]]''' in XML formuliert. Das XML-Schema enthält u.a. Elemente für:
 * SELECT-Anweisungen und deren Bestandteile (INSERT/UPDATE/DELETE sind ebenfalls geplant)
 * HTML-Elemente, insbesondere Überschriften und HTML-Formulare mit Eingabefeldern
 * Gestaltung der Spaltenwerte mit 
