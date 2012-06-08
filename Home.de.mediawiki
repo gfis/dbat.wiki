@@ -1,0 +1,422 @@
+<!--@(#) $Id: Dbat.wiki 390 2010-03-29 11:12:52Z gfis $ -->
+Das '''D'''aten'''b'''ank-'''A'''nwendungs'''t'''ool '''Dbat''' führt SQL-Anweisungen [[#Aufruf_auf_der_Kommandozeile|auf der Kommandozeile]], in einem [[#Web-Anwendung|Web-Formular]] oder als Service (SOAP via http) aus. Es wurde hauptsächlich für die Verwendung in Batch-Abläufen, Kommando-/Shell-Skripten und ''makefiles'' entwickelt und entspricht entfernt dem SPUFI für DB2 unter z/OS. Dbat ist in Java geschrieben. Mit einem passenden JDBC-Treiber kann auf DB2, Oracle, SyBase, MS-SQL-Server, MySQL, SQLite, ODBC- u.v.a. relationale Datenbanksysteme zugegriffen werden. Auch auf Excel- und Textdateien kann mit SQL zugegriffen werden. 
+
+=== Verwendung ===
+Das Werkzeug kann aufgerufen werden:
+* auf der Kommandozeile
+* in einem ''makefile''
+* einem ant-Skript
+* direkt von Java aus
+* als Servlet in einer Web-Oberfläche
+* als Service (SOAP über http)
+SQL-Anweisungen (SELECT, INSERT, DELETE, CREATE usw.) werden direkt hinter dem Aufruf oder gesammelt in einer Steuerdatei angegeben. 
+
+Die Darstellung der Ergebnisse einer SELECT-Anweisung kann in einer Reihe von [[#Ausgabeformate|Ausgabeformaten] erfolgen, darunter:
+* in Tab-getrennter Form (Default, kann in Excel importiert werden)
+* Excel-2003-XML-Format
+* durch Trennzeichen getrennt
+* als (X)HTML oder XML
+* als SQL-INSERT-Anweisungen
+* mit Feldern fester Länge
+
+=== Aufruf auf der Kommandozeile ===
+Für den Aufruf wird nur die Datei ''dbat.jar'' benötigt, die die Treiber für SQLite3, DB2 und MySql sowie eine Reihe von Voreinstellungen enthält. Treiber für andere Datenbanksysteme können im Java-Classpath angegeben werden. Mit 
+ java dbat.jar -h
+erhält man eine Übersicht über die Optionen und Aktionen des Programms:
+ Dbat V6.827/2011-11-15 - DataBase Application Tool
+ Aufruf:
+   java -jar dbat.jar [-acdfghlnrstvx] (table | "sql" | file | - | parameter ...)
+   java org.teherba.dbat.Dbat "SELECT entry, morph FROM words"
+   -29 table       SELECT * FROM table FETCH FIRST 29 ROWS ONLY
+   -a  column      Zusammenfassung der Werte dieser Spalte pro Gruppe in einer Zeile
+   -c  propfile    Properties-Datei mit Verbindungs- u.a. Parametern
+   -d  table       DDL-Beschreibung (DROP/CREATE TABLE) der Tabelle ausgeben
+   -e  encoding    ISO-8859-1 (default), UTF-8 etc. (2 x fuer Ein-/Ausgabe)
+   -f  inputfile   SQL-Anweisungen in dieser Datei ausfuehren
+   -f  spec.xml    Test einer Web-Spezifikationsdatei (mit Parametern nach -p) 
+   -g  columns     Liste von Spalten fuer einen Gruppenwechsel (mit neuen Ueberschriften)
+   -h              Ausgabe dieses Hilfetexts
+   -i  table       INSERT-Anweisungen fuer "SELECT * FROM table" ausgeben
+   -l  l1,l2,...   Definition der Spalten-Breiten bei -m fix
+   -m  mode        Ausgabe-Modus: tsv (TAB-getrennt, Default), 
+                   csv (c.f. -s), echo, fix (c.f. -l), htm(l), jdbc, spec, sql, trans, xls, xml
+   -n  table       SELECT count(*) FROM table
+   -p  name=val    Parameterwert setzen (wiederholbar)
+   -r  table       Roh-Werte (durch Leerraum getrennt) von STDIN in table INSERTen
+   -s  sep         Trennzeichen(kette) fuer Modus csv
+   -sa sep         Trennzeichen fuer Zusammenfassung mit -a
+   -sp sep         Trennzeichen fuer CREATE PROCEDURE
+   -t  table       Tabellenname (fuer -g)
+   -v              SQL-Anweisungen und Ausfuehrungszeiten ausgeben
+   -x              Keine Spaltenueberschriften und Zeilenanzahl ausgeben
+ Optionen und Aktionen werden von links nach rechts abgearbeitet.
+ SQL-Anweisungen muessen ein Leerzeichen enthalten und in doppelte Anf.zeichen eingeschlossen werden.
+ Dateinamen duerfen keine Leerzeichen enthalten. '-' ist STDIN.
+ Eingebundene JDBC-Treiber:
+   sun.jdbc.odbc.JdbcOdbcDriver 2.1
+   com.mysql.jdbc.Driver 5.1
+   org.sqlite.JDBC 3.6
+ Implementierte Ausgabeformate (-m):
+   html	   HTML
+   xls	   Excel
+   xml	   XML
+   echo	   Echo SQL
+   fix	   Spalten fester Breite
+   csv,tsv Werte mit Trennzeichen
+   sql	   SQL
+   update  SQL-UPDATE
+   jdbc	   SQL mit JDBC-Escapes
+   spec	   Default-Spezifikation
+   taylor  Variablenersetzung
+   trans   XML+XSLT
+   gen	   generate SAX events
+   wiki	   MediaWiki-Text
+
+===SQLite===
+Ein JDBC-Treiber für '''[http://www.sqlite.org SQLite3]''' ist voreingestellt. Dieses einfache relationale Datenbanksystem ist u.a. Bestandteil der SmartPhone-Systeme [http://developer.apple.com/iphone/index.action iPhone] (Apple) und [http://www.android.com Android] (Google u.a.). Damit ist es das weltweit verbreitetste DB-System überhaupt. Es hat folgende Vorteile:
+* keine Konfiguration, keine Netzwerk-Verbindung, keine Server-Authentifizierung
+* Speicherung der Datenbank in einer einzigen, lokalen, plattform-unabhängigen Datei, die umkopiert und gesichert werden kann
+* weitreichender SQL92-Umfang 
+* erstaunliche Geschwindigkeit bei geringem Codeumfang
+===Web-Anwendung===
+Das Paket enthält eine Datei ''dbat.war'', die in einen Servlet-Container (Tomcat) geladen werden kann. Im Browser ruft man dann:
+ http://localhost:8080/dbat
+Datenbankabfragen und die Präsentation der Ergebnisse werden mit Hilfe sogenannter '''[[Dbat-Spezifikation|Spezifikationsdateien]]''' in XML formuliert. Das XML-Schema enthält u.a. Elemente für:
+* SELECT-Anweisungen und deren Bestandteile (INSERT/UPDATE/DELETE sind ebenfalls geplant)
+* HTML-Elemente, insbesondere Überschriften und HTML-Formulare mit Eingabefeldern
+* Gestaltung der Spaltenwerte mit 
+** Links auf andere Spezifikationsdateien 
+** Links auf Web-URLs
+** Farben
+* Verknüpfung der HTML-Eingabefelder mit Parametern in der SQL
+* Gruppierung innerhalb der Ergebnistabellen
+* Aggregierung von gleichbleibenden Spaltenwerten 
+Die resultierende(n) Tabelle(n) gibt das Werkzeug in einer HTML-Datei aus. Optional kann ein anderer Ausgabemodus (tsv=Excel, XML, SQL usw.) verwendet werden.
+
+Die meisten SQL-Schlüsselwörter werden durch entsprechende XML-Elemente dargestellt. Eine Besonderheit sind Spaltennamen und -werte, die (ggf. mit anderen Attributen der Spalte) in &lt;col&gt;-Elementen zusammengefasst werden.
+====Beispiel für eine Spezifikationsdatei====
+ <nowiki>
+ <?xml version="1.0" encoding="UTF-8" ?>
+ <dbat encoding="UTF-8" conn="wikidb">
+    <h2>DBAT Test - Words</h2>
+    <form>
+        <input label="Prefix" name="prefix" maxsize="20" size="10" />
+        <input type="submit" value="Submit" />
+    </form>
+    <select>
+        <col label="Word"    align="right" link="spec2&amp;amp;prefix=">entry</col>
+        <col label="Morphem"                                           >morph</col>
+        <col label="Related" href="servlet?spec=spec3&amp;amp;prefix=" >enrel</col>
+        <from>words</from>
+        <where>entry like '<parm name="prefix"/>%'</where>
+        <counter desc="word,s"/>
+    </select>
+ </dbat>
+ </nowiki>
+Für Tests kann die Spezifikationsdatei auf der Kommandozeile hinter dem Schalter "-f" aufgerufen werden. Dbat unterscheidet anhand der Endung ".xml" zwischen Spezifikationsdateien und anderen Dateien, die "normale" SQL enthalten. Beispiel:
+ java -jar dbat.jar -c worddb -v -m html -p entry=bac -f specproc.xml
+====Parameter der Web-Anwendung====
+Neben den Einstellungen im Wurzelelement der Spezfikationsdatei können einige Parameter direkt beim Aufruf des Servlets mitgegeben werden.
+* <code>&mode=</code> - Angabe des Zielformats, html, fix, tsv usw.
+* <code>&lang=</code> - zweistelliger ISO-Ländercode (de, en ...) für die Sprache von Meldungen, Fußtexten usw.
+* <code>&enc=</code> - Code (UTF-8, ISO-8859-1 ...), in dem die Seite ausgegeben wird
+* <code>&fetch=</code> - maximale Zahl der SQL-Ergebniszeilen, die für eine Tabelle ausgegeben werden sollen (bei Aggregation und Pivot-Tabellen ist die Zahl der HTML-Tabellenzeilen geringer)
+
+===Service===
+Neben dem Servlet enthält das Paket einen Service, der per SOAP über http aufgerufen werden kann. Das Testprogramm ''org.teherba.dbat.DbatClient'' 
+erwartet als Eingabeparameter die gleichen Angaben wie das Kommandozeilentool ''org.teherba.dbat.Dbat'', und es gibt das vom Service gelieferte Ergebnis auf der Konsole aus. Der Service ''org.teherba.dbat.DbatService'' wird in Apache Axis (V1.4) deployed.
+===Ausgabeformate===
+Der Code für das Ausgabeformat wird in der Kommandozeilenanwendung hinter dem Schalter '''<code>-m</code>''' und in der Webanwendung mit dem Parameter <code>&amp;mode=</code> angegeben. Die folgenden Unterabschnitte beschreiben 3 Gruppen von Formaten:
+* einfache Textformate
+* XML-orientierte Formate
+* SQL-orientierte Formate
+====tsv - Tab Separated Values====
+Dieses Format ist die Voreinstellung in der Kommandozeilenanwendung. ''tab'' kommt normalerweise in den Spaltenwerten nicht vor und eignet sich deshalb gut als Trennzeichen.
+ java -jar dist/dbat.jar -c worddb -e UTF-8 -4 words
+ entry	morph	enrel	morel
+ backen	VbSIn0	backen	null
+ backe	VbSPr11	backen	null
+ bäckst	VbSPr12	backen	null
+ baeckst	ExUE	bäckst	VbSPr12
+====csv - Comma Separated Values====
+Bei diesem Format kann das Trennzeichen zwischen den Spaltenwerten hinter dem Schalter <code>'''-s'''</code> explizit angegeben werden. Voreingestellt ist wieder das Tabulatorzeichen (<code>-m csv -s "\t"</code>). 
+ java -jar dist/dbat.jar -c worddb -m csv -s , -2 words
+ entry,morph,enrel,morel
+ backen,VbSIn0,backen,null
+ backe,VbSPr11,backen,null
+=====-s, -sa - Separatoren=====
+Trennzeichenfolgen für Spaltenwerte, aggregierte Spalten und Anweisungen in Stored Procedures werden hinter den Schaltern <code>-s, -sa </code> bzw. <code>-sp</code> angegeben. Es kann ein einzelnes Zeichen oder eine Zeichenkette angegeben werden. Wenn die Zeichen in der Shell-Syntax bedeutsam sind, müssen sie in einfache oder doppelte Anführungszeichen eingeschlossen werden (diese Anfaührungszeichen werden entfernt). Zeilenwechsel und Tabulatoren müssen maskiert werden. Beispiele:
+ -s ";"
+ -s "\t"
+ -s "\r\n"
+ -s '\'
+ -sa ", "
+=====-sp - 2. Trennzeichen für Stored Procedures=====
+Bei der Definition von Stored Procedures tritt das Problem auf, dass der Rumpf einer Prozedur elementare SQL-Anweisungen wie SELECT; UPDATE enthalten kann, die üblicherweise durch ";" getrennt werden. Die Anweisung CREATE PROCEDURE soll aber als eine einzige SQL-Anweisung behandelt werden. Deshalb wird ein zweites Trennzeichen mit (z.B.)
+ -sp '$'
+definiert. Die Definition einer Stored Procedure x07 sieht dann beispielsweise so aus:
+  DROP   PROCEDURE if exists x07 $
+  CREATE PROCEDURE x07 
+  	( IN  iname0 VARCHAR(16)
+  	, OUT odec1  DECIMAL(18)
+  	, OUT odec2  DECIMAL(18,3)
+  	, OUT odate3 DATE
+  	, OUT otime4 TIME
+  	, OUT ots5   TIMESTAMP
+  	)
+  BEGIN
+  	SELECT dec1, dec2, date3, time4, ts5 
+  	INTO   odec1, odec2, odate3, otime4, ots5
+  	FROM de1 
+  	WHERE name0 = iname0;
+  END;
+  $
+====fix - feste Spaltenbreite====
+Die Werte werden in Spalten mit fester Breite dargestellt. Bei einem Standard-SELECT auf eine Tabelle werden die Spaltenbreiten aus den Metadaten der Tabelle bestimmt, ansonsten ist eine Breite von 8 voreingestellt. Die Spaltenbreiten können in der Spezifikationsdatei mit dem <code>width</code>-Attribut des <code>&lt;col&gt;</code>-Elements angegeben werden. In der Kommandozeilenanwendung gibt es den Schalter '''<code>-l</code>''', hinter dem eine Liste von Spaltenbreiten steht:
+ -l 4,8,8,12,20
+Beim fix-Format wird die Kopfzeile mit den Spaltennamen unterdrückt. Bei der Formatierung der Spaltenwerte wird lediglich die Ausrichtung (<code>align</code>-Attribut) beachtet. Das Format eignet sich für die Eingabe in das DB2-LOAD-Dienstprogramm.
+ java -jar dist/dbat.jar -c worddb -e UTF-8  -m fix -l 8,10,20,8 -4 words
+ backen  VbSIn0    backen                      
+ backe   VbSPr11   backen                      
+ bäckst  VbSPr12   backen                      
+ baeckst ExUE      bäckst              VbSPr12
+====html - Webdarstellung====
+In der Webanwendung ist dieses Format voreingestellt. Es unterstützt die meisten Formatierelemente (Ausrichtung, Farben, CSS-Styles, Links, Zeilenzähler usw.). In einem HTML-Kommentar steht die tatsächlich ausgeführte SELECT-Anweisung. In der Kommandozeilenanwendung können mit diesem Format statische Webansichten von Tabellen erzeugt und gespeichert werden. Mit dem Schalter <code> -m html</code> wird bereits korrektes XHTML ausgegeben, normalerweise wird die Webseite mit Hilfe einer Spezifikationsdatei detaillierter aufbereitet.
+ java -jar dist/dbat.jar -c worddb -e UTF-8 -m html -4 words
+ &lt;?xml version="1.0" encoding="UTF-8"?&gt;
+ &lt;!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN"
+ "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd" [
+ ]&gt;
+ <html xmlns="http://www.w3.org/1999/xhtml"&gt;
+ <head>
+ <meta http-equiv="Content-Type" content="application/xhtml+xml" /&gt;
+ <meta name="robots" content="noindex, nofollow" /&gt;
+ <title>dbat</title>
+ <link rel="stylesheet" type="text/css" href="stylesheet.css" /&gt;
+ <script src="script/common.js" type="text/javascript"&gt;&lt;/script>
+ &lt;/head><body>
+ &lt;!-- SQL:
+ SELECT * FROM words --&gt;
+ &lt;table&gt;&lt;!-- words --&gt;
+ &lt;tr&gt;&lt;th&gt;entry&lt;/th&gt;&lt;th&gt;morph&lt;/th&gt;&lt;th&gt;enrel&lt;/th&gt;&lt;th&gt;morel&lt;/th&gt;&lt;/tr&gt;
+ &lt;tr&gt;&lt;td&gt;backen&lt;/td&gt;&lt;td&gt;VbSIn0&lt;/td&gt;&lt;td&gt;backen&lt;/td&gt;&lt;td&gt;null&lt;/td&gt;&lt;/tr&gt;
+ &lt;tr&gt;&lt;td&gt;backe&lt;/td&gt;&lt;td&gt;VbSPr11&lt;/td&gt;&lt;td&gt;backen&lt;/td&gt;&lt;td&gt;null&lt;/td&gt;&lt;/tr&gt;
+ &lt;tr&gt;&lt;td&gt;bäckst&lt;/td&gt;&lt;td&gt;VbSPr12&lt;/td&gt;&lt;td&gt;backen&lt;/td&gt;&lt;td&gt;null&lt;/td&gt;&lt;/tr&gt;
+ &lt;tr&gt;&lt;td&gt;baeckst&lt;/td&gt;&lt;td&gt;ExUE&lt;/td&gt;&lt;td&gt;bäckst&lt;/td&gt;&lt;td&gt;VbSPr12&lt;/td&gt;&lt;/tr&gt;
+ &lt;tr&gt;&lt;td class="counter" colspan="4"&gt;4+ rows&lt;/td&gt;&lt;/tr&gt;
+ &lt;/table&gt;
+ &lt;/body&gt;&lt;/html&gt;
+====xml - Datenformat für die Weiterverarbeitung====
+Das XML-Format ist eine vereinfachte Version des HTML-Formats. Es kann mit einem XSLT-Stylesheet in andere Datenformate, z.B: für grafische Darstellungen, umgewandelt werden.
+ java -jar dist/dbat.jar -c worddb -e UTF-8 -m xml -4 words
+ &lt;?xml version="1.0" encoding="UTF-8"?&gt;
+ &lt;dbat&gt;
+ &lt;!-- SQL:
+ SELECT * FROM words --&gt;
+ &lt;table name="words"&gt;
+ &lt;tr&gt;&lt;th&gt;entry&lt;/th&gt;
+ &lt;th&gt;morph&lt;/th&gt;
+ &lt;th&gt;enrel&lt;/th&gt;
+ &lt;th&gt;morel&lt;/th&gt;
+ &lt;/tr&gt;
+ &lt;tr&gt;&lt;td&gt;backen&lt;/td&gt;&lt;td&gt;VbSIn0&lt;/td&gt;&lt;td&gt;backen&lt;/td&gt;&lt;td&gt;null&lt;/td&gt;&lt;/tr&gt;
+ &lt;tr&gt;&lt;td&gt;backe&lt;/td&gt;&lt;td&gt;VbSPr11&lt;/td&gt;&lt;td&gt;backen&lt;/td&gt;&lt;td&gt;null&lt;/td&gt;&lt;/tr&gt;
+ &lt;tr&gt;&lt;td&gt;bäckst&lt;/td&gt;&lt;td&gt;VbSPr12&lt;/td&gt;&lt;td&gt;backen&lt;/td&gt;&lt;td&gt;null&lt;/td&gt;&lt;/tr&gt;
+ &lt;tr&gt;&lt;td&gt;baeckst&lt;/td&gt;&lt;td&gt;ExUE&lt;/td&gt;&lt;td&gt;bäckst&lt;/td&gt;&lt;td&gt;VbSPr12&lt;/td&gt;&lt;/tr&gt;
+ &lt;!-- 4+ rows --&gt;
+ &lt;/table&gt;
+ &lt;/dbat&gt;
+====xls - Excel-XML-Format====
+Mit <code>-m xls</code> können "echte" Excel-Dateien erzeugt werden. Es wird das XML-Format von ''Microsoft Excel 2003'' ausgegeben. Für jede SELECT-Anweisung wird ein separates Blatt angelegt. Im Attribut <code>id="..."</code> des <code>&lt;select&gt;</code>-Elements kann ein Name für das Blatt angegeben werden.
+ java -jar dist/dbat.jar -c worddb -e UTF-8 -m xls -2 words
+ &lt;?xml version="1.0" encoding="UTF-8" ?&gt;
+ &lt;?mso-application progid="Excel.Sheet"?&gt;
+ &lt;Workbook
+    xmlns="urn:schemas-microsoft-com:office:spreadsheet"
+    xmlns:o="urn:schemas-microsoft-com:office:office"
+    xmlns:x="urn:schemas-microsoft-com:office:excel"
+    xmlns:ss="urn:schemas-microsoft-com:office:spreadsheet"
+    xmlns:html="http://www.w3.org/TR/REC-html40"&gt;
+ &lt;!-- SQL:
+ SELECT * FROM words --&gt;
+ &lt;Worksheet ss:Name="Select1"&gt;
+ &lt;Table&gt;
+ &lt;Row&gt;&lt;Cell&gt;&lt;Data ss:Type="String"&gt;entry&lt;/Data&gt;&lt;/Cell&gt;
+ &lt;Cell&gt;&lt;Data ss:Type="String"&gt;morph&lt;/Data&gt;&lt;/Cell&gt;
+ &lt;Cell&gt;&lt;Data ss:Type="String"&gt;enrel&lt;/Data&gt;&lt;/Cell&gt;
+ &lt;Cell&gt;&lt;Data ss:Type="String"&gt;morel&lt;/Data&gt;&lt;/Cell&gt;
+ &lt;/Row&gt;
+ &lt;Row&gt;&lt;Cell&gt;&lt;Data ss:Type="String"&gt;backen&lt;/Data&gt;&lt;/Cell&gt;
+ &lt;Cell&gt;&lt;Data ss:Type="String"&gt;VbSIn0&lt;/Data&gt;&lt;/Cell&gt;
+ &lt;Cell&gt;&lt;Data ss:Type="String"&gt;backen&lt;/Data&gt;&lt;/Cell&gt;
+ &lt;Cell&gt;&lt;Data ss:Type="String"&gt;null&lt;/Data&gt;&lt;/Cell&gt;
+ &lt;/Row&gt;
+ &lt;Row&gt;&lt;Cell&gt;&lt;Data ss:Type="String"&gt;backe&lt;/Data&gt;&lt;/Cell&gt;
+ &lt;Cell&gt;&lt;Data ss:Type="String"&gt;VbSPr11&lt;/Data&gt;&lt;/Cell&gt;
+ &lt;Cell&gt;&lt;Data ss:Type="String"&gt;backen&lt;/Data&gt;&lt;/Cell&gt;
+ &lt;Cell&gt;&lt;Data ss:Type="String"&gt;null&lt;/Data&gt;&lt;/Cell&gt;
+ &lt;/Row&gt;
+ &lt;!-- 2+ rows --&gt;
+ &lt;/Table&gt;
+ &lt;/Worksheet&gt;
+ &lt;/Workbook&gt;
+
+====wiki - MediaWiki-Tabelle====
+Dieses Format stellt eine Untermenge der HTML-Formatierungen in der internen Auszeichnungssprache von MediaWiki dar, wie sie von allen [[http://de.wikipedia.org Wikipedia]]-Projekten verwendet wird. Teile der erzeugten Seite können einfach in einen Wiki-Artikel kopiert werden.
+ java -jar dist/dbat.jar -c worddb -e UTF-8 -m wiki -4 words
+ <!-- SQL:
+ SELECT * FROM words -->
+ 
+ \{| border="1"
+ |entry||morph||enrel||morel
+ |-
+ |backen||VbSIn0||backen||null
+ |-
+ |backe||VbSPr11||backen||null
+ |-
+ |bäckst||VbSPr12||backen||null
+ |-
+ |baeckst||ExUE||bäckst||VbSPr12
+ |-
+ |4+ row
+ |-l
+ |\}
+====taylor - Textersetzung mit Datenbankwerten====
+Dieses Format liest einen Mustertext. Danach liest es Zele für Zeile einen Satz von Variablen aus der Datenbank, ersetzt die Namen der Variablen in dem Mustertext durch ihre Werte und gibt für jede SELECT-Ergebnis-Zeile den veränderten Text sequentiell aus. Mit dem Mustertext in Datei U08.data.tmp
+ {name} was born {birth}.
+ The symbol is {gender}.
+ Died in {univ} in year {year}.
+könnte der Aufruf folgendermaßen erfolgen:
+ java -jar dist/dbat.jar -m taylor -s "{}" -u U08.data.tmp "select * from c01" 
+Die Musterdatei wird hinter der Option <code>-u</code> als URL angegeben. Die Variablen werden in dem Mustertext mit den 1 - 2 Zeichen eingerahmt, die hinter <code>-s</code> angegeben werden.
+====trans - XML-Stylesheet-Transformation (XSLT)====
+Dieses Format erzeugt zunächst XML und wendet darauf ein XSLT-Stylesheet an, das die XML umformt oder in ein anderes (Text-)Format umwandelt. Das Stylesheet kann angegeben werden:
+# im <code>xslt="..."</code>-Attribut des <code>&lt;dbat&gt;</code>-Elements der Spezifikationsdatei (dann liegt es in dem Pfad der Spezifikationsdateien), 
+# auf der Kommandozeile als Parameter -p <code>xslt=...</code> mit absolutem oder relativem Pfadnamen, oder
+# im URL als Parameter <code>&amp;xslt=...</code>.
+Die "äußeren" Angaben überschreiben die Angabe in der Spezifikationsdatei. Fehlen sowohl das Attribut als auch der Parameter, dann gibt das Format <code>-m trans</code> die XML unverändert aus. <code>xslt</code> wirkt nur im Format <code>trans</code> und wird von <code>xml</code> und <code>html</code> ignoriert.
+
+====echo - generierte SQL anzeigen====
+Das Pseudocformat <code>echo</code> bewirkt keine Datenbankabfrage, sondern es stellt lediglich die erzeugte SQL dar, die gegen das Datenbanksystem abgesetzt würde. Die Ausgabe kann die Fehlersuche erleichtern, oder sie kann in andere Werkzeuge (z.B. SPUFI) eingegeben werden.
+====probe - SQL-SELECT-Syntax-Prüfung====
+Durch das Pseudoformat <code>probe</code> wird die SQL, die aus einem &lt;select&gt;-Element generiert wird, zusätzlich in eine Konstruktion
+ select * from (
+ ... ursprünglich generierte SQL ...
+ ) probe where 1=0
+eingeschlossen. Diese Datenbankabfrage wird - einen guten Optimizer vorausgesetzt - sehr schnell ausgeführt. Sie prüft die SQL-Syntax und das Vorhandensein der Tabellen und Spalten im angesprochenen Datenbanksystem. Die Elemente &lt;with&gt; und &lt;order&gt; werden nicht in das zusätzliche <code>select</code> eingeschlossen.
+
+===Konfiguration===
+Dbat kann auf verschiedene Weise konfiguriert werden:
+# über einprogrammierte Voreinstellungen (Verwendung der portablen SQLite3-Datenbank ''sqlite3.db'' im aktuellen Verzeichnis)
+# über die Konfigurationsdatei <code>dbat.properties</code> im dbat-Classpath (von <code>dbat/etc</code>, editierbar in dbat.jar im Hauptverzeichnis, in dbat.war unter <code>WEB-INF/classes</code>) 
+# über <code>dbat.properties</code> im aktuellen Verzeichnis
+# über eine Property-Datei:
+## die beim Kommandozeilenaufruf hinter <code>-c</code> angegeben wird,
+## deren Basisname (ohne <code>.properties</code>) in der XML-Spezifikationsdatei im Wurzelelement z.B. mit <code>&lt;dbat conn="worddb"&gt;</code> angegeben wird
+Beispiel für eine Property-Datei (als <code>worddb.properties</code> mitgeliefert):
+ # @(#) $Id: dbat.properties 351 2010-03-05 07:45:57Z gfis $
+ driver=com.mysql.jdbc.Driver
+ url=jdbc:mysql://localhost/worddb
+ user=worduser
+ password=
+ token=ssecrett
+ schema=
+ lang=en
+Pflichtangaben sind ''driver'' und ''url'', bei Server-orientierten DB-Systemen auch ''user'' und ''password''. Letzteres kann in ''token'' verschlüsselt sein. Bei der Sprache ''lang'' werden nur die ersten beiden Zeichen beachtet.
+==== Tomcat-Einstellungen====
+Im Servlet-Container oder Web-Application-Server werden verschiedene Einstellungen benötigt:
+* Für die Liste der verfügbaren Spezifikationen (auf der Hauptseite <code>index.jsp</code>) muss der Listing-Parameter in <code>/etc/tomcat6/web.xml</code> aktiviert werden:
+ <nowiki>
+        <init-param>
+            <param-name>listings</param-name>
+            <param-value>true</param-value>
+        </init-param>   
+ </nowiki>
+* Folgende Properties stehen in ''/etc/tomcat6/policy.d/50local.policy'':
+ grant codeBase "file:${catalina.base}/webapps/dbat/-" {
+    	permission java.io.FilePermission       "file:${catalina.base}/webapps/dbat/spec/-", "read";
+ 	permission java.io.FilePermission       "file:${catalina.base}/logs/webapps.log", "write";
+ 	permission java.net.SocketPermission    "127.0.0.1:3306",  "connect,resolve";
+ 	permission java.lang.RuntimePermission  "accessClassInPackage.org.apache.tomcat.util.http";
+ };
+* für ''mod_jk'' in ''/etc/tomcat6/server.xml'', am Ende :
+ <nowiki>
+	<Context path="/webapps/dbat"      docBase="dbat"      />
+    </host>
+ </nowiki>
+==== Apache2 mod-jk ====
+Damit der Port ":8080" in Links weggelassen werden kann, werden die ''Kontexte'' der Webapplikationen im Servlet-Container durch das Apache-Modul ''mod_jk'' umdefiniert (vgl. die Apache-Dokumentation). Dieses Modul muss in der Apache-Konfigurationsdatei geladen und konfiguriert werden (u.a. mit der Datei ''workers.properties''). In ''/etc/apache2/mods-available/jk.conf'' werden 2 Zeilen hinzugefügt:
+ JkMount  /webapps/dbat/*	worker1
+ JkMount  /webapps/dbat 		worker1
+==== Data Sources ====
+Bei der Installation als Web-Applikation verwendet Dbat einen Satz von <code>DataSource</code>s, mit denen die Verbindungen zu den gewünschten Datenbanksystemen effizient (in einem <em>ConnectionPool</em>) verwaltet werden. Die Konfiguration der DataSources erfolgt in dem Web Application Server (TomCat, IBM Websphere AS ...). Über die Java Naming Services (JNDI) werden im sog. Kontext <code>java:comp/env</code> folgende Angaben ausgelesen:
+# '''<code>dataSources</code>''' (vom Typ <code>java.lang.String</code>)<br />eine durch Kommata getrennte Liste von Kürzeln für die einzelnen Datenbankverbindungen, z.B. <code>dataSources=worddb,wikidb</code>
+# '''<code>jdbc/worddb, jdbc/wikidb ....</code>''' (vom Typ <code>javax.sql.DataSource</code>)<br />die Verbindungs- und ConnectionPool-Parameter für jedes Kürzel, das in der Liste aufgeführt wurde
+Für den Mini-Servlet-Container <em>Winstone</em> erfolgt die Konfiguration der DataSources für zwei JDBC-Verbindungen wie folgt:
+ useJNDI=true
+ jndi.resource.dataSources=java.lang.String
+ jndi.param.dataSources.value=worddb,wikidb
+ jndi.resource.jdbc/worddb=javax.sql.DataSource
+ jndi.param.jdbc/worddb.url=jdbc:mysql://localhost/worddb
+ jndi.param.jdbc/worddb.driverClassName=com.mysql.jdbc.Driver
+ jndi.param.jdbc/worddb.username=user
+ jndi.param.jdbc/worddb.password=password
+ jndi.resource.jdbc/wikidb=javax.sql.DataSource
+ jndi.param.jdbc/wikidb.url=jdbc:mysql://localhost/wikidb
+ jndi.param.jdbc/wikidb.driverClassName=com.mysql.jdbc.Driver
+ jndi.param.jdbc/wikidb.username=user
+ jndi.param.jdbc/wikidb.password=password
+
+===Stored Procedures===
+Hinter der Option ''-call'' können der Name einer Stored Procedure und deren Parameter angeben werden. Die Parameter können in 3 Formen angegeben werden:
+* '''-in[:typ] wert''' Eingabeparameter mit optionalem Typ (''string'' ist voreingestellt, ''int'', ''date'', ''timestamp'') und passendem Wert, ggf. als JDBC-Escape-Sequenz
+* '''-inout:typ wert''' Ein-/Ausgabeparameter mit Typ (hier auch ''clob'') und Wert
+* '''-out:typ''' Ausgabeparameter mit Typ, ohne Wert
+Stored Procedures, die Result-Sets liefern, können zur Zeit nicht aufgerufen werden. Beispiel für einen Aufruf auf der Kommandozeile;
+ java -jar dbat.jar -call pr1 -in Teherba -in Ritter -out:string -out:date
+Die Ausgabeparameter werden als Spaltenwerte einer Tabelle mit einer einzigen Zeile ausgegeben. Beim Format "tsv" sind sie mit Tabulatoren getrennt.
+
+CALL-Anweisungen in einer Datei haben - abweichend von SQL - die gleiche Form wie auf der Kommandozeile, da das Tool die Richtung (in, out) und bei Ausgabeparametern auch den Typ benötigt. Beispiele für CALLs in einer SQL-Eingabedatei:
+ select count(entry), max(entry) from words where entry like 'ge%';
+ call pr1 -in ge  -out:int -out:varchar;
+ select count(entry), max(entry) from words where entry like 'ger%';
+ call pr1 -in ger -out:int -out:varchar;
+Das Beispiel erwartet folgende Definition (in MySQL, -sp "|") einer Stored Procedure ''pr1'':
+ DROP PROCEDURE pr1|
+ CREATE procedure pr1 (IN name varchar(20), OUT num int, OUT last varchar(20))
+ begin
+   select count(entry), max(entry) into num, last from words where entry like concat(name, '%');
+ end;|
+Die Syntax für CALL-Anweisungen in Spezifikationsdateien erkennt man in folgendem Beispiel:
+<code>
+ <?xml version="1.0" encoding="UTF-8" ?>
+ <dbat conn="worddb">
+    <nowiki><h2>Dbat: Test of a Stored Procedure</h2></nowiki>
+    <form>
+
+        <input label="Prefix" name="prefix" />
+        <input type="submit" value="Submit" />
+    </form>
+    <call name="pr1">
+        <col label="Entry" name="entry"   dir="in"   ><parm name="prefix" /></col>
+        <col label="Count" type="int"     dir="out" />
+        <col label="Last"  type="varchar" dir="out" />
+    </call>
+ </dbat>
+</code>
+===Vergleichbare Tools===
+Die meisten Softwarepakete für relationalen Datenbanken enthalten ähnliche Werkzeuge. ''Dbat'' bietet eine einheitliche Oberfläche für alle DB-Systeme, für die es JDBC-Treiber gibt. Es ermöglicht einfache SQL-Verarbeitung in Batch-Abläufen, Kommando- oder Shell-Skripten und ''makefiles''. Ein interaktiver Aufruf ist zwar möglich, aber nicht das wesentliche Anwendungsgebiet. Die folgende Tabelle zeigt die Tools einiger wichtiger DB-Systeme:
+{| style="color:black; background-color:#ffffcc;" cellpadding="4" cellspacing="0" border="1"
+!DB-System!!Werkzeug
+|-
+|DB2||[http://publib.boulder.ibm.com/infocenter/dzichelp/v2r2/topic/com.ibm.db29.doc.apsg/db2z_executesqlspufi.htm SPUFI] (z/OS), [http://publib.boulder.ibm.com/infocenter/db2luw/v9r5/topic/com.ibm.db2.luw.admin.cmd.doc/doc/r0010409.html db2] (Windows/Unix)
+|-
+|MySql||[http://dev.mysql.com/doc/refman/5.1/en/mysql.html mysql]
+|-
+|Oracle||[http://www.oracle.com/technology/docs/tech/sql_plus/index.html sqlplus]
+|-
+|SQLite3||[http://www.sqlite.org/sqlite.html sqlite3]
+|-
+|versch.||henplus, sqlline
+|}
+Eine Übersicht vergleichbarer Werkzeuge findet man auch bei [http://java-source.net/open-source/sql-clients Java-Source.net].
