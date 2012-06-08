@@ -1,0 +1,5 @@
+Welcome to the Dbat wiki!
+
+There is a rather complete [[Home.de|German documentation]].
+
+The English documentation will follow.
