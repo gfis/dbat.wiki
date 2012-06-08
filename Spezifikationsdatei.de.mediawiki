@@ -1,0 +1,407 @@
+==Allgemeine Regeln==
+In einer [[Home.de]]-XML-Spezifikationdatei werden sowohl die Datenbank-Operationen (SQL-SELECTs) wie auch die Darstellung der Ergebnisse beschrieben. Die Sprache enthält 
+* die Abfragemöglicheiten von SQL, 
+* die Gestaltungselemente von HTML (mit Eingabeformularen, CSS, JavaScript usw.),
+* verschiedene Erweiterungen für die Verbindung zwischen den beiden Teilsprachen. 
+Das Skript in einer Spezifikationsdatei besteht aus XML, erzeugt werden 
+* SQL für die Datenbankoperationen,
+* striktes XHTML für die Ausgabe der Webseite,
+* oder ggf. andere Ausgabeformate wie XML, Excel, CSV usw., bei denen die HTML-Elemente unterdrückt werden.
+Die XML-Darstellung der Spezifikationsdateien ermöglicht die Verarbeitung durch XSLT-Skripte und XML-Parser, zum Beispiel für die Erzeugung eines Inhaltsverzeichnisses.
+
+Allerdings bringt XML auch einige ungewohnte Restriktionen mit sich, die bei der üblichen HTML-Programmierung keine Rolle spielen:
+* Metazeichen, Umlaute, Akzente usw. müssen mit den korrekten Ersatzdarstellungen notiert werden. Die sogenannten Character Entities wie &amp;auml;, &amp;uuml; &szlig; usw. kennt XML (ohne Einbindung von zusätzlichen Entity-Deklarationen) nicht. Diese Zeichen müssen durch die passenden Hex-Werte  dargestellt werden:
+ &amp;#xe4; = ä   &amp;#xc4; = Ä
+ &amp;#xf6; = ö   &amp;#xd6; = Ö 
+ &amp;#xfc; = ü   &amp;#xdc; = Ü
+ &amp;#xdf; = ß   
+ &amp;#xa0; = hartes Leerzeichen
+* Die in der XML-Präambel angegebene Zeichenkodierung muss in der Datei auch wirklich verwendet werden.  
+* Groß-/kleinschreibung von Element- und Attributnamen ist wichtig.
+* XML-Attributwerte - auch rein numerische - stehen immer in Anführungszeichen.
+* Wegen bestimmter Kollisionen (zum Beispiel beim <code>&lt;select&gt;</code>-Tag müssen die Dbat-Elemente und die HTML-Elemente durch unterschiedliche XML-Namensräume mit passenden Präfixen unterschieden werden (s. unten).
+* Alle XML-Elemente müssen korekt geklammert werden. Sogenannte ''leere'' Elemente wie <code>&lt;ht:br&gt;</code>, <code>&lt;ht:img&gt;</code>, <code>&lt;ht:meta&gt;</code> müssen entweder mit einem Ende-Tag (<code>&lt;/ht:br&gt;</code>) oder mit einem Schrägstrich am Ende (<code>&lt;ht:br /&gt;</code>) notiert werden. 
+** Das Leerzeichen vor dem Schrägstrich am Ende ist dabei ein Trick für die korrekte Darstellung in älteren HTML-Browsern. 
+== &lt;dbat&gt; - Wurzelelement == 
+Eine Dbat-Spezifikationsdatei enthält
+* die XML-Präambel
+* optional einen SGML-Dokumenttyp mit Deklarationen und Anfangswerten von Entities
+ <!DOCTYPE dbat [
+ <!ENTITY spec   "spec1">
+ <!ENTITY prefix "backe">
+ ]>
+* ein Wurzelelement '''&lt;dbat&gt;''' mit einem optionalen Satz von Attributen für XML-Namensräume und allgemeine Einstellungen
+ <?xml version="1.0" encoding="UTF-8" ?>
+ <dbat conn="worddb" lang="en" encoding="UTF-8"
+ 	xmlns   ="http://www.teherba.org/2007/dbat" 
+ 	xmlns:ht="http://www.w3.org/1999/xhtml"
+        title="Wurzelelement-Muster"
+ 	>
+ ...
+===XML-Namensräume===
+Folgende Namensräume sollten im Wurzelelement notiert werden:
+* <code>xmlns:ht="http://www.w3.org/1999/xhtml"</code><br />XHTML-Namensraum, üblicherweise mit dem Präfix <code>ht:</code>
+* <code>mlns="http://www.teherba.org/2007/dbat"</code><br />Namensraum der Anwendung ''dbat'', üblicherweise ohne Präfix, ggf. (zur Hervorhebung) mit <code>db:</code>
+Der Dbat-XML-Parser für Spezifikationsdateien validiert und beachtet Namensräume und unterdrückt z.B. XML-Elemente, die in keinem der beiden genannten Namensräume liegen. Diese Fehlerursache wird manchmal nicht verstanden. 
+
+Folgende Elemente gibt es sowohl in HTML wie in der Dbat-Spezifikationssyntax:
+   input
+   select
+   textarea
+Bei diesen Elementen interpretiert der Parser auch im HTML-Namensraum die zusätzlichen, für Dbat definierten Attribute.
+===Optionale Attribute des Wurzelelements ===
+Daneben hat das Wurzelelement ''dbat'' folgende optionalen Attribute, die mit den hier gezeigten Werten vorbesetzt sind:
+* <code>conn="sqlite3"</code>
+Kürzel für die zu verwendende Datenbankverbindung, definiert den zugehörigen Parametersatz
+* <code>lang="en"</code>
+Sprache, in der die Seite angezeigt wird (beeinflusst vor allem den Text im Seitenfuß), zur Zeit nur <code>en</code> oder <code>de</code> 
+* <code>encoding="UTF-8"</code>
+Kodierung der Ausgabeseite; häufig wird auch <code>ISO-8859-1</code> verwendet
+* <code>target=</code>
+Zielfenster für alle HTML-Links auf der Seite; Voreinstellung: das gleiche Fenster; ein neues Fenster wird mit <code>target="_blank"</code> geöffnet
+* <code>namespace="no"</code>
+damit wird die Ausgabe des Dbat-Namensraums in der erzeugten XML-Datei unterdrückt
+
+Mit den folgenden Attributen werden Dateinamen angegeben, die immer in dem (Unter-)Verzeichnis liegen, in dem die Spezifiktaionsdatei liegt.
+* <code>javascript="javascript.js"</code>
+einzubindende Javascript-Datei
+* <code>stylesheet="stylesheet.css"</code>
+ein CSS-Stylesheet, das in der HTML-Ausgabeseite eingebunden wird
+* <code>xslt="xsl-stylesheet.xsl"</code>
+XSLT-Stylesheet, mit dem eine XML-Transformation durchgeführt werden soll
+
+====Fenster- bzw. Tab-Titel====
+Mit 
+* <code>title="&#xdc;berschrift"</code>
+bestimmt man einen festen Titel im Browser-Fensterkopf oder im Browser-Tab. 
+
+Manchmal möchte man aber mehrere Dbat-Ansichten für gleichartige Objekte (Programme, Jobs usw.) öffnen. Es ist dann praktischer, wenn der jeweilige Job- oder Programmname im Fenster-/Tab-Titel erscheint. Dies erreicht man mit einem kleinen JavaScript:
+  &lt;ht:script type="text/javascript"&gt;
+     document-title = '&lt;parm name="NAME" /&gt;';
+  &lt;/ht:script&gt;
+Im Wert der Zuweisung wird der variable (HTML-)Parameter notiert, der in der Titelzeile erscheinen soll.
+
+===Internationalisierung===
+Mit dem <code>lang</code>-Attribut des Wurzelelements kann eine Sprachencode angegeben werden, der in der angezeigten Webseite bestimmte Texte beeinflusst. 
+
+Es wird kein wirklicher ISO-Sprachcode (3-stellig) angegeben, sondern ein 2-stelliger ISO-Ländercode, z.B: "de" oder "en".
+Zur Zeit wirkt die Sprache lediglich auf:
+* den Fußtext am Ende der Seite mit den Links auf die Excel-Ausgabe und die weiteren Formate
+* die Seite "mehr" (more.jsp) mit dem Auswahlmenü für alle möglichen Ausgabeformate   
+Die Seitenbeschreibung in dem Element &lt;comment&gt; hat ebenfalls ein <code>lang</code>-Attribut. Es sollten immer Beschreibungen für alle vorgesehenen Sprachen parallel angegeben werden.
+===HTML-head-Element===
+Dbat erzeugt aus den Attributen des <code>&lt;dbat&gt;</code>-Wurzelelements einen standardisierten Präfix und ein <code>&lt;head&gt;</code>-Element, das ansonsten nicht weiter beinflusst werden kann.
+
+Alle Sprachelemente im HTML-Namensraum (üblicherweise mit dem Präfix <code>ht:</code>) und ihre Inhalte werden weitgehend unverändert in den <code>&lt;body&gt;</code> der Ergebnisseite kopiert. Der Präfix <code>ht:</code> wird entfernt, und mit <code>&lt;parm&gt;</code> aufgerufene Parameter werden ersetzt.
+==Seitenaufbau==
+Der eigentliche Inhalt der auszugebenden HTML-Seite wird durch eine Mischung von HTML- und Dbat-Elementen bestimmt. Der prinzipielle Aufbau ist normalerweise folgender:
+ <ht:h2>Überschrift</ht:h2>
+ <ht:form>
+   ...
+ </ht:form>
+ 
+ <select>
+   ...
+ </select>
+ 
+ <ht:h3>Überschrift</ht:h3>
+ <select>
+   ...
+ </select>
+ ...
+Mit einer HTML-Form werden einige Eingabeparameter abgefragt, und danach wird eine Reihe von Tabellen ausgegeben.
+
+===<code>&lt;select&gt;</code>-Element - Ausgabe eine SQL-Abfrage als HTML-Tabelle===
+Das wichtigste Element in einer Dbat-Spezifikationsdatei ist das <code>&lt;select&gt;</code>-Element. Mit ihm wird die SQL-SELECT-Anweisung formuliert, und es enthält eine Reihe von optionalen Zusatzattributen für die spezielle Darstellung der Ergebnistabelle durch den Dbat-Generator (Links, Farben, Gruppierungen usw.)
+
+Das <code>&lt;select&gt;</code>-Element enthält immer eine Reihe von <code>&lt;col&gt;</code>-Elementen, in denen die Eigenschaften der Ergebnisspalten angegeben werden.
+:Bei der Syntaxanalyse von SQL-SELECT-Anweisungen stellt sich heraus, dass die Bestimmung der Ausdrücke für die Spalten vergleichweise schwierig ist: sie werden zwar durch Komma getrennt, aber das Komma kann auch in Funktionsaufrufen vorkommen. Dbat benötigt einen Zugriff auf die Spaltenausdrücke und verlangt deshalb die explizite Formulierung mit dem das <code>&lt;col&gt;</code>-Element.
+
+Die weiteren Sprachelemente einer SQL-Abfrage werden mit den gewohnten Schlüsselwörtern in der SQL-Reihenfolge notiert:
+ <select>
+   <col> ... </col>
+   <col> ... </col>
+   ...
+   <from>tabellenausdrücke
+   </from>
+   <where>bedingungen
+   </where>
+   <group by="gruppierungen" />
+   <order by="sortierreihenfolge" />
+ </select>
+Die vollständige XML-Codierung mit einem &lt;where&gt;-Element, das nur die Bedingungen enthält, ist die empfohlene Form. 
+Die XML-Elemente <code>&lt;where&gt;</code> und <code>&lt;group&gt;</code> sind aber nicht zwingend erforderlich, sondern die Angaben können auch mit SQL-Syntax erfolgen:
+   <from>tabellenausdrücke
+     WHERE bedingungen
+     GROUP BY gruppierungen
+   </from>
+oder auch
+   <from>tabellenausdrücke
+   </from>
+   <where>bedingungen
+     GROUP BY gruppierungen
+   </where>
+Das &lt;order&gt;-Element ist entweder leer mit dem Attribut <code>by</code>, das die Sortierreihenfolge und andere Verfahrensanweisungen enthält:
+   <order by="1,2 fetch 200 rows only" />
+oder es hat Start- und Ende-Tags, die die Sortierreihenfolge umschließen:
+ &gt;select>
+   ...
+   <order>
+     by name, birth
+   </order>
+   limit 20
+   <counter desc="Person,s" />lt;
+ &lt;/select>
+Wichtig ist nur, dass die übliche Reihenfolge der Sprachelemente erhalten bleibt. Sie ermöglicht eine einfache SQL-Syntax- und -Existenzprüfung mit dem Pseudoformat <code>probe</code> (s. unten).
+
+Das <code>&lt;select&gt;</code>-Element hat folgende Attribute:
+* <code>distinct="yes"</code><br />für SELECT DISTINCT
+* <code>limit="n"</code><br />Die Ausgabe wird nach n Zeilen abgebrochen. Waren mehr Zeilen in dem SQL-Result-Set vorhanden, dann wird ein "+"-Zeichen hinter die Zeilenanzahl gesetzt, die mit einem etwa notierten <code>&lt;counter&gt;</code>-Element ausgegeben wird.
+* <code>group="name1,name2..."</code><br />Namen der Spalten, die für einen Gruppenwechsel herangezogen werden. Bei jedem Gruppenwechsel werden die Kopfzeilen mit den Spaltenbezeichnungen erneut ausgegeben.
+* <code>into="parm"</code><br />Normalerweise wird das Result-Set des SQL-SELECTs in einer Tabelle dargestellt. Diese Angabe bewirkt, dass die Werte nur in Http-Request-Parameterwerte übernommen werden. Unter einem Parameternamen werden alle Werte der gleichbenannten SQL-Spalte gespeichert.
+
+===<code>&lt;col&gt;</code>-Element - Spaltenausdrücke für SQL-SELECT (und INSERT, DELETE, UPDATE, CALL)===
+In SQL stehen zwischen SELECT und FROM die durch Komma getrennten Ausdrücke für die Spalten, die in den Zeilen der Ergebnismenge ausgegen werden. Dbat erzeugt (i.W.) aus diesen SQL-Spalten die HTML-Spalten der Tabelle, die ausgegeben wird. Zusätzlich zu den SQL-Möglichkeiten können die Spalten aber mit einer Reihe von Attributen versehen werden, die der Präsentation dienen: Spaltenüberschriften, Ausrichtung, Hintergrundfarben, Links usw.
+
+Die SQL-Spaltenausdrücke werden zwar durch Kommata getrennt, sie sind syntaktisch aber schwer zu erkennen, weil Kommata auch in SQL-Funktionsaufrufen (z.B. SUBSTR) vorkommen können. Deshalb benötigt Dbat für jeden Ausdruck ein besonderes <code>&lt;col&gt;</code>-Element, das optional eine Reihe von Attributen tragen kann:
+* <code>name="..."</code><br />gibt der Spalte einen Namen, der in verschiedenen anderen Dbat-Attributen (<code>group=, aggregate= ...</code> verwendet werden kann
+* <code>label="..."</code><br />Spaltenüberschrift, ggf. mit Umbruch, z.B. <code>Label="lange Spalten-&lt;br /&gt;&#xdc;berschrift"</code>
+* <code>align="left|right|center"</code><br />Ausrichtung der Werte in der Tabellenzelle, z.B. bei Zahlen
+* <code>link="sub/script&amp;parm1=&amp;parm2=...</code><br />Link auf ein anderes Dbat-Skript, mit Parameterübergabe
+* <code>href="http://domain:port/script?&amp;parm1=&amp;parm2=...</code><br />Link auf einen anderen URL, ggf. mit Parameterübergabe
+=== <code>&lt;with&gt;</code> - Common Table Expressions ===
+Vor dem <code>&lt;select&gt;</code>,-Element kann optional ein <code>&lt;with&gt;</code>-Element angegeben werden, das eine Reihe von sog. Common Table Expressions (CTEs) enthält:
+ <with>cte1 as (select ...)
+   ,   cte2 as (select ...)
+ </with>
+ <select>
+   ...
+ </select>
+CTEs werden für rekursive Abfragen benötigt, und sie können auch sonst die eigentliche Abfrage manchmal stark vereinfachen.
+===&lt;input&gt;, &lt;ht:select&gt;, &lt;textarea&gt; - Eingabefelder===
+Über Eingabefelder kann eine Dbat-Abfrage variabler gestaltet werden. Dazu werden HTML-Formulare und die üblichen Formulareingabefelder benutzt:
+ <ht:form method="get">
+     <ht:input label="Prefix" name="prefix" maxsize="20" size="8" init="backe"/>
+     <ht:input type="submit" value="Submit" />
+ </ht:form>
+Die Elemente haben die in HTML üblichen Attribute (<code>size=, maxsize=, name= ...</code>). Das Attribut <code>value=</code> wird in Dbat-Skripten nicht verwendet.
+Beim Namen des Felds im Attribut <code>name=</code> ist Groß-/kleinschreibung wichtig, und die Schreibweise des Namens muss bei allen Verwendungen in <code>&lt;parm&gt;</code>-Elementen und <code>link/href</code>-Attributen exakt eingehalten werden. Besteht der Name nur aus Großbuchstaben (und Ziffern), dann werden alle Eingabewerte automatisch auf Großbuchstaben umgesetzt, bevor sie weiterverwendet werden.
+Das ''input''-Element hat zwei zusätzliche Attribute: 
+* <code>label=</code><br />gibt eine Feldbezeichnung mit Doppelpunkt vor dem Eingabefeld aus,
+* <code>init=</code><br />weist dem Feld einen Anfangswert zu, wenn der Parameter beim Seitenaufruf nicht mitgegeben wurde.
+Da es das &lt;select&gt;-Element sowohl im Dbat- wie im HTML-Namensraum gibt, '''muss''' der Namensraum bei diesem Element angegeben werden.
+
+Die Eingabefelder werden bei ''submit'' an den nächsten Aufruf einer Spezifikation übergeben. Bei einem http-GET-Request erscheinen sie - durch "&"-Zeichen getrennt - im URL-/Adressfenster des Browsers. Die Weitergabe von Parameterwerten mit Feldern vom Typ ''hidden'' muss nicht angegeben werden, sie wird von Dbat automatisch durchgeführt. 
+===&lt;parm&gt;, &lt;var&gt; - Parameter und Variablen === 
+Die Werte der Eingabefelder können in der Spezifikation mit dem &lt;parm&gt;-Element im HTML-Text ''oder'' in der SQL-Abfrage verwendet werden:
+ <ht:h3>Details zu <ht:em><parm name="Id" init="GFis" /></ht:em></ht:h3>
+ ... WHERE name LIKE '<parm name="prefix" />%'
+Das ''parm''-Element hat folgende Attribute: 
+* <code>name=</code><br />(erforderlich) - bezeichnet den Parameter. Der Name muss mit dem <code>name=</code> in einem Element für ein Eingabefeld übereinstimmen, oder er muss in dem Http-Request an das Skript übergeben worden sein. Beim Namen ist Groß-/kleinschreibung wichtig, und die Schreibweise des Namens muss bei allen Verwendungen in <code>&lt;parm&gt;</code>-Elementen und <code>link/href</code>-Attributen exakt eingehalten werden. Besteht der Name nur aus Großbuchstaben (und Ziffern), dann werden alle Eingabewerte automatisch auf Großbuchstaben umgesetzt, bevor sie weiterverwendet werden.
+* <code>init=</code><br />(optional) - dieser Wert wird eingesetzt, wenn der Parameter (noch) nicht im Http-Request an das Skript übergeben wurde. Dieses Attributs sollte bei der ersten Verwendung des Parameters mit diesem Namen notiert werden.
+* <code>ix=</code><br />(optional) - ein Index für multiple Vorkommen des Parameters mit dem gleichen Namen, das erste Vorkommen hat den Index 0, es wird übernommen, wenn das Attribut <code>ix=</code> fehlt.
+==== Unterschied zwischen &lt;parm&gt; und &lt;var&gt; ====
+Der Unterschied zwischen der alten Form <code>&lt;parm&gt;</code> und der neuen Schreibweise <code>&lt;var&gt;</code> ist geringfügig.  Bei <code>&lt;var&gt;</code> wird der Wert rein textuell in die erzeugt SQL eingesetzt, bei <code>&lt;var&gt;</code> wird ein Platzhalter für die Variable eingesetzt, damit ein ''PreparedStatement'' erzeugt werden kann.
+
+====Listen-Parameter==== 
+Analog zum ''input''-Element wurde das ''textarea''-Element erweitert. Es hat ebenfalls die zusätzlichen Attribute ''label='' und ''init=''. 
+ <ht:form method="get">
+     <ht:textarea label="Wörter" name="wordlist" rows="8" cols="16" init="backe"/>
+     <ht:input type="submit" value="Submit" />
+ </ht:form>
+Der Inhalt eines ''textarea''-Felds wird mit dem neuen ''listparm''-Element abgerufen:
+ ... WHERE entry IN <listparm name="wordlist" />
+Der Inhalt des Felds wird an den Zwischenräumen in Wort-Bestandteile zerlegt, diese werden in Apostrophe eingeschlossen und zu einer SQL-IN-Liste zusammengefügt.
+====Entities====
+Die in diesem Abschnitt beschriebene Entitity-Deklaration wird vom Internet Explorer (zumindest in der Version 6) nicht unterstützt.
+
+Mit den Elementen ''parm'' und ''listparm'' lassen sich die Parameterwerte nicht in Attribute einsetzen. Deshalb werden die Parameternamen am Anfang der erzeugten XHTML-Datei in einer DTD als Entities definiert:
+ &lt;!DOCTYPE dbat [
+ &lt;!ENTITY spec   "spec1">
+ &lt;!ENTITY prefix "backe">
+ ]>
+Die Zeichen &lt; &gt; und vor allem &amp; werden an verschiedenen Stellen in dem HTML-Generator maskiert (d.h. in ihre Ersatzdarstellungen &amp;lt; &amp;gt; &amp;amp; umgesetzt). bzw. diese Ersatzdarstellungen werden wieder aufgelöst. In einer XML-bzw. XHTML-Datei kann ein alleinstehendes &amp; gar nicht notiert werden. Für die richtige Verwendung einer Entity ist deshalb eine etwas komplizierte Notation erforderlich:
+     <ht:br />It also lists the request parameter values:
+     <ht:br />spec=&amp;amp;spec;
+     <ht:br />prefix=&amp;amp;prefix;
+Weiterhin ist zu beachten, dass bei Spezifikationen, die Entities in dieser Weise verwenden, im Aufruf (in der URL) die zugehörigen Parameter nicht weggelassen werden dürfen.
+
+Die Entities können an beliebiger Stelle in der Dbat-Spezifikation verwendet werden, insbesondere im ''href''-Attribut von HTML-Links. Die Notwendigkeit dazu besteht aber eher selten; die meisten Fälle werden mit den ''href=''- bzw. ''link=''-Attributen des ''col''-Elements einfacher gelöst.
+
+== Include - Einbinden von Unterskripten ==
+Der XML-Prozessor in Dbat ermöglich die Einbindung von Unterskripten ("Include-Feature") mit Standard-XML- bzw. SGML-Mitteln. Zunächst müssen alle einzubindenen Unterskripte als sogenannte benannte ''System Entities'' in einer DTD in der "Hauptprogramm"-XML deklariert werden:
+ &lt;?xml version="1.0" encoding="UTF-8" ?&gt;
+ &lt;!DOCTYPE dbat [
+ &lt;!ENTITY inc1 SYSTEM "http://localhost/dbat/spec/sub/include1.xml">
+ &lt;!ENTITY nest SYSTEM "http://localhost/dbat/spec/sub/include11.xml">
+ ]>
+ &lt;dbat>
+  ...
+  &amp;inc1;
+  ...
+ &lt;/dbat>
+Dabei ist ''localhost'' durch die richtige Domain des Dbat-Servers und ''sub'' durch das Unterverzeichnis der Teilanwendung zu ersetzen.
+
+Die Unterskripte ''inc1, nest'' müssen wiederum vollständige, wohlgeformte XML-Dateien sein:
+* '''inc1.xml'''
+ &lt;?xml version="1.0" encoding="UTF-8" ?&gt;
+ &lt;div>
+   &lt;select>&lt;col>count(*)&lt;/col>
+     &lt;from>words&lt;/from>
+   &lt;/select>
+   &amp;nest;
+ &lt;/div>
+Hier wird ein ansonsten wirkungsloses &lt;div&gt;-Element (im <em>dbat/em>-Namensraum) benutzt, um die Forderung nach einem einzelnen Wurzelelement in der XML-Datei zu erfüllen. Für den geschachtelten Aufruf des Unterskripts ''nest'' muss die ENTITY-Deklaration nicht hier, sondern in der DTD im "Hauptprogramm" stehen:
+* '''nest.xml'''
+ &lt;?xml version="1.0" encoding="UTF-8" ?&gt;
+   &lt;select>&lt;col>count(*)&lt;/col>
+     &lt;from>entries&lt;/from>
+   &lt;/select>
+Danach können die Entities so wie Elemente im "Hauptprogramm" und in den geschachtelten Unterskripten aufgerufen werden:
+ &amp;inc1;
+ &amp;nest;
+
+== &lt;choose&gt; - Bedingte Compilierung ==
+Zur Vermeidung von sehr ählichen Spezifikationsdateien mit viel dupliziertem Code ist es manchmal praktisch, wenn die Erzeugung der SQL-Befehle abhängig von Eingabe-Parameterwerten gemacht wird. Dazu interpretiert Dbat die Konstruktion
+ &lt;choose&gt;
+   &lt;when name="parm-name1" match="regul&#xe4;rer Ausdruck 1"&gt;
+     Codest#xfc;ck 1
+   &lt;/when&gt;
+   &lt;when name="parm-name2" match="regul&#xe4;rer Ausdruck 2"&gt;
+     Codest#xfc;ck 2
+   &lt;/when&gt;
+   &lt;otherwise&gt;
+     Codest#xfc;ck 3
+   &lt;/otherwisee&gt;
+ &lt;/choose&gt;
+und erzeugt die Codestücke nur, wenn die betreffenden Bedingungen für die &lt;form&gt;-Parameterwerte erfüllt sind. Die Codestücke müssen aus wohlgeformtem XML bestehen, d.h. insbesondere, dass alle Tags in ''einem'' Codestück eine vollständige Klammerstruktur bilden müssen. Die &lt;choose&gt;-Konstruktion kann auch geschachtelt werden.
+==describe - Data Definition Language (DDL) einer Tabelle oder View anzeigen==
+Mit dem Element 
+ <describe>tabellenname</describe>
+wird eine Tabelle mit einer einzelnen Zelle angezeigt, die die aus den Katalogdaten generierte DDL für die Tabelle bzw. View enthält.
+
+In einer Webseite kann man mit dem Link
+ /dbat/servlet?spec=describe&table=tabellenname
+auf eine Dbat-Spezifikation verweisen, die die DDL einer Tabelle parametergesteuert ausgibt.
+===DDL einer Stored Procduren===
+Mit der gleichen Syntax kann die Deklaration eine Stored Procedure ausgegeben werden. Es darf dazu keine Tabelle oder View mit dem gleichen Namen geben. Es wird eine Anweisung  CREATE PROCEDURE mit den Parametern erzeugt, aber der Code-Inhalt der Stored Procedure kann mit JDBC-Aufrufen nicht ermittelt werden.
+==Gestaltung der Spaltenwerte==
+===CSS-Stile===
+Dbat benutzt für die Formatierung von HTML-Elementen die Stile aus einer Datei ''stylesheet.css''. Die XML-Spezifikationsdateien für einzelne Teil-Anwendungen liegen in Unterverzeichnissen des Verzeichnisses <code>dbat/spec</code> in der Web-Applikation, ebenso wie das CSS-Stylesheet für die Teil-Anwendung. Durch Anpassung dieses Stylesheets kann für jede Teil-Anwendung kann eine individuelle Erscheinungsform erzielt werden.
+
+===Farbige Tabellenzellen===
+''Vor'' einer Datenspalte kann eine künstliche Spalte angegeben werden, die die Einfärbung (oder einen anderen Stil) der nächsten Zelle in der jeweiligen Zeile bestimmt. Die Werte in der künstlichen Spalte stammen wie die eigentlichen Daten aus der SQL-SELECT-Anweisung. 
+ <col ''pseudo="style"'' ...>CASE WHEN daten = 10 THEN 'red' ELSE 'grn' END</col>
+ <col Label="Daten">daten</col>
+ ...
+Der SQL-Wert der Pseudo-Spalte gibt einen Stil aus dem CSS-Stylesheet an:
+ .grn	{ color:black   ; background-color: palegreen	}
+ .red	{ color:black   ; background-color: lightsalmon	} /* or lightpink */
+In der erzeugten HTML-Seite wird der Stil im Attribut ''class'' der folgenden Tabellenzelle notiert:
+ <td class="red">10</td>
+==Gestaltung des Tabellenaufbaus==
+===group: Gruppierung von Tabellenzeilen===
+Normalerweise werden die Spaltenüberschriften einer Tabelle nur in einer einzigen Kopfzeile ausgegeben. Mit dem Attribut ''group'' des ''select''-Elements kann eine Hierachie von Spaltennamen angegeben werden, die sogenannte Gruppenwechsel bewirken. Immer, wenn sich der Wert einer dieser Spalten ändert, wird vor der Zeile die Überschriftenzeile eingeschoben.
+===visible: Unterdrückung identischer Spaltenwerte===
+Bei der [[#Gruppierung_von_Tabellenzeilen|Gruppierung]] von Spaltenwerten besteht manchmal der Wunsch, identische Spaltenwerte in einer Gruppe von Zeilen nur einmal anzuzeigen. 
+
+Dazu kann der Stil ''visible'' bei der Spalte notiert werden:
+ <col style="visible">datenspalte</col>
+Dieser Stil ist - zusammen mit ''invisible'' - im CSS-Stylesheet definiert: 
+ .visible   
+ 	{ color:black; 
+ 	  border-left: 1px solid #aaa;
+ 	  border-right: 1px solid #aaa;
+	  border-top: 1px solid #aaa;
+ 	  border-bottom: none;
+ 	}
+ .invisible 
+ 	{ color:lightyellow; 	
+ 	  border-left: 1px solid #aaa;
+ 	  border-right: 1px solid #aaa;
+ 	  border-top: none;
+ 	  border-bottom: none;
+ 	}
+Der Webseiten-Generator behält das Attribut ''visible'' nur auf dem ersten Vorkommen eines Werts bei und schaltet es in den folgenden Zeilen auf ''invisible'' um, solange der Wert gleich bleibt, bzw. solange kein Gruppenwechsel erfolgt. Die Zellen(werte) sind noch vorhanden. Durch eine Schriftfarbe, die gleich der des Hintergrunds ist, wird aber der optische Eindruck erweckt, als seien die Zellen zu einer vereinigt worden.
+===aggregate: Zusammenfassung von Spaltenwerten===
+Gleiche Werte in Spalten führen oft zu langen, unübersichtlichen Tabellenansichten. Mit den Attributen ''aggregate'' und ''with'' des ''select''-Elements können die Werte in den abhängigen Spalten mehrerer Zeilen in einer Zeile zusammengefasst werden. Die Werte der Spalte(n), die im Attribut ''aggregate'' angegeben wurden, werden mit dem Attributwert von ''with'' (z.B. with=", ") miteinander zu einer Zeichenkette verbunden, solange alle anderen Spaltenwerte gleich sind.
+
+Zum Beispiel wird mit 
+ &lt;select aggregate="sp3" with=",">
+aus dem SELECT-Ergebnis 
+ sp1 sp2 sp3 sp4
+ ---------------
+  A   B   v1  D
+  A   B   v2  D
+  A   B   v3  D
+  A   C   v4  E
+  A   C   v5  E
+  A   C   v6  E
+  B   C   v7  F
+  B   C   v8  F
+  B   C   v9  F
+die aggregierte ("verdichtete") Darstellung
+ sp1 sp2 sp3        sp3
+ ----------------------
+  A   B   v1,v2,v3   D
+  A   C   v4,v5,v6   E
+  B   C   v7,v8,v9   F
+erzeugt und ausgegeben.
+
+===with="pivot": Pivottabellen===
+Mit der Angabe 
+ &lt;select aggregate="spalte_p" pivot=yes">...
+kann eine Pivot-Tabellen-Darstellung erzeugt  werden.
+
+Angegeben wird die vorletzte Spalte p, die die Spaltenüberschriften der Pivottabelle enthält. Die letzte Spalte p+1 enthält die Werte in der Matrix. Die ersten p-1 Spalten stehen am Anfang einer Zeile der Pivottabelle. Das SELECT-Ergebnis muss nach den ersten p Spalten sortiert sein, und die Werte in der Spalte p müssen für jede Gruppe von Werten der Spalten 1 bis p-1 vollständig ausgegeben werden.
+
+Zum Beispiel wird mit 
+ &lt;select aggregate="sp3" with="pivot">
+aus dem SELECT-Ergebnis 
+ sp1 sp2 sp3 sp4
+ ---------------
+ ' ' ' '  c1  v0
+ ' ' ' '  c2  v0
+ ' ' ' '  c3  v0
+  A   B   c1  v1
+  A   B   c2  v2
+  A   B   c3  v3
+  A   C   c1  v4
+  A   C   c2  v5
+  A   C   c3  v6
+  B   C   c1  v7
+  B   C   c2  v8
+  B   C   c3  v9
+die Pivot-Darstellung
+ ' ' ' '  c1  c2  c3
+ -------------------
+  A   B   v1  v2  v3
+  A   C   v4  v5  v6
+  B   C   v7  v8  v9
+erzeugt und ausgegeben.
+
+===HTML in SQL-Ausdrücken===
+Um sicherzustellen, dass die Zeichen &lt; &gt; und vor allem &amp; in SQL-Spaltenwerten nicht die XHTML-Syntax der Ausgabeseite zerstören, ersetzt der Generator diese Zeichen in den Spaltenwerten alle durch ihre Ersatzdarstellungen &amp;lt; &amp;gt; &amp;amp;. Dadurch können die Spaltenwerte eigentlich nicht mit HTML-Elementen formatiert werden. Durch einen besonderen Zweig im Generator wird genau das aber ermöglicht. Der Effekt tritt ein, wenn der SQL-Ausdruck für die Spalte ein "&lt;"-Zeichen enthält, und es muss dann sichergestellt sein, dass die eigentlichen Spaltenwerte aus der Tabelle/View die kritischen Zeichen nicht enthalten, bzw. dass sich immer wohlgeformtes XHTML ergibt.
+==Verzeichnisstruktur für Spezifikationsdateien==
+Unter einer Dbat-Instanz können verschiedene Teilanwendungen ablaufen. Die zugehörigen Spezifikationsdateien werden in Unterverzeichnissen relativ zu 
+ webapps/dbat/spec  - im Servlet-Container
+ dbat/web/spec      - im Entwicklungsverzeichnisbaum
+abgelegt.Auf der obersten Ebene (dbat/spec) sollten nur wenige, allgemeingültige XML-Spezifikationen liegen. 
+
+Die Spezifikationsdateien werden innerhalb der Dbat-Skripte durch das ''link''-Attribut des ''col''-Elements mit einer relativen Pfadangabe (ohne führenden "/") aufgerufen:
+ &lt;col link="test/selec01"&gt;entry&lt;/col&gt;
+Verweise von anderen Seiten oder cgi-bin-Skripten müssen natürlich den vollständigen URL angeben, zum Beispiel
+ http://localhost/dbat/servlet?spec=test.selec01
+Innerhalb des relativen Spezifikationsnamen kann das Pfad-Trennzeichen "/" durch "." (analog zu der Notation von Java-Klassen) ersetzt werden. Das hat den Vorteil, dass der Unterpfad im URL-Feld des Browsers besser zu erkennen ist.
+
+Die Unterverzeichnisse für die Teilapplikationen enthalten verschiedene Standard-Dateien, mit denen ein individuelles Erscheinungsbild erzeugt werden kann. 
+===index.xml===
+Dies ist die Startseite für eine Teilanwendung, die ggf. eine Grafik (mit verweissensitiven Bereichen) und ein Inhaltsverzeichnis der Skripte für diese Teilanwendung enthalten sollte. Für das Inhaltsverzeichnis gibt es ein Verfahren (vgl. ''dbat/makefile''), das mit dem XSLT-Stylesheet ''dbat/etc/xslt/gen_spec_index.xsl'' die MySQL-Tabelle ''spec_index'' füllt. 
+
+In ''index.xml'' wird diese Tabelle dann ausgewertet, und es werden alle vorhandenen Skripte mit ihren Titeln, Kommentaren und Parametern aufgelistet. Über den Link auf dem Skriptnamen kann man jedes Skript in der Liste mit seinen Default-Parametern probeweise aufrufen.
+===stylesheet.css===
+Jede Teilanwendung kann mit einem eigenen Cascaded Stylesheet ein individuelles Aussehen bekommen.
+===Verweisumlenkung===
+Manchmal wurden Links auf bestimmte Abfragen veröffentlicht, die später umbenannt und/oder in ein anderes Unterverzueichnis verschoben wurden. Für eine Übergangszeit kann es dann sinnvoll sein, den alten Verweis auf den neuen Ablageort umzulenken.
+Dazu benennt man die Spezifikationsdatei ''alte_Abfrage.xml'' um in ''alte_Abfrage.redir'', löscht ihren gesamten Inhalt und ersetzt ihn durch eine Zeile:
+  subdir/neue_Abfrage.xml
