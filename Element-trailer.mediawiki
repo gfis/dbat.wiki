@@ -1,4 +1,4 @@
-=== &lt;trailer select="optionList" /&gt; ===
+=== &lt;trailer [select="optionList"] /&gt; ===
 By default Dbat prints a trailer line of the following format at the end of the output page:
  Output on 2012-06-22 08:37:00 by Dbat script test/with_cte, Excel, more
  111111111 2222222222222222222 333333  44444444444444444444  55555  6666
