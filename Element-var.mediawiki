@@ -1,4 +1,4 @@
-=== &lt;var name="Name" [type="SQL type"] [init="initial value"] [ix="index"] /&gt; ===
+=== &lt;var name="Name" [type="sqlType"] [init="initialValue"] [ix="index"] /&gt; ===
 This element is very similiar to the  <code><parm/></code> element. It inserts a "host" variable into the SQL statement. The value of the variable will be taken from an identically named HTTP request parameter, or, if the latter is missing, from the <code>init=</code> attribute of the <code><var/></code> element. If there are several HTTP request parameters with the same name, the <code>ix=</code> attribute can specify which one to take: the first occurrence of the parameter is addressed by <code>ix="0"</code>, the second by <code>ix="1"</code> and so on.
 ==== Example ====
 test/var01.xml:
