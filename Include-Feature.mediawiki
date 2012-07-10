@@ -1,0 +1,67 @@
+When a Dbat XML specification file contains repeated portions of text, these portions can be exported to separate files which 
+are ''included'' in the main specification. 
+===Declaration of External Entities===
+The include feature is realized by so called external entities, an XML feature inherited from the predecessor language, SGML. 
+External entities behave more or less like files with a name and some content. 
+
+In order to include a file in a Dbat specification, the corresponding entity must be declared once in a document type at the 
+beginning of the main specification file. This document type must also contain the entity declarations of any nested include files.
+The syntax of such declarations is show in the following example:
+ &lt;?xml version="1.0" encoding="UTF-8" ?&gt;
+ &lt;!DOCTYPE dbat [
+ &lt;!ENTITY rem01 SYSTEM   "http://localhost:8080/dbat/spec/test/include01.xml"&gt;
+ &lt;!ENTITY loc01 SYSTEM   "file:///home/gfis/work/webapps-super/dbat/web/spec/test/include01.xml"&gt;
+ &lt;!ENTITY rel01 SYSTEM   "test/include01.xml"&gt;
+ &lt;!ENTITY loc12 SYSTEM   "http://localhost:8080/dbat/spec/test/include12.xml"&gt;
+ ]&gt;
+The so called system identifier may be a URL, or a reference to a file on the machine where the web application runs, usually a 
+(remote) web server. Such references without a URL schema are interpreted relative to Dbat's main specification directory.
+
+For <code>file://</code> URLs on Windows machines, there is a special notation for drive letters  which is understood by 
+InternetExplorer:
+ file://'''/c|'''/Program%20Files/xampp/tomcat/dbat/spec/test/include01.xml
+Of course, non-URL characters must be escaped with the usual "%xx" hexadecimal notation, and InternetExplorer does not take the "+"
+sign for a space character, but needs %20 instead.
+===Usage===
+Once an external entity is declared, it can be used with an entity reference of the form
+ &amp;rem01;
+The XML processor replaces all such references by the contents of the referenced files, even if the reference occures in the
+replacement text. Even replacement loops can be created, but they lead to a catastrophal error in the processor (stack overflow).
+
+If the replacement has several levels, it is important to note that the entity declaration must be written in the outermost 
+Dbat specification which uses the include feature.
+===Content of an Included File===
+The text which can be included should be wellformed XML. In essence this means that element tags must be properly nested. An 
+include file cannot contain a start tag for an XML element which is not closed, or an end tag which is not opened. Furthermore,
+character entities (&amp;lt; &amp;gt; &amp;amp;) must be used for the characters &lt; &gt; &amp;, and the file should start
+with an XML declaration:
+ &lt;?xml version="1.0" encoding="UTF-8" ?&gt;
+ &lt;div xmlns   ="http://www.teherba.org/2007/dbat"
+         xmlns:ht="http://www.w3.org/1999/xhtml"  &gt;
+    &lt;ht:h4&gt;Nested include file &lt;ht:em&gt;include12.xml&lt;/ht:em&gt;&lt;/ht:h4&gt;
+     &lt;select limit="2048"&gt;
+         &lt;col label="Name"       &gt;name&lt;/col&gt;
+         &lt;col label="Birthdate"  &gt;birth&lt;/col&gt;
+         &lt;from&gt;c01&lt;/from&gt;
+         &lt;where&gt;name like '&lt;parm name="name" /&gt;%'
+         &lt;/where&gt;
+         &lt;counter desc="Person,s"/&gt;
+     &lt;/select&gt;
+ &lt;/div&gt;
+An HTML &lt;div&gt; element can be used as root element for text which is not embedded in some other XML element (&lt;div&gt; is
+ignored by Dbat). 
+===Implementation===
+XML processors usally support external entities and therefore the include feature "for free". With the proper declaration of external
+entities, the SAX processor in Java properly inserts the elements of the included files in the stream of SAX events, even for nested
+references.
+
+The only addition in Dbat is the handling of external entities with relative paths, which is implemented in 
+<code>SpecificationHandler.resolveEntity</code>. The system identifier is directly taken as a reference to the file
+if the system identifier starts with on of the schemas:
+* http://
+* ftp://
+* file://
+Otherwise, it is interpreted as a filename relative to the main directory 
+for Dbat's specifications (e.g. <code>.../tomcat/webapps/dbat/spec</code>).
+===Test Cases===
+* I02, W14
