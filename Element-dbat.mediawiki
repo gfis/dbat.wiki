@@ -1,0 +1,75 @@
+=== Root Element &lt;dbat attributes ...&gt; ... &lt;/dbat&gt; ===
+The root element of Dbat specifications contains a series of HTML and SQL oriented sub-elements, which together
+generate one dynamic web page. There must be exactly one such root element in each Dbat specification XML file,
+and the root element is only preceeded by the XML declaration. No other elements may follow.
+==== Minimal Example ====
+test/minimal.xml:
+    <?xml version="1.0" encoding="UTF-8" ?>
+    <dbat   xmlns   ="http://www.teherba.org/2007/dbat"
+            xmlns:ht="http://www.w3.org/1999/xhtml">
+        <ht:h3>This page is intentionally left blank.</ht:h3>
+        <trailer select="" />
+    </dbat>
+==== Attributes ====
+The root has a few namespace declarations ("xmlns attributes"), and a set of optional attributes which
+define overall properties of the specification. The possible attributes and their values are defined
+in the Java method <code>SpecificationHandler.startElement</code> in the section for <code>ROOT_TAG</code>
+rather at the beginning. The following example specifies all possible attributes:
+    <?xml version="1.0" encoding="UTF-8" ?>
+    <dbat   xmlns   ="http://www.teherba.org/2007/dbat"
+            xmlns:ht="http://www.w3.org/1999/xhtml"
+            conn="worddb"
+            encoding="ISO-8859-1"
+            headers="false"
+            javascript="ajax1.js"
+            lang="de"
+            stylesheet="/dbat/other.css"
+            target="_blank"
+            title="Complete Example"
+            xslt="identity.xsl"
+            >
+        <ht:h3>This page is intentionally left blank.</ht:h3>
+        <trailer select="" />
+    </dbat>
+
+Descriptions of the root element's attributes now follow in alphabetical order.
+===== conn =====
+This attributes defines which database connection should be used for SQL instructions.
+The value of the <code>conn=</code> attribute is usually a short identifier which refers
+to a datasource, or a database connection which is defined in a properties file.
+===== encoding =====
+Dbat emits web pages in UTF-8 by default. With this attribute, another output encoding, for example <code>ISO-8859-1</code>
+(Latin-1, "ANSI", a subset of Windows codepage 1252) can be specified.
+===== headers =====
+This boolean attribute defaults to "true", which means that the generated HTML tables carry header rows.
+With <code>headers="false"</code> the headers can be suppressed, which sometimes yields in more pleasing layout
+if the SQL query result has zero rows.
+===== javascript =====
+This attribute specifies a Javascript file which should be referenced in the HTML <code>head</code> element.
+The filename is always relative to the subdirectory of the XML specification.
+".js" is appended to the specified name if such an ending is missing.
+===== lang =====
+The value is a two-letter ISO country code and defines the user interface language.
+It influences comments, help texts, other auxillary pages and messages.
+Except for the default "en" (English), Dbat currently only knows "de" (Deutsch, German).
+===== stylesheet =====
+By default, a Dbat specification expects a cascaded stylesheet file with the name <code>stylesheet.css</code>
+in the same subdirectory as the specification itself.
+
+The <code>stylesheet=</code> attribute denotes a different link to the CSS file. The value may be:
+* a filename relative to the web application's "context root", that is relative to <code>/dbat</code>,
+* an absolute filename starting with "/", which denotes a CSS file on the same web server (this may be security hole),
+* a complete URL starting with <code>http://</code> or <code>ftp://</code> denoting a CSS file elsewhere.
+".css" is appended to the specified name if such an ending is missing.
+===== target =====
+This attribute acts on all links in the generated HTML page, and sets the attribute <code>target=</code> of the
+corresponding <code>a</code> elements. For example, <code>target="_blank"</code> will open all links
+in a new browser windows or tab.
+===== title =====
+This attribute specifies the content of the <code>title</code> element of the generated HTML page,
+that is the text in the (blue) top line of the browser window or tab.
+===== xslt =====
+This attribute specifies a XSLT transformation stylesheet which is applied before the resulting
+XML content is output.
+The filename is always relative to the subdirectory of the XML specification.
+".xsl" is appended to the specified name if such an ending is missing.

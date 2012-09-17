@@ -3,5 +3,6 @@ The XML elements in Dbat specfications all belong to the namespace
 They are recognized and interpreted in the SAX handler class <code>SpecificationHandler</code>. The precise syntax is defined there and in the XML schema
  dbat/etc/xslt/dbat.2007.xsd
 The follwing elements are currently described:
+* [[Element dbat]] - the XML document root element
 * [[Element trailer]]  - <code><trailer [select="optionList"] /></code>
 * [[Element var]] - <code><var name="Name" [type="sqlType"] [init="initialValue"] [ix="index"] /></code>

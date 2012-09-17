@@ -76,9 +76,11 @@ The XSLT generation and the subsequent recreation and population of the database
 in <code>dbat/makefile</code>: 
  make spec_index
 ==Parameter Checking==
-There is another XSLT file <code>dbat/etc/gen_parm_xrf.xsl</code> which is run over all XML specifications 
+There is another XSLT file <code>dbat/etc/gen_parm_xref.xsl</code> which is run over all XML specifications 
 <code>dbat/web/spec//*.xml</code>, and which generates SQL INSERT statements for a database table which is used
 by the specification <code>dbat/web/spec/maint/spec_outline.xml</code> to show:
 * links to specifications which cannot be found,
+* references to parameters which are not known in the target specification,
+* a crossreference of all parameter usages.
 
 
