@@ -1,8 +1,15 @@
 The XML elements in Dbat specfications all belong to the namespace
  xmlns:db="http://www.teherba.org/2007/dbat"
-They are recognized and interpreted in the SAX handler class <code>SpecificationHandler</code>. The precise syntax is defined there and in the XML schema
+They are recognized and interpreted in the SAX handler class <code>SpecificationHandler</code>. 
+The precise syntax is defined there and in the XML schema
  dbat/etc/xslt/dbat.2007.xsd
-The follwing elements are currently described:
+The following XML elements are currently described:
+* [[Element counter]] - <code><counter [desc="[singular-form[,plural-ending[,zero-form]]]"] /></code>, 
+a subelement of <code><select> ... </select></code> which denotes the number of rows in the result set table
 * [[Element dbat]] - the XML document root element
-* [[Element trailer]]  - <code><trailer [select="optionList"] /></code>
-* [[Element var]] - <code><var name="Name" [type="sqlType"] [init="initialValue"] [ix="index"] /></code>
+* [[Element parm]] - <code><parm name="Name" [type="sqlType"] [init="initialValue"] [ix="index"]  [list="box|char|int"] /></code>,
+a placeholder for dynamic "host" variables which are textually replaced
+* [[Element trailer]]  - <code><trailer [select="optionList"] /></code> which specifies the components of the 
+informative line at the end of the output page
+* [[Element var]] - <code><var name="Name" [type="sqlType"] [init="initialValue"] [ix="index"] /></code>, 
+similiar to the <code><parm /></code> element, but for "host" variables in static SQL

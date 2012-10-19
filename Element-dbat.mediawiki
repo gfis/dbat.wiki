@@ -34,7 +34,7 @@ rather at the beginning. The following example specifies all possible attributes
 
 Descriptions of the root element's attributes now follow in alphabetical order.
 ===== conn =====
-This attributes defines which database connection should be used for SQL instructions.
+This attribute defines which database connection should be used for SQL instructions.
 The value of the <code>conn=</code> attribute is usually a short identifier which refers
 to a datasource, or a database connection which is defined in a properties file.
 ===== encoding =====
