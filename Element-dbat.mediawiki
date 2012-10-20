@@ -47,7 +47,7 @@ if the SQL query result has zero rows.
 ===== javascript =====
 This attribute specifies a Javascript file which should be referenced in the HTML <code>head</code> element.
 The filename is always relative to the subdirectory of the XML specification.
-".js" is appended to the specified name if such an ending is missing.
+<code>.js</code> is appended to the specified name if such an ending is missing.
 ===== lang =====
 The value is a two-letter ISO country code and defines the user interface language.
 It influences comments, help texts, other auxillary pages and messages.
@@ -58,9 +58,9 @@ in the same subdirectory as the specification itself.
 
 The <code>stylesheet=</code> attribute denotes a different link to the CSS file. The value may be:
 * a filename relative to the web application's "context root", that is relative to <code>/dbat</code>,
-* an absolute filename starting with "/", which denotes a CSS file on the same web server (this may be security hole),
+* an absolute filename starting with <code>/</code>, which denotes a CSS file on the same web server (this may be security hole),
 * a complete URL starting with <code>http://</code> or <code>ftp://</code> denoting a CSS file elsewhere.
-".css" is appended to the specified name if such an ending is missing.
+<code>.css</code> is appended to the specified name if such an ending is missing.
 ===== target =====
 This attribute acts on all links in the generated HTML page, and sets the attribute <code>target=</code> of the
 corresponding <code>a</code> elements. For example, <code>target="_blank"</code> will open all links
@@ -72,4 +72,4 @@ that is the text in the (blue) top line of the browser window or tab.
 This attribute specifies a XSLT transformation stylesheet which is applied before the resulting
 XML content is output.
 The filename is always relative to the subdirectory of the XML specification.
-".xsl" is appended to the specified name if such an ending is missing.
+<code>.xsl</code> is appended to the specified name if such an ending is missing.

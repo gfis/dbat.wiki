@@ -1,16 +1,20 @@
 === &lt;counter [desc="particleList"] /&gt; ===
-The number of rows retrieved by a <code><select> ... </select></code> element can be shown below 
+The number of rows retrieved by a <code>[[Element select|select]]</code> element can be shown below 
 the result table with the optional <code><counter desc="..." /></code> element. 
-The <code><counter /></code> element is a subelement of the <code><select> ... </select></code> element,
-and it should be noted directly before the end tag of the latter.
-The counter is visible for the following formats only:
+The <code><counter /></code> element is a subelement of the <code>select</code> element,
+and it should be noted directly before the end tag of the latter:
+ <select>
+   ...
+   <counter desc="row,s" />
+ </select>
+The row counter is visible for the following formats only:
 * HTML
 * Wiki
-For all other formats, the counter is shown in a comment (if that format supports comments at all).
+For all other formats, the row counter is shown in a comment (if that format supports comments at all).
 
 The  <code><counter /></code> element has a single, optional attribute <code>desc="..."</code> 
-which specifies the word (a noun) to be written
-behind the row count. To some degree, this noun can be declined depending on the row count.
+which specifies the word (a noun) to be written behind the row count. 
+To some degree, this noun can be declined depending on the row count.
 The attribute may consist of up to 3 word particles which are separated by commas:
  singular[,plural-ending[,zero-form]]
 Depending on the number of word particles (resp. the number of commas), the following cases are possible:
