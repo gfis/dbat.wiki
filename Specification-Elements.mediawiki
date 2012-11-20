@@ -20,3 +20,4 @@ The following language elements are currently described:
 * <code>[[Element-trailer|trailer]]</code>  - <code><trailer [select="optionList"] /></code> which specifies the components of the informative line at the end of the output page
 * <code>[[Element-var|var]]</code> - <code><var name="Name" [type="sqlType"] [init="initialValue"] [ix="index"] /></code>, similiar to the <code><parm /></code> element, but for "host" variables in static SQL
 * <code>[[Conditional-Interpretation|choose - when - otherwise]]</code> - conditional interpretation of components of a specification
+* <code>[[Include-Feature|Including feature]]</code> - including common XML fragments with XML entities
