@@ -1,14 +1,14 @@
-The XML elements in Dbat specifications define a application specific language 
-which is recognized and interpreted in the SAX handler class <code>SpecificationHandler</code>. 
+The XML elements in Dbat specifications define an application specific language 
+which is recognized and interpreted by the SAX handler class <code>SpecificationHandler</code>.
 ===XML Namespaces ===
-XML elements which should be interpreted by Dbat must be belong to the namespace
+XML elements which should be interpreted by Dbat must belong to the namespace
  xmlns:db="http://www.teherba.org/2007/dbat"
 The root element may also contain plain HTML elements, which are passed by Dbat to the result page
 (if that is in HTML format) without modifications. The HTML elements must belong to the namespace
  xmlns:ht="http://www.w3.org/1999/xhtml"
 The namespace prefixes <code>db:</code> and <code>ht:</code> are used by convention. One of them 
 can be omitted. It is a matter of taste whether the Dbat elements or the HTML elements are placed
-in the default namespace (without prefix). Usually the prefix is omitted which occurs more often.
+in the default namespace (without prefix). Usually that prefix is omitted which occurs most often.
 ===XSD Schema===
 The precise syntax is defined there and in the XML schema
  dbat/etc/xslt/dbat.2007.xsd 
@@ -19,5 +19,6 @@ The following language elements are currently described:
 * <code>[[Element-parm|parm]]</code> - <code><parm name="Name" [type="sqlType"] [init="initialValue"] [ix="index"]  [list="box|char|int"] /></code>, a placeholder for dynamic "host" variables which are textually replaced
 * <code>[[Element-trailer|trailer]]</code>  - <code><trailer [select="optionList"] /></code> which specifies the components of the informative line at the end of the output page
 * <code>[[Element-var|var]]</code> - <code><var name="Name" [type="sqlType"] [init="initialValue"] [ix="index"] /></code>, similiar to the <code><parm /></code> element, but for "host" variables in static SQL
+* <code>[[Element-with|with]]</code> - <code><with /></code> for the definition of Common Table Expressions
 * <code>[[Conditional-Interpretation|choose - when - otherwise]]</code> - conditional interpretation of components of a specification
-* <code>[[Include-Feature|Including feature]]</code> - including common XML fragments with XML entities
+* [[Include-Feature|Include feature]] - how to include common code fragments with standard XML syntax (entities)

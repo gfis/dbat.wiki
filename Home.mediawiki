@@ -3,8 +3,8 @@ and - with appropriate JDBC drivers - even MS-Excel spreadsheets and plain text 
 The tool is called on the commandline, in a <code>makefile</code> or an <code>ant</code> script. 
 It can query tables, issue other SQL statements like CREATE, INSERT, UPDATE, DELETE, and it may export the SQL definition of a table and its contents.
 
-SQL statements can be read from a file. The output may be plain (tab separated) text, XHTML, XML, SQL, MediaWiki tables, JSON 
-and several other formats. For common queries like count(*) or x, count(x) ... group by x there are commandline shortcuts.
+SQL statements can be read from a file. The results can be presented in plain (tab separated) text, XHTML, XML, SQL, MediaWiki tables, JSON 
+and several other [[Output Formats|formats]]. For common queries like count(*) or x, count(x) ... group by x there are commandline shortcuts.
 
 The tool can be called from Java programs for a quick and simple query from a database.
 
@@ -15,6 +15,7 @@ The English documentation is work in progress. Some pages were already started:
 * [[Specification Elements]]
 * [[Auxiliary Web Pages]]
 * [[JDBC Driver Configuration]]
+* [[Output Formats]]
 * [[Software Quality]]
 * [[SQLJ Support]]
 * [[Test Suite]]

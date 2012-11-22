@@ -1,5 +1,5 @@
-During the development of Dbat a set of principles was used in order to enhance the readability,it
-reusability and quality of the code. These principles are listed in this section in no particular order.
+During the development of Dbat a set of principles was used in order to enhance the readability, the
+reusability and the quality of the code. These principles are listed in this section in no particular order.
 ==Java Coding==
 Sun's coding conventions are obeyed in most cases.
 
@@ -10,13 +10,13 @@ The import statements are listed in 3 groups, each in lexicographical order:
 # packages <code>java.*, javax.*</code>
 # other packages, e.g. <code>org.xml.*, org.apache.*</code>
 
-There is only one remarable design pattern used in Dbat: the ''Factory'' pattern (<code>org.teherba.dbat.TableFactory</code>) for 
-the various output format generators.
+There is only one remarkable design pattern used in Dbat: the ''Factory'' pattern (<code>org.teherba.dbat.TableFactory</code>) for 
+the various [[Output Formats|output format]] generators.
 
 Rather intensive use is made of SAX2 driver technology for XML processing. 
 The content handler is <code>org.teherba.dbat.SpecificationHandler</code>
 
-All code should be indented with multiples of 4 spaces, and no tabs should be used.
+All code should be indented with multiples of 4 spaces, and no tabs should be used in the source code.
 ===No Java Server Pages===
 Though Java web applications often use Java Server Pages (JSPs) for the presentation layer, Dbat avoids them for the following
 reasons:
@@ -36,9 +36,10 @@ In the generated HTML pages the method names carry links to the Java source code
 is included in the web application by
  ant dist
 It can be reached from the ''more'' [[Auxiliary Web Pages|auxiliary page]].
-
+==Change Management==
+The history of bugs, feature requests and their implementation state is maintained on the [[Change Management]] wiki page.
 ==Test Suite==
-Subdirectory <code>dbat/test</code> contains a [[Test Suite]] with a set of more than 170 elementary test cases (in file <code>all_test.cases</code>)
+Subdirectory <code>dbat/test</code> contains a [[Test Suite]] with a set of more than 190 elementary test cases (in file <code>all_test.cases</code>)
 which address most of Dbat's features. 
 
 ==XML Schema Validation==
@@ -82,5 +83,3 @@ by the specification <code>dbat/web/spec/maint/spec_outline.xml</code> to show:
 * links to specifications which cannot be found,
 * references to parameters which are not known in the target specification,
 * a crossreference of all parameter usages.
-
-

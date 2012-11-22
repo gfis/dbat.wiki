@@ -1,0 +1,17 @@
+A change has a unique identifier <code>#nnnnc</code> with a sequential number ''nnnn'' and a type code ''c'' which may be:
+* B - bug report
+* C - change request (new functionality)
+* E - enhancement request (modifications for better software quality, "nice to have")
+==Open==
+These changes will be implemented in the near future:
+* #1003E Move URIReader.java to the new <code>org.teherba.common</code> package. (2012-11-22, Gfis)
+* #1004C Replace <code>test/all_tester.pl</code> by RegressionTester, and adapt <code>test/all_test.cases</code> and the <code>makefile</code>. (2012-11-22, Gfis)
+==Closed==
+These changes were released with a <code>git commit</code>.
+====2012-11-22: bb85fda====
+* #1001B The list of format codes in the help page shows <code>null</code> instead of the format description text. (2012-11-22, Gfis)
+* #1005E Testcases TN1, TN2, TN3 for table names in output, H03, H04 for web help page. (2012-11-22, Gfis)
+==Postponed==
+These changes can be implemented, but the time horizon is unspecified.
+* #1000E Define a parameter which suppresses the output of value <code>null</code> in separated formats csv, tsv. (2012-11-21, bald)
+* #1002E The list of format codes in the help page should be alphabetically ordered (in constructor TableFactory()). (2012-11-22, Gfis)

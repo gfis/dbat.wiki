@@ -1,0 +1,16 @@
+The help page shows:
+* ''usage'' information with the available options on the commandline,
+* the included JDBC drivers and their versions,
+* the possible output formats.
+This information is shown either
+* with the <code>-h</code> option on the commandline, or
+* on the help page which is linked on the ''more'' [[Auxiliary Page|auxiliary page]].
+
+On the web page, the help information text is language dependant.
+===Implementation===
+The help texts for English and German are defined in <code>Messages.java</code> together with
+the static method <code>getHelpText</code> which retrieves them. 
+The list of JDBC drivers is retrieved there from the enumeration <code>DriverManager.getDrivers()</code>.
+The list of output formats is retrieved via <code>TableFactory.getHelpList(language)</code>.
+===Test Cases===
+H01, H02 
