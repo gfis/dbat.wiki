@@ -2,13 +2,27 @@ A change has a unique identifier <code>#nnnnc</code> with a sequential number ''
 * B - bug report
 * C - change request (new functionality)
 * E - enhancement request (modifications for better software quality, "nice to have")
+
+Below there is a list of the modifications (top = latest) with references to the commit checksum (first 7 of 40 digits) 
+in the [https://github.com/gfis/dbat/commits/master githib commit history].
 ==Open==
 These changes will be implemented in the near future:
-* #1003E Move URIReader.java to the new <code>org.teherba.common</code> package. (2012-11-22, Gfis)
 * #1004C Replace <code>test/all_tester.pl</code> by RegressionTester, and adapt <code>test/all_test.cases</code> and the <code>makefile</code>. (2012-11-22, Gfis)
 ==Closed==
 These changes were released with a <code>git commit</code>.
-====2012-11-22: bb85fda====
+====2012-12-10: eaa66d1...====
+* #1010E All stylesheets should contain a style declaration. (2012-12-03, bald)
+ table.sortable thead {
+     cursor: pointer
+     }
+* #1009E HTML tables which are sortable should contain a <code><thead>...</thead></code> element. (2012-12-03, bald)
+* #1008E If the counter element has 3 parts, and if there are 0 rows, the 3rd part should be printed alone without a "0" prefix. (2012-12-03, bald)
+* #1003E Move URIReader.java to the new <code>org.teherba.common</code> package. (2012-11-22, Gfis)
+====2012-11-29: 2fc973e...====
+* #1007E: HTML tables should be sortable by a click on the column's header cell; implement it with [http://www.kryogenix.org/code/browser/sorttable/sorttable.js http://www.kryogenix.org/code/browser/sorttable/sorttable.js] (2012-11-28, bald)
+====2012-11-28: d6217d0...====
+* #1006E: -o switch and options commit=250, trim=2, null=1 (2012-11-27, bald)
+====2012-11-22: bb85fda...====
 * #1001B The list of format codes in the help page shows <code>null</code> instead of the format description text. (2012-11-22, Gfis)
 * #1005E Testcases TN1, TN2, TN3 for table names in output, H03, H04 for web help page. (2012-11-22, Gfis)
 ==Postponed==

@@ -1,0 +1,31 @@
+HTML is the format which is used most often in Dbat applications, and it
+implements the most complete and specialized set of table presentation features,
+among them cascaded styles (e.g. colored table cells), sortable columns, clickable
+links on column values and the like.
+
+===Sortable Columns===
+Under certain conditions all columns in the output tables in a Dbat specification
+can be made sortable. The rows of the table are reordered with respect to the
+values in a column when the user clicks on that column's header cell. A second
+click on the same header cell reverses the ordering (ascending &lt;-&gt; descending).
+
+The sort feature is enabled when:
+# the root element of the specification contains an attribute <code><dbat ... javascript="spec/sorttable.js" ...></code>,
+# there is a corresponding JavaScript file <code>dbat/web/spec/sorttable.js</code>.
+The script <code>sorttable.js</code> was written by Stuart Langridge and plcaed under the very open [http://www.kryogenix.org/code/browser/licence.html MIT license].
+The script can be downloaded from [http://www.kryogenix.org/code/browser/licence.html kryogenix.org].
+ 
+Furthermore, there should be a style declaration in all applicable stylesheets in the subdirectories under <code>dbat/web/spec</code>:
+ table.sortable thead {
+     cursor: pointer
+     }
+
+===Implementation===
+<code>HTMLTable</code> is derived from <code>XMLTable</code> which is in turn 
+derived from <code>BaseTable</code>. It is language sensitive
+and makes use of <code>Messages</code> for language dependant text portions.
+
+For the sort feature there is a local variable <code>isSortable</code> which
+controls the special behaviour. This variable is set to <code>true</code>
+whenever the <code>javascript=</code> attribute ''starts with'' <code>spec/sort</code> or <code>./sort</code>. 
+Therefore, several variants of sorting JavaScripts with differing names can be used.

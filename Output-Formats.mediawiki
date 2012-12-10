@@ -3,10 +3,10 @@ This can be HTML for web pages, XML, tab or comma separated text, or several oth
 The output format is specified behind the <code>-m</code> option on the commandline, or with parameter <code>mode=</code> in an HTTP request. 
 
 The implemented output format codes are shown with <code>-h</code> on the commandline or on the [[Help Page|help page]]. 
-There are the following groups of formats:
+===Groups of Output Formats===
 ====Structured====
 * <code>[[Format html|html]]</code> - XHTML
-* <code>[[Format xml|html]]</code> - XML
+* <code>[[Format xml|xml]]</code> - XML
 * <code>[[Format xls|xls]]</code> - Microsoft Excel (2003 XML format) Spreadsheet
 * <code>[[Format json|json]]</code> -  JavaScript Object Notation
 * <code>[[Format wiki|wiki]]</code> -  MediaWiki table format

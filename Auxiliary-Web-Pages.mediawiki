@@ -1,9 +1,9 @@
-Besides the page for the individual XML specification, Dbat's web application contains a set of standardized auxiliary pages which 
+Besides the page for the individual XML specification, Dbat's web application contains a set of auxiliary pages which 
 are mainly reached via the ''more'' link in the page trailer. These secondary pages include:
-* the ''More'' page itself,
-* the ''Help'' page for a synopsis of the commandline options and arguments,
+* the ''More'' page itself which has links to the other auxiliary pages,
+* the [[Help Page]] with a synopsis of the commandline options and arguments,
 * the ''MetaInf'' page with links to the (Apache) license, notices for foreign include software, and the JAR Manifest for the application,
-* the page for an [[SQL Console]] where SQL instructions can directly be entered and executed,
+* the [[SQL Console]] page where SQL instructions can directly be entered and executed,
 * the ''Validate'' page where the patterns needed for the <code>valid</code> attribute of input fields can be entered and tested,
 * the generated API documentation (Javadoc) for all Java code in Dbat,
 * some other static documentation pages.
@@ -16,16 +16,16 @@ write than ordinary Java classes, but in practice they have several drawbacks:
 * they do not properly decode URLs which contain encoded UTF-8 characters.
 Therefore all JSP code was rewritten in Java.
 ====Subpackage ''view''====
-For each auxiliary page there is a single class <code>org.teherba.dbat.view.''name''Page</code>. The main method in these classes 
-still is <code>forward</code>, as it were in the JSP implementation. 
+For each auxiliary page there is a single class in package <code>org.teherba.dbat.view</code>. 
+The important method in these classes still is <code>forward</code>, as it were in the JSP implementation. 
 ====HTTP Request Parameter ''view'' ====
 The individual page is entered with a parameter <code>view</code> which takes the following values:
 * absent or empty: normal interpretation of the <code>spec</code> HTTP parameter and output of the corresponding result set(s),
 * <code>del|del2|dat|ins|ins2|upd|upd2|sear</code> for the different phases of a CRUD interactive view,
 * <code>license</code>, <code>manifest</code> and <code>notice</code> for subentries in the ''MetaInf'' page
-* <code>con</code> and <code>con2</code> 
-* <code>help</code>
+* <code>con</code> and <code>con2</code>  
+* <code>help</code> 
 * <code>validate</code>
 ===Test Cases===
-* SC1. SC2 for the SQL Console
-* H01, H02 for the ''help' page
+* SC1. SC2 for the [[SQL Console]]
+* H01-H04 for the [[Help Page]]
