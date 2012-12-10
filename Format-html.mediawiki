@@ -14,7 +14,7 @@ The sort feature is enabled when:
 # there is a corresponding JavaScript file <code>dbat/web/spec/sorttable.js</code>.
 The script <code>sorttable.js</code> was written by Stuart Langridge and plcaed under the very open [http://www.kryogenix.org/code/browser/licence.html MIT license].
 The script can be downloaded from [http://www.kryogenix.org/code/browser/licence.html kryogenix.org].
- 
+
 Furthermore, there should be a style declaration in all applicable stylesheets in the subdirectories under <code>dbat/web/spec</code>:
  table.sortable thead {
      cursor: pointer
