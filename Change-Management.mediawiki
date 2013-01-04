@@ -11,6 +11,9 @@ These changes will be implemented in the near future:
 * #1004C Replace <code>test/all_tester.pl</code> by RegressionTester, and adapt <code>test/all_test.cases</code> and the <code>makefile</code>. (2012-11-22, Gfis)
 ==Closed==
 These changes were released with a <code>git commit</code>.
+====2013-01-04: 3e128fc...====
+* #1013E URIReader moved to package org.teherba.common, reads gopher and ftp, test cases (2013-01-04, Gfis)
+* #1012B For DB2 CLP, the row count comment alongside a COMMIT should be on an own line terminated by ";" (2013-01-04, bald)
 ====2012-12-10: eaa66d1...====
 * #1011E For columns in sortable tables, the title attribute (tooltip) should be something like "Click to sort". (2012-12-05, bald)
 * #1010E All stylesheets should contain a style declaration. (2012-12-03, bald)
