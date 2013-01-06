@@ -1,25 +1,29 @@
 A change has a unique identifier <code>#nnnnc</code> with a sequential number ''nnnn'' and a type code ''c'' which may be:
-* B - bug report
-* C - change request (new functionality)
-* E - enhancement request (modifications for better software quality, "nice to have")
+* '''B''' - bug report, error, incompatible change etc.
+* '''C''' - change request (new functionality)
+* '''E''' - enhancement request (modifications for better software quality, "nice to have")
 
 Below there is a list of the modifications (top = latest) with references to the commit checksum (first 7 of 40 digits) 
 in the [https://github.com/gfis/dbat/commits/master githib commit history].
 ==Open==
 These changes will be implemented in the near future:
-* #1012C The DB connection to be used should be modifiable from outside, that is by a parameter <code>conn=</code> of the HTTP request. (2012-12-
-* #1004C Replace <code>test/all_tester.pl</code> by RegressionTester, and adapt <code>test/all_test.cases</code> and the <code>makefile</code>. (2012-11-22, Gfis)
+* #1012C The DB connection to be used should be modifiable from outside, that is by a parameter <code>&amp;conn=</code> of the HTTP request. (2012-12-, bald)
 ==Closed==
-These changes were released with a <code>git commit</code>.
+These changes were released with <code>git commit</code>.
+====2013-01-06: 7590e16...====
+* #1018E The replacements made by TimestampFilterStream can be configured from dbat/test/regresssion.properties. (2013-01-06, Gfis)
+* #1017E Insert the wait time seconds in the redirection message. (2013-01-06, Gfis)
+* #1016E Revise the layout of the more page, and of spec/index.xml. New tests: W07, MR1, MR2 (2013-01-06, Gfis)
+* #1004C Replace <code>test/all_tester.pl</code> by RegressionTester, and adapt <code>test/all_test.cases</code> and the <code>makefile</code>. (2012-11-22, Gfis)
+====2013-01-05: 1afec1e...==== 
+* #1015E RegressionTester 168 passed, 31 FAILED (2013-01-05, Gfis)
 ====2013-01-04: 3e128fc...====
+* #1014E download commons-exec-1.1.jar from Apache-commons into dbat/lib (+ ant clean), for org.teherba.common.RegressionTester (2013-01-04, Gfis)
 * #1013E URIReader moved to package org.teherba.common, reads gopher and ftp, test cases (2013-01-04, Gfis)
-* #1012B For DB2 CLP, the row count comment alongside a COMMIT should be on an own line terminated by ";" (2013-01-04, bald)
+* #1012B For the DB2 CLP, the row count comment alongside a COMMIT should be on an own line terminated by ";" (2013-01-04, bald)
 ====2012-12-10: eaa66d1...====
 * #1011E For columns in sortable tables, the title attribute (tooltip) should be something like "Click to sort". (2012-12-05, bald)
-* #1010E All stylesheets should contain a style declaration. (2012-12-03, bald)
- table.sortable thead {
-     cursor: pointer
-     }
+* #1010E All stylesheets should contain a style declaration <code>table.sortable thead ...</code>. (2012-12-03, bald)
 * #1009E HTML tables which are sortable should contain a <code><thead>...</thead></code> element. (2012-12-03, bald)
 * #1008C If the counter element has 3 parts, and if there are 0 rows, the 3rd part should be printed alone without a "0" prefix. (2012-12-03, bald)
 * #1003E Move URIReader.java to the new <code>org.teherba.common</code> package. (2012-11-22, Gfis)

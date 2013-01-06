@@ -12,12 +12,12 @@ The servlet bundled with this application reads and interpretes XML specificatio
 There are elements for parameter input fields, and for the insert/delete/update features of a simple web-based form application. 
 
 The English documentation is work in progress. Some pages were already started:
-* [[Specification Elements]]
-* [[Auxiliary Web Pages]]
-* [[JDBC Driver Configuration]]
+* [[Getting Started]]
+* [[Specification Elements]], [[Conditional Interpretation]], [[Include Feature]]
 * [[Output Formats]]
-* [[Software Quality]]
+* [[Auxiliary Web Pages]]: [[Help Page]], [[SQL Console]]
+* [[JDBC Driver Configuration]]
+* [[Software Quality]], [[Change Management]], [[Test Suite]]
 * [[SQLJ Support]]
-* [[Test Suite]]
 
 There is a more complete [[Home.de|German documentation]].
