@@ -1,0 +1,50 @@
+=== &lt;counter [desc="particleList"] /&gt; ===
+The <code>col</col> element is the most important and also most complicated element
+in any Dbat XML specification. It connects the column expressions in SQL with
+the HTML table cells which are generated to show the former.
+
+The <code>col</code> element is a subelement of the elements for SQL
+* <code>[[Element select|select]]</code>, 
+* <code>call</code> (of Stored Procedures),
+* <code>insert</code> and
+* <code>update</code>.
+
+The content of the <code>col</col> element is the SQL expression for the value. 
+When <code>href=</code>, <code>image=</code> or <code>link=</code> attributes 
+are used, the SQL expression would normally result in a concatenated list of
+parameter values with the visible value at the end. 
+
+The <code>col</code> element has a multitude of optional attributes
+which allow the fine-tuning of the presentation of that value as a cell
+(<code><td>value</td></code> in HTML)
+in the result table. All attribute names and their values are case-sensitive. 
+In alphabetical order, these attributes are:
+* <code>align="left|right|center"</code> - alignment of the value (generates the corresponding HTML element)
+* <code>dir="in|inout|out"</code> - for the usage of the column as a parameter in a stored procedure call
+* <code>href=</code> - specification of an external link to some URL
+* <code>key=</code> - specifies the usage of the column as part of the (search) key for the data row
+* <code>label=</code> - the text for the header cell (<code><th>value</th></code> in HTML)
+* <code>link=</code> - specification of an internal link to another Dbat specification
+* <code>name=</code> - Dbat's name for the column, which should be identical to the SQL name
+* <code>pseudo="image|input|style|textarea|url"</code> - special processing where the SQL column's values is not directly shown
+* <code>remark=</code> - a comment describing the column
+* <code>style=</code> - presentation style(s) in CSS notation
+* <code>type=</code> - explicit declaration of an SQL data type for the column
+* <code>width=</code> - width of the column in character positions, for fixed with output
+
+All these attributes are stored in a Java data structure (i.e. class <code>TableColumn</code>) which 
+is used during the generation of the presentation. There are a few more attributes in the structure for 
+a column which are directly filled from the SQL instruction, namely:
+* ''autoIncrement'' - whether the column is automatically incremented
+* ''decimal'' - the number of decimal places for SQL type DECIMAL
+* ''defaultValue'' - the SQL default value of the column
+* ''expr'' - the original expression in the SQL instruction
+* ''index'' - a sequential number of the column in the SQL row
+* ''nullable'' - whether the column can be ''null''
+* ''value'' - the complete value from the SQL result set
+These properties cannot be specified in a Dbat specification.
+
+====Implementation====
+The <code>col</code> element is mainly implemented:
+* in <code>SpecificationHandler</code>
+* in <code>TableColumn</code>

@@ -7,9 +7,13 @@ Below there is a list of the modifications (top = latest) with references to the
 in the [https://github.com/gfis/dbat/commits/master githib commit history].
 ==Open==
 These changes will be implemented in the near future:
-* #1012C The DB connection to be used should be modifiable from outside, that is by a parameter <code>&amp;conn=</code> of the HTTP request. (2012-12-, bald)
+* #1021E New pseudo attribute values "attr", "parm" (in addition to "image" and "style") (2013-01-14, Gfis)
 ==Closed==
 These changes were released with <code>git commit</code>.
+====2013-01-14: bd852e1...====
+* #1020E preparations for new pseudo attribute handling; aggregation tests AG1-9 (2013-01-14, Gfis)
+* #1019B http_request.js was missing (2013-01-14, Gfis)
+* #1012C The DB connection to be used should be modifiable from outside, that is by a parameter <code>&amp;conn=</code> of the HTTP request. (2012-12-, bald)
 ====2013-01-06: 7590e16...====
 * #1018E The replacements made by TimestampFilterStream can be configured from dbat/test/regresssion.properties. (2013-01-06, Gfis)
 * #1017E Insert the wait time seconds in the redirection message. (2013-01-06, Gfis)

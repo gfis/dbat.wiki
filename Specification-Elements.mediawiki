@@ -13,7 +13,8 @@ in the default namespace (without prefix). Usually that prefix is omitted which 
 The precise syntax is defined there and in the XML schema
  dbat/etc/xslt/dbat.2007.xsd 
 ===List of Language Elements ===
-The following language elements are currently described:
+The following language elements are currently described (in alphabetical order):
+* <code>[[Element-col|col]]</code> - <code><col ...>SQL expression</col></code>, a subelement of the <code>[[Element select|select]], <code>call</code>, <code>insert</code>, and <code>update</code> elements which may describe the presentation of a column's value
 * <code>[[Element-counter|counter]]</code> - <code><counter [desc="[singular-form[,plural-ending[,zero-form]]]"] /></code>, a subelement of <code>[[Element select|select]]</code> which denotes the number of rows in the result set table
 * <code>[[Element-dbat|dbat]]</code> - the XML document root element
 * <code>[[Element-parm|parm]]</code> - <code><parm name="Name" [type="sqlType"] [init="initialValue"] [ix="index"]  [list="box|char|int"] /></code>, a placeholder for dynamic "host" variables which are textually replaced

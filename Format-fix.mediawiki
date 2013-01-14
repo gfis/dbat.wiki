@@ -1,0 +1,18 @@
+This format displays column values in a table cell with fixed width.
+It is often used on IBM mainframe ("host") systems. 
+
+The width of the cell is determined from the character width of the column 
+in the database table, or from the <code>width=</code> attribute of the
+[[Element col|col] element. On the commandline, it can be overwritten by the
+<code>-l</code> option.
+
+The column's value is truncated or padded with spaces in order to fit into the 
+specified width. The only presentation feature obeyed by this 
+format is the alignment attribute: for <code>align="right"</code> any
+padding spaces are attached to the left of the value, and for 
+<code>align="right"</code> the spaces are equally distributed on both sides.
+
+===Implementation===
+The format is implemented by <code>FixedWidthTable</code>.
+
+Testcases: D06, P06, R03, R04, S06, S07, S14, S15, S26, W06
