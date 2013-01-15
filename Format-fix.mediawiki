@@ -3,8 +3,7 @@ It is often used on IBM mainframe ("host") systems.
 
 The width of the cell is determined from the character width of the column 
 in the database table, or from the <code>width=</code> attribute of the
-[[Element col|col] element. On the commandline, it can be overwritten by the
-<code>-l</code> option.
+[[Element col|col]] element. On the commandline, it can be overwritten by the <code>-l</code> option.
 
 The column's value is truncated or padded with spaces in order to fit into the 
 specified width. The only presentation feature obeyed by this 

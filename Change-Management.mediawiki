@@ -10,6 +10,8 @@ These changes will be implemented in the near future:
 * #1021E New pseudo attribute values "attr", "parm" (in addition to "image" and "style") (2013-01-14, Gfis)
 ==Closed==
 These changes were released with <code>git commit</code>.
+====2013-01-15: f6b3a20...====
+* #1022E redefinition of BaseTable.getContent; pivot + aggregation with separate links, more tests (2013-01-15, Gfis)
 ====2013-01-14: bd852e1...====
 * #1020E preparations for new pseudo attribute handling; aggregation tests AG1-9 (2013-01-14, Gfis)
 * #1019B http_request.js was missing (2013-01-14, Gfis)

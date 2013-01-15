@@ -1,5 +1,5 @@
-=== &lt;counter [desc="particleList"] /&gt; ===
-The <code>col</col> element is the most important and also most complicated element
+=== &lt;col attributes ...&gt;SQL expression&lt;/col&gt; ===
+The <code>col</code> element is the most important and also most complicated element
 in any Dbat XML specification. It connects the column expressions in SQL with
 the HTML table cells which are generated to show the former.
 
@@ -9,7 +9,7 @@ The <code>col</code> element is a subelement of the elements for SQL
 * <code>insert</code> and
 * <code>update</code>.
 
-The content of the <code>col</col> element is the SQL expression for the value. 
+The content of the <code>col</code> element is the SQL expression for the value. 
 When <code>href=</code>, <code>image=</code> or <code>link=</code> attributes 
 are used, the SQL expression would normally result in a concatenated list of
 parameter values with the visible value at the end. 
@@ -26,7 +26,7 @@ In alphabetical order, these attributes are:
 * <code>label=</code> - the text for the header cell (<code><th>value</th></code> in HTML)
 * <code>link=</code> - specification of an internal link to another Dbat specification
 * <code>name=</code> - Dbat's name for the column, which should be identical to the SQL name
-* <code>pseudo="image|input|style|textarea|url"</code> - special processing where the SQL column's values is not directly shown
+* <code>pseudo="image|style|attr|parm"</code> - special processing where the SQL column's values is not directly shown
 * <code>remark=</code> - a comment describing the column
 * <code>style=</code> - presentation style(s) in CSS notation
 * <code>type=</code> - explicit declaration of an SQL data type for the column
