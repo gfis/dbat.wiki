@@ -43,7 +43,23 @@ a column which are directly filled from the SQL instruction, namely:
 * ''nullable'' - whether the column can be ''null''
 * ''value'' - the complete value from the SQL result set
 These properties cannot be specified in a Dbat specification.
+====<code>pseudo=</code> Attribute====
+This attribute announces some special processing of the value of the SQL column. In most cases,
+this attribute will suppress the generation of corresponding HTML column, but it will influence
+the ''next'' HTML table column.
+===== <code>pseudo="style"</code>=====
+The value of a column with attribute <code>pseudo="style"</code> is applied to the ''next'' HTML table column,
+or, if is set on the last SQL column, to the entire HTML table row.
 
+The value consists:
+* either of a single word without any punctuation, which is the name of a class which must be defined in a CSS stylesheet, 
+* or of a string containing at least one ":", which is the definition of one or more style definitions separated by ";", for example:
+ color:white;background-color:red
+When the value is applied to the next column, a corresponding HTML attribute is generated:
+ <td class="red"> ... </td>
+ <td style="color:white;background-color:red"> ... </td>
+When the value is applied to the entire table row, suitable Javascript code is generated behind the HTML <code>tr</code> element.
+ 
 ====Implementation====
 The <code>col</code> element is mainly implemented:
 * in <code>SpecificationHandler</code>
