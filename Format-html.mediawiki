@@ -12,7 +12,7 @@ click on the same header cell reverses the ordering (ascending &lt;-&gt; descend
 The sort feature is enabled when:
 # the root element of the specification contains an attribute <code><dbat ... javascript="spec/sorttable.js" ...></code>,
 # there is a corresponding JavaScript file <code>dbat/web/spec/sorttable.js</code>.
-The script <code>sorttable.js</code> was written by Stuart Langridge and plcaed under the very open [http://www.kryogenix.org/code/browser/licence.html MIT license].
+The script <code>sorttable.js</code> was written by Stuart Langridge and placed under the very open [http://www.kryogenix.org/code/browser/licence.html MIT license].
 The script can be downloaded from [http://www.kryogenix.org/code/browser/licence.html kryogenix.org].
 
 Furthermore, there should be a style declaration in all applicable stylesheets in the subdirectories under <code>dbat/web/spec</code>:
@@ -25,7 +25,7 @@ Furthermore, there should be a style declaration in all applicable stylesheets i
 derived from <code>BaseTable</code>. It is language sensitive
 and makes use of <code>Messages</code> for language dependant text portions.
 
-For the sort feature there is a local variable <code>isSortable</code> which
-controls the special behaviour. This variable is set to <code>true</code>
+For the sort feature a local variable <code>isSortable</code> is used to
+control the special behaviour. This variable is set to <code>true</code>
 whenever the <code>javascript=</code> attribute ''starts with'' <code>spec/sort</code> or <code>./sort</code>. 
 Therefore, several variants of sorting JavaScripts with differing names can be used.

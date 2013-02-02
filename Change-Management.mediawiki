@@ -10,6 +10,8 @@ These changes will be implemented in the near future:
 * #1021E New pseudo attribute values "attr", "parm" (in addition to "image" and "style") (2013-01-14, Gfis)
 ==Closed==
 These changes were released with <code>git commit</code>.
+====2013-02-01: 6f9b6ff...====
+* #1024C fragments in generated URLs (anchor names starting with "#") must be moved at the end of the URL (2013-01-21, bald)
 ====2013-01-16: 1e75efa...====
 * ] cleanup, and styles on columns+rows...====
 * #1023E <code>getFlatValue</code>, cleanup, and <code>getStyleOrClass</code> for styles/classes on columns and rows (2013-01-16, Gfis)

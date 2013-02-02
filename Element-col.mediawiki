@@ -26,7 +26,7 @@ In alphabetical order, these attributes are:
 * <code>label=</code> - the text for the header cell (<code><th>value</th></code> in HTML)
 * <code>link=</code> - specification of an internal link to another Dbat specification
 * <code>name=</code> - Dbat's name for the column, which should be identical to the SQL name
-* <code>pseudo="image|style|attr|parm"</code> - special processing where the SQL column's values is not directly shown
+* <code>pseudo="image|style|attr|parm"</code> - special processing where the SQL column's value is not directly shown
 * <code>remark=</code> - a comment describing the column
 * <code>style=</code> - presentation style(s) in CSS notation
 * <code>type=</code> - explicit declaration of an SQL data type for the column
@@ -43,7 +43,39 @@ a column which are directly filled from the SQL instruction, namely:
 * ''nullable'' - whether the column can be ''null''
 * ''value'' - the complete value from the SQL result set
 These properties cannot be specified in a Dbat specification.
-====<code>pseudo=</code> Attribute====
+====Attributes <code>href=</code>, <code>link=</code>====
+These attributes generate a hypertext link on the data cell for some output formats. 
+Currently links are supported for [[Format-html|HTML]], [[Format-excel|Excel]] and [[Format-wiki|Wiki]] output.
+
+The difference between <code>href=</code> and <code>link=</code> is that <code>link=</code> always
+points to another Dbat specification file, while arbitrary URLs can be generated with <code>href=</code> .
+Thus
+ <col href="servlet?spec=test/fragment01.xml&amp;name=">name</col>
+ <col link="test/fragment01&amp;name=">name</col>
+are equivalent. 
+With <code>link=</code> the XML extension of the specification file is omitted, and 
+it is possible to replace the slashes in the directory tree by dots:
+ <col link="test.fragment01&amp;name=">name</col>
+=====Ampersands=====
+Parameters in links are introduced by ampersand signs "&":
+  &name1=value1&name2=value2...
+Dbat specification are strict XML, and in XML an ampersand sign cannot stand alone 
+(except for the introduction of an XML entity). 
+Therefore, in Dbat specifications the link parameters must always be introduced with the character entity
+ &amp;
+=====Fragments=====
+Sometimes a link should not only point to another document, but to some specific location 
+in the document. In HTML, this can be achieved by a so-called ''fragment'' which is
+appended to the URL after a hash sign "#":
+ <a href="some/document.html#paragraph2">Paragraph 2</a>
+In Dbat specifications such fragments can also be generated, but if they are variable
+and depending on database values, they usually cannot be placed at the end of the URL.
+Before the final output of the generated URL, Dbat checks whether it contains a hash sign (#)
+and in that case automatically rearranges the URL from
+ leading part # fragment part & trailing part
+to 
+ leading part & trailing part # fragment part
+====Attribute <code>pseudo=</code>====
 This attribute announces some special processing of the value of the SQL column. In most cases,
 this attribute will suppress the generation of corresponding HTML column, but it will influence
 the ''next'' HTML table column.
@@ -59,7 +91,7 @@ When the value is applied to the next column, a corresponding HTML attribute is 
  <td class="red"> ... </td>
  <td style="color:white;background-color:red"> ... </td>
 When the value is applied to the entire table row, suitable Javascript code is generated behind the HTML <code>tr</code> element.
- 
+
 ====Implementation====
 The <code>col</code> element is mainly implemented:
 * in <code>SpecificationHandler</code>
