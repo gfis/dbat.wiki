@@ -10,6 +10,8 @@ These changes will be implemented in the near future:
 * #1021E New pseudo attribute values "attr", "parm" (in addition to "image" and "style") (2013-01-14, Gfis)
 ==Closed==
 These changes were released with <code>git commit</code>.
+====2013-08-14: 7414655...====
+* #1027E URL encoding in RegressionTester; LinkedHashMap for predictable URLs in HTML trailer
 ====2013-02-13: 0eb7719...====
 * #1026B Feature("http://xml.org/sax/features/use-entity-resolver2") no longer set, caused a bug in Debian (2013-02-13, gfis)
 * #1025E rewriting of parameters with JavaScript tested (2013-02-01, bald)

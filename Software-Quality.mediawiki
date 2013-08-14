@@ -39,9 +39,14 @@ It can be reached from the ''more'' [[Auxiliary Web Pages|auxiliary page]].
 ==Change Management==
 The history of bugs, feature requests and their implementation state is maintained on the [[Change Management]] wiki page.
 ==Test Suite==
-Subdirectory <code>dbat/test</code> contains a [[Test Suite]] with a set of more than 190 elementary test cases (in file <code>all_test.cases</code>)
+Subdirectory <code>dbat/test</code> contains a [[Test Suite]] with a set of more than 230 elementary test cases (in file <code>all_test.cases</code>)
 which address most of Dbat's features. 
 
+The tests are run with the command
+  java -Djdk.net.registerGopherProtocol=true -cp dist/dbat.jar \
+      org.teherba.common.RegressionTester $(TESTDIR)/mysql.tests $(TEST) 2>&1 \
+  | tee regression_mysql.log.tmp
+which is found in the ''makefile''.
 ==XML Schema Validation==
 There are two schemas in subdirectory <code>dbat/etc/schema</code> which can be used to check the syntax:
 * <code>dbat.2007.xsd</code> for ordinary Dbat XML specification files, and 
