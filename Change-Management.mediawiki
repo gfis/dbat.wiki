@@ -3,13 +3,15 @@ A change has a unique identifier <code>#nnnnc</code> with a sequential number ''
 * '''C''' - change request (new functionality)
 * '''E''' - enhancement request (modifications for better software quality, "nice to have")
 
-Below there is a list of the modifications (top = latest) with references to the commit checksum (first 7 of 40 digits) 
+Below there is a list of the modifications (top = latest) with references to the commit checksum (first 7 of 40 digits)
 in the [https://github.com/gfis/dbat/commits/master githib commit history].
 ==Open==
 These changes will be implemented in the near future:
 * #1021E New pseudo attribute values "attr", "parm" (in addition to "image" and "style") (2013-01-14, Gfis)
 ==Closed==
 These changes were released with <code>git commit</code>.
+====2014-01-15: 0fd6302...====
+* #1028B inactivate fragment logic in TableColumn (2014-01-15, Gfis/Balss)
 ====2013-08-14: 7414655...====
 * #1027E URL encoding in RegressionTester; LinkedHashMap for predictable URLs in HTML trailer
 ====2013-02-13: 0eb7719...====
@@ -31,7 +33,7 @@ These changes were released with <code>git commit</code>.
 * #1017E Insert the wait time seconds in the redirection message. (2013-01-06, Gfis)
 * #1016E Revise the layout of the more page, and of spec/index.xml. New tests: W07, MR1, MR2 (2013-01-06, Gfis)
 * #1004C Replace <code>test/all_tester.pl</code> by RegressionTester, and adapt <code>test/all_test.cases</code> and the <code>makefile</code>. (2012-11-22, Gfis)
-====2013-01-05: 1afec1e...==== 
+====2013-01-05: 1afec1e...====
 * #1015E RegressionTester 168 passed, 31 FAILED (2013-01-05, Gfis)
 ====2013-01-04: 3e128fc...====
 * #1014E download commons-exec-1.1.jar from Apache-commons into dbat/lib (+ ant clean), for org.teherba.common.RegressionTester (2013-01-04, Gfis)
