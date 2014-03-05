@@ -6,10 +6,16 @@ A change has a unique identifier <code>#nnnnc</code> with a sequential number ''
 Below there is a list of the modifications (top = latest) with references to the commit checksum (first 7 of 40 digits)
 in the [https://github.com/gfis/dbat/commits/master githib commit history].
 ==Open==
-These changes will be implemented in the near future:
+These changes will be implemented in the future:
 * #1021E New pseudo attribute values "attr", "parm" (in addition to "image" and "style") (2013-01-14, Gfis)
 ==Closed==
 These changes were released with <code>git commit</code>.
+====2014-03-05: b4e81ba...====
+* #1033E use (ordered) TreeSet for parameterMap, for better reproducibility of web tests (2014-03-05, Gfis)
+* #1032B 'dbiv' fields cannot be edited if they have no 'valid' attribute: they are not UPDATEd either (2014-03-04, Gfis)
+* #1031B upd, del actions in 'dbiv' forms do no more show up as Excel, wiki, separated, fixed, JSON, SQL INSERT and SQL UPDATE column names (2014-03-04, Gfis)
+* #1030B in RegressionTester read all files with explicit encoding (2014-02-16, Gfis)
+* #1029E diff -Z in RegressionTester, ignore line endings in test result files (2014-02-16, Gfis)
 ====2014-01-15: 0fd6302...====
 * #1028B inactivate fragment logic in TableColumn (2014-01-15, Gfis/Balss)
 ====2013-08-14: 7414655...====
