@@ -10,6 +10,8 @@ These changes will be implemented in the future:
 * #1021E New pseudo attribute values "attr", "parm" (in addition to "image" and "style") (2013-01-14, Gfis)
 ==Closed==
 These changes were released with <code>git commit</code>.
+====2014-10-21: aff6963...====
+* #1034E 246 tests in test/mysql.tests ok
 ====2014-03-05: b4e81ba...====
 * #1033E use (ordered) TreeSet for parameterMap, for better reproducibility of web tests (2014-03-05, Gfis)
 * #1032B 'dbiv' fields cannot be edited if they have no 'valid' attribute: they are not UPDATEd either (2014-03-04, Gfis)
