@@ -3,18 +3,21 @@
 * a running Java Virtual Machine (Version 1.5 or higher),
 * at least one JDBC driver for the connection to a relational database (MySQL and SQLite3 drivers are built into Dbat).
 Additional components are optional, but often used together with Dbat:
-* a servlet container (Apache Tomcat) or a web application server 
-* Apache Axis (Version 1.x) for web services, deployed as web application into Tomcat
+* a web application server (IBM WebSphere AS, [http://jbossas.jboss.org/ JBoss], [https://glassfish.java.net/ GlassFish]), or a simple servlet container (Apache Tomcat, Winstone)
 * an XSLT processor, e.g. <code>xsltproc</code>
 * Unix <code>make</code> for the execution of series of operating system commands
-Dbat was tested in Unix (Ubuntu Linux) and Windows (XP, 7) environments with MySQL, DB2 and Oracle.
+* Apache Axis (Version 1.x) for web services, deployed as web application into Tomcat
+Web services are rarely used. This functionality can be removed by modifying the <code>ant</code> build file,
+and by removing the two source files <code>DbatService.java</code> and <code>DbatClient.java</code>.
+
+Dbat was tested in Unix (Ubuntu Linux) and Windows (XP, 7, 8.1) environments with MySQL, DB2 and Oracle database systems.
 ===Distribution Contents===
-Dbat comes as three bundled files
+The executable Dbat comes as three bundled files
 * <code>dbat.jar</code> - for the execution on a commandline or in a <code>makefile</code>
 * <code>dbat.war</code> - for the deployment as web application in a servlet container (e.g. Apache Tomcat)
 * <code>dbat.ear</code> - for web application servers like Glassfish, Geronimo, IBM Websphere etc.
 ===Development Tools===
-Dbat is an Open Source application and can rather easily be rebuild from scratch.
+Dbat is an Open Source application and can rather easily be rebuilt from scratch.
 The development tool suite was held as simple (primitive?) as possible.
 The following components are recommended for a recompilation:
 * Java SDK Version 6 (1.5 would also be possible)
