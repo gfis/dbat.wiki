@@ -7,9 +7,20 @@ Below there is a list of the modifications (top = latest) with references to the
 in the [https://github.com/gfis/dbat/commits/master githib commit history].
 ==Open==
 These changes will be implemented in the future:
+* #1039C new attribute <col wrap="..."> for parameterized wrapping of the value with a Javascript call, http link, img tag ... (2014-11-05, Gfis)
+* #1038B the user should be able to enter null values in dbiv forms, and insert/update them into the target table (2014-11-07, bald)
+* ä1037C dbiv recognition in the servlet should depend on the root element name of the source specification (2014-11-06, bald)
 * #1021E New pseudo attribute values "attr", "parm" (in addition to "image" and "style") (2013-01-14, Gfis)
 ==Closed==
 These changes were released with <code>git commit</code>.
+====2014-11-10: 754970...====
+* #1044C included filenames in attributes of <dbat> always relate to webapps/dbat/spec/subdir (2014-11-10, Gfis)
+* #1043E allow for multiple filenames in <dbat javascript="..." stylesheet="..." xslt="..."> attributes (2014-11-04, bald)
+* #1042E remove Axis library calls and all web service functionality (2014-11-08, Gfis)
+* #1041E always respond with MIME type application/xhtml+xml (2014-11-03, Gfis)
+* #1040E enforce update of Dbat's version/compile-date and show it in the help / more page (2014-11-05, sclg)
+* #1036C dbiv specs should be translated on the fly by the servlet, depending on filename ending ".iv" (2014-11-05, Gfis)
+* #1035C new attribute <parm format="lower|upper|none"> for explicit value modification (2014-11-04, bald)
 ====2014-10-21: aff6963...====
 * #1034E 246 tests in test/mysql.tests ok
 ====2014-03-05: b4e81ba...====
