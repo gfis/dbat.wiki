@@ -70,8 +70,22 @@ The following commands are recognized:
 <tr><td><code>DATA</code> filename                </td><td>starts a block of lines with "here is" content which is stored in the named auxiliary test file</td></tr>
 <tr><td><code>ECHO</code> comment                 </td><td>output the rest of the line in the test logfile</td></tr>
 <tr><td><code>EXIT</code>                         </td><td>immediately stop execution of test commands</td></tr>
-<tr><td><code>HTTP</code> specname p1=v1 p2=v2 ...</td><td>get a Web page from an URL</td></tr>
+<tr><td><code>HTTP</code> spec p1=v1&#xa0;p2=v2...</td><td>get a Web page from an URL</td></tr>
 <tr><td><code>SORT</code> filename                </td><td>sort a file</td></tr>
 <tr><td><code>TEST</code> name comment            </td><td>start of a test case with description</td></tr>
 <tr><td><code>XSLT</code> xsl xmlfile             </td><td>execute an XSLT stylesheet</td></tr>
 </table>
+====Suppressing Differences====
+Some differences in test run result files are inevitable, for example date/time values or version numbers. Such differences can be suppressed
+by a file <code>regression.properties</code> which resides in
+the same directory as the test case file, and which is read by the program in the beginning.
+This properties file contains one or more pairs of lines
+ pattern to be replaced
+ replacement content
+For example, <code>dbat/test/replacement.properties</code> contains:
+ \d{4}\-\d{2}\-\d{2} \d{2}\:\d{2}\:\d{2}([.,0-9]*)?
+ yyyy-mm-dd hh:mm:ss
+ rows in \d+ ms
+ rows in ... ms
+ Dbat V\d+\.\w+\/\d{4}\-\d{2}\-\d{2} \- DataBase Application Tool
+ Dbat Vx.hhhh/yyyy-mm-dd - DataBase Application Tool

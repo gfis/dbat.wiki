@@ -12,9 +12,10 @@ These changes will be implemented in the future:
 * #1021E New pseudo attribute values "attr", "parm" (in addition to "image" and "style") (2013-01-14, Gfis)
 ==Closed==
 These changes were released with <code>git commit</code>.
+====2015-04-22: 849c1d...====
+* #1045B when the SQL contains HTML (for highlighting, TI1/2), the title="..." attribute of the column partially was displayed as label
 ====2014-11-10: 754970...====
 * #1039C new attribute <col wrap="..."> for parameterized wrapping of the value with a Javascript call, http link, img tag ... (2014-11-05, Gfis)
-====2014-11-10: 754970...====
 * #1044C included filenames in attributes of <dbat> always relate to webapps/dbat/spec/subdir (2014-11-10, Gfis)
 * #1043E allow for multiple filenames in <dbat javascript="..." stylesheet="..." xslt="..."> attributes (2014-11-04, bald)
 * #1042E remove Axis library calls and all web service functionality (2014-11-08, Gfis)
