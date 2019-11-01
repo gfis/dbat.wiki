@@ -1,11 +1,11 @@
-=== &lt;parm name=&quot;Name&quot; [type=&quot;sqlType&quot;] [init=&quot;initialValue&quot;] [ix=&quot;index&quot;]  [list=&quot;box|char|int&quot;] /&gt; ===
+=== <parm name="Name" [type="sqlType"] [init="initialValue"] [ix="index"] [list="box|char|int"] /> ===
 This element inserts the value of a ''parameter'' as text into the generated SQL or HTML code.
 It can occur more or less anywhere in an Dbat specification, as far as the XML remains 
 wellformed. Because of the wellformedness restriction, it cannot 
-occur in an attribute of another XML element, for example in the <code>link=&quot;...&quot;</code>
-attribute of a <code>&lt;col&gt;</code> element.
-However, the <code>&lt;parm&gt;</code> element can, and in practice often will,
-occur in quoted SQL literals (&quot;constant&quot; strings), which become dynamic
+occur in an attribute of another XML element, for example in the <code>link="..."</code>
+attribute of a <code><col></code> element.
+However, the <code><parm></code> element can, and in practice often will,
+occur in quoted SQL literals ("constant" strings), which become dynamic
 in this case, for example:
  SELECT  location 
    FROM  locations
@@ -15,23 +15,23 @@ The parameters are mainly passed into the generator from the HTTP request,
 that is from the link which calls the Dbat specification.
 They may also be passed with the <code>-p</code> option of the
 commandline version of Dbat.
-====Attribute <code>init=&quot;...&quot;</code>====
+====Attribute <code>init="..."</code>====
 If the parameter did not occur in the HTTP request, the value
-is taken from the <code>init=&quot;...&quot;</code> attribute of the 
-<code>&lt;parm&gt;</code> element. This attribute should be set in the first
+is taken from the <code>init="..."</code> attribute of the 
+<code><parm></code> element. This attribute should be set in the first
 occurrence of the parameter with that name, and it remains set for the
 rest of the particular specification. 
-====Attribute <code>type=&quot;char|int|dec&quot;</code>====
+====Attribute <code>type="char|int|dec"</code>====
 If the parameter is missing and there is no <code>init</code> attribute, 
-the value normally is the empty string, or 0 if the parameter has a <code>type=&quot;int|dec&quot;</code>
+the value normally is the empty string, or 0 if the parameter has a <code>type="int|dec"</code>
 attribute.
-====Attribute <code>name=&quot;...&quot;</code>====
+====Attribute <code>name="..."</code>====
 This attribute is mandatory. It should consist of a sequence
 of uppercase or lowercase letters, digits, and the underscore character. 
 It is case sensitive, and wrong capitalization is one of the most frequent
 mistakes. A parameter with a name which is not exactly the same as one of
 the HTTP request parameters is silently ignored, or - if it has a
-<code>init=&quot;...&quot;</code> attribute - its initial value is taken. 
+<code>init="..."</code> attribute - its initial value is taken. 
 
 There is a special processing for parameter names which contain no lowercase
 letters, but uppercase letters (and digits) only. The values of such parameters
@@ -39,15 +39,15 @@ are automatically transformed into uppercase when they are entered by the
 user in input fields of an HTML form. Again, the case of the parameter name
 must be consistent in all usages.
 
-====Attribute <code>ix=&quot;...&quot;</code>====
+====Attribute <code>ix="..."</code>====
 The name of a HTTP parameter can occur more than once in a HTTP query string.
 This is a common case for list boxes which allow multiple selection, and for
 check box collections. In order to distinguish the individual values of such
-parameters, the <code>ix=&quot;...&quot;</code> attribute can be used with a numerical value.
+parameters, the <code>ix="..."</code> attribute can be used with a numerical value.
 The first occurrence of the name has index 0 (not 1). This is the default,
 which also applies silently if the value contains non-digit characters.                         
 
-====Attribute <code>list=&quot;box|char|int&quot;</code>====
+====Attribute <code>list="box|char|int"</code>====
 With this attribute, the parameter generates a list of values for an SQL expression.
 
 For <code>box</code>, the values of several occurrences of the same parameter name are
@@ -77,8 +77,8 @@ test/var01.xml:
         </where>
         <order by="1" />
     </select>
-==== &quot;Dynamic&quot; vs. &quot;Static&quot; SQL ====
-Since the <code>&lt;parm&gt;</code> element is really textually replaced in the 
-SQL statement, it leads to so-called &quot;dynamic SQL&quot;, which is textually generated on-the-fly and which is very flexible, 
+==== "Dynamic" vs. "Static" SQL ====
+Since the <code><parm></code> element is really textually replaced in the 
+SQL statement, it leads to so-called "dynamic SQL", which is textually generated on-the-fly and which is very flexible, 
 but which sometimes has undesireable properties in production environments. 
 The [[Element var|<code>var</code> element]] can be used to generate static SQL.

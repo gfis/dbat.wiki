@@ -11,7 +11,7 @@ test/minimal.xml:
         <trailer select="" />
     </dbat>
 ==== Attributes ====
-The root has a few namespace declarations (&quot;xmlns attributes&quot;), and a set of optional attributes which
+The root has a few namespace declarations ("xmlns attributes"), and a set of optional attributes which
 define overall properties of the specification. The possible attributes and their values are defined
 in the Java method <code>SpecificationHandler.startElement</code> in the section for <code>ROOT_TAG</code>
 rather at the beginning. The following example specifies all possible attributes:
@@ -38,10 +38,10 @@ The value of the <code>conn=</code> attribute is usually a short identifier whic
 to a datasource, or a database connection which is defined in a properties file.
 ===== encoding =====
 Dbat emits web pages in UTF-8 by default. With this attribute, another output encoding, for example <code>ISO-8859-1</code>
-(Latin-1, &quot;ANSI&quot;, a subset of Windows codepage 1252) can be specified.
+(Latin-1, "ANSI", a subset of Windows codepage 1252) can be specified.
 ===== headers =====
-This boolean attribute defaults to &quot;true&quot;, which means that the generated HTML tables carry header rows.
-With <code>headers=&quot;false&quot;</code> the headers can be suppressed, which sometimes yields in more pleasing layout
+This boolean attribute defaults to "true", which means that the generated HTML tables carry header rows.
+With <code>headers="false"</code> the headers can be suppressed, which sometimes yields in more pleasing layout
 if the SQL query result has zero rows.
 ===== javascript =====
 This attribute specifies a Javascript file which should be referenced in the HTML <code>head</code> element.
@@ -49,7 +49,7 @@ This attribute specifies a Javascript file which should be referenced in the HTM
 ===== lang =====
 The value is a two-letter ISO country code and defines the user interface language.
 It influences comments, help texts, other auxillary pages and messages.
-Except for the default &quot;en&quot; (English), Dbat currently only knows &quot;de&quot; (Deutsch, German).
+Except for the default "en" (English), Dbat currently only knows "de" (Deutsch, German).
 ===== stylesheet =====
 By default, a Dbat specification expects a cascaded stylesheet file with the name <code>stylesheet.css</code>
 in the same subdirectory as the specification itself.
@@ -57,7 +57,7 @@ in the same subdirectory as the specification itself.
 The <code>stylesheet=</code> attribute denotes a different link to the CSS file. 
 ===== target =====
 This attribute acts on all links in the generated HTML page, and sets the attribute <code>target=</code> of the
-corresponding <code>a</code> elements. For example, <code>target=&quot;_blank&quot;</code> will open all links
+corresponding <code>a</code> elements. For example, <code>target="_blank"</code> will open all links
 in a new browser windows or tab.
 ===== title =====
 This attribute specifies the content of the <code>title</code> element of the generated HTML page,
@@ -71,6 +71,6 @@ The values of the attributes <code>javascript=</code>, <code>stylesheet=</code> 
  javascript="/javascript.js ajax1.js"
 ====Path to Filenames====
 In the web application, the path to the files specified in the attributes <code>javascript=</code>, <code>stylesheet=</code> and <code>xslt=</code> is determined as follows:
-* When the file starts with &quot;/&quot;, it is ''absolute'', and it is appended to the disk file path of Dbat's ''spec'' directory, which may be something like <code>c:/var/lib/tomcat/webapps/dbat/spec</code>.
-* Otherwise, the file path is ''relative'' to the position of the XML specification file which contains the <code>&lt;dbat&gt;</code> element.
+* When the file starts with "/", it is ''absolute'', and it is appended to the disk file path of Dbat's ''spec'' directory, which may be something like <code>c:/var/lib/tomcat/webapps/dbat/spec</code>.
+* Otherwise, the file path is ''relative'' to the position of the XML specification file which contains the <code><dbat></code> element.
 This behaviour is implemented in <code>SpecificationHandler.getFilesFromAttribute</code>, and it is tested by testcase <code>MU3</code> with XML specification <code>test/pathstyle.xml</code>.
