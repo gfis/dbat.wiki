@@ -1,0 +1,4 @@
+A '''specification file''' for Dbat is an XML file which contains a bundle of instructions* how to extract data from the database and
+* how to present them in the [[Output Formats|output format]].
+
+Read more in the [[Specification_Files/de|German description]] of this topic.

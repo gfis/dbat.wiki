@@ -1,0 +1,66 @@
+The help page shows:* ''usage'' information with the available options on the commandline,
+* the included JDBC drivers and their versions,
+* the possible output formats.
+This information is shown either
+* with the &lt;code&gt;-h&lt;/code&gt; option on the commandline, or
+* on the help page which is linked on the ''more'' [[Auxiliary Web Pages|auxiliary page]].
+
+On the web page, the help information text is language dependant. An example for the English page follows:
+ Dbat V8.5be5 - DataBase Application Tool
+ usage:
+   java -jar dbat.jar [-acdfghlnrstvx] (table | &quot;sql&quot; | file | - | parameter ...)
+   java org.teherba.dbat.Dbat &quot;SELECT entry, morph FROM words&quot;
+   -29 table       SELECT * FROM table FETCH FIRST 29 ROWS ONLY
+   -a  column      aggreate (concatenate) the values of this column
+   -c  propfile    properties file with connection a.o. parameters
+   -d  table       print DDL description (DROP/CREATE TABLE) for table
+   -e  encoding    ISO-8859-1 (default), UTF-8 etc. (twice for input/output)
+   -f  input.sql   process SQL statements from this file
+   -f  spec.xml    test a web specification file (with -p parameters) 
+   -g  columns     comma separated list of columns which cause a group change (new headings)
+   -h              print this usage help text
+   -i  table       print INSERT statements for &quot;SELECT * FROM table&quot;
+   -l  l1,l2,...   define output column widths (for -m fix)
+   -m  mode        output mode: tsv (TAB-separated values, default),csv (c.f. -s), 
+                   echo, fix (c.f. -l), htm(l), jdbc, json, probe, 
+                   spec, sql, sqlj, taylor, trans, xls(x), xml
+   -n  table       SELECT count(*) FROM table
+   -p  name=val    optional parameter setting (repeatable)
+   [[Table loading|-r]]  table [url] [[Table loading|load table]] with raw ([whitespace] separated) values from an URL (or STDIN)
+   -s  sep         separator string for mode csv
+   -sa sep         separator string for -a aggregation
+   -sp sep         separator string for CREATE PROCEDURE
+   -t  table       table name (for -g)
+   -v              verbose: print SQL statements and execution time
+   -x              print no headings/summary
+ Options and actions are evaluated from left to right.
+ SQL statements must contain a space. Enclose them in double quotes.
+ Filenames may not contain spaces. '-' is STDIN.
+ Included JDBC drivers:
+   com.mysql.jdbc.Driver V5.1
+   org.sqlite.JDBC V3.7
+ Implemented output formats (-m):
+   html      HTML
+   xls       Excel
+   xml       XML
+   fix       Fixed width columns
+   csv,tsv   Separated Values
+   sql       SQL INSERTs
+   update    SQL UPDATEs
+   jdbc      SQL with JDBC escapes
+   json      JSON
+   spec      Default Spec. File
+   taylor    File Tayloring
+   trans     XML+XSLT
+   gen       generate SAX events
+   wiki      MediaWiki Text
+   echo      Echo SQL
+   sqlj      Generate SQLJ
+   probe     Probe SQL
+===Implementation===
+The help texts for English and German are defined in &lt;code&gt;Messages.java&lt;/code&gt; together with
+the static method &lt;code&gt;getHelpText&lt;/code&gt; which retrieves them. 
+The list of JDBC drivers is retrieved from the enumeration &lt;code&gt;DriverManager.getDrivers()&lt;/code&gt;.
+The list of output formats is retrieved via &lt;code&gt;TableFactory.getHelpList(language)&lt;/code&gt;.
+===Test Cases===
+H01, H02, H03, H04

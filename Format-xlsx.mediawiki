@@ -1,0 +1,23 @@
+==Generates native Microsoft Excel format==This format generates the zipped file collection with ending *.xlsx for Microsoft Excel 2007 and above. The format is known as [https://en.wikipedia.org/wiki/Office_Open_XML Office Open XML (OOXML)]. The format is described in [http://msdn.microsoft.com/en-us/library/aa140066%28office.10%29.aspx http://msdn.microsoft.com/en-us/library/aa140066%28office.10%29.aspx].
+
+This format is not to be confused with the ''Microsoft Office XML formats'' of Office 2003, c.f.
+[http://en.wikipedia.org/wiki/Microsoft_Office_XML_formats http://en.wikipedia.org/wiki/Microsoft_Office_XML_formats].
+
+In contrast to the CSV import into Excel, both native Excel formats avoid the unwanted date format interpretation of strings of the form &lt;code&gt;mm-nn-pp&lt;/code&gt;.
+
+The zipped container file ''name.xlsx'' stores at least the following 5 XML files:
+ [Content_Types].xml
+ _rels/.rels
+ docProps/app.xml
+ xl/sharedStrings.xml
+ xl/worksheets/sheet1.xml
+
+During [[Regression Testing|regression testing]] the generated container files are unzipped (by actions &lt;code&gt;CALLZ&lt;/code&gt; resp. &lt;code&gt;HTTPZ&lt;/code&gt;) and then textually compared with the ''prev''ious version.
+
+===Format xls===
+This format generates the proprietary ''Binary Interchange File Format (BIFF)'' for Microsoft Excel 97 and before. This format is only used for backward compatibility. It cannot be tested in the [[Regression Testing|regression tests]], since binary files cannot be compared appropriately.
+
+=== Implementation ===
+Both formats are implemented in &lt;code&gt;ExcelStream&lt;/code&gt;. 
+
+Depending on the mode (&lt;code&gt;xlsx&lt;/code&gt; or &lt;code&gt;xls&lt;/code&gt;), the class decides which Excel format (OOXML or BIFF) it should generate. This switch is made easy by the package &lt;code&gt;org.apache.poi.ss.usermodel&lt;/code&gt; of [https://poi.apache.org/spreadsheet/index.html Apache POI].

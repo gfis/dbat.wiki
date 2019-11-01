@@ -1,0 +1,90 @@
+Dbat specification files are written in XML. The optical appearance of the XML code is similiar to that of HTML, but XML syntax rules are much stricter, and sometimes even a bit tedious. The following sections informally describe XML and its more common pitfalls for the unexperienced.
+=== XML File Layout ===
+An XML file has the following general layout:
+# XML declaration 
+ &lt;nowiki&gt;&lt;?xml version=&quot;1.0&quot; encoding=&quot;UTF-8&quot; ?&gt;&lt;/nowiki&gt;
+# Document Type (optional)
+ &lt;nowiki&gt;&lt;!DOCTYPE dbat [
+ &lt;!ENTITY rel01 SYSTEM   &quot;include01.xinc&quot;&gt;
+ ]&gt;&lt;/nowiki&gt;
+# Root Element (only one, but that may contain other elements)
+ &lt;nowiki&gt;&lt;dbat&gt;
+   ...
+ &lt;/dbat&gt;&lt;/nowiki&gt;
+=== Example ===
+A complete working Dbat specification file may look like follows:
+ &lt;nowiki&gt;&lt;?xml version=&quot;1.0&quot; encoding=&quot;UTF-8&quot; ?&gt;
+ &lt;dbat encoding=&quot;UTF-8&quot; conn=&quot;wikidb&quot;&gt;
+    &lt;h2&gt;DBAT Test - Words&lt;/h2&gt;
+    &lt;form&gt;
+        &lt;input label=&quot;Prefix&quot; name=&quot;prefix&quot; maxsize=&quot;20&quot; size=&quot;10&quot; /&gt;
+        &lt;input type=&quot;submit&quot; value=&quot;Submit&quot; /&gt;
+    &lt;/form&gt;
+    &lt;select&gt;
+        &lt;col label=&quot;Word&quot;    align=&quot;right&quot; link=&quot;spec2&amp;amp;amp;prefix=&quot;&gt;entry&lt;/col&gt;
+        &lt;col label=&quot;Morphem&quot;                                           &gt;morph&lt;/col&gt;
+        &lt;col label=&quot;Related&quot; href=&quot;servlet?spec=spec3&amp;amp;amp;prefix=&quot; &gt;enrel&lt;/col&gt;
+        &lt;from&gt;words&lt;/from&gt;
+        &lt;where&gt;entry like '&lt;parm name=&quot;prefix&quot;/&gt;%'&lt;/where&gt;
+        &lt;counter desc=&quot;word,s&quot;/&gt;
+    &lt;/select&gt;
+ &lt;/dbat&gt;&lt;/nowiki&gt;
+=== Wellformedness ===
+XML consists of nested elements which have tag names. All tag names for Dbat consist of lowercase letters a, b ... z only. The elements may be nested, but an element which was started inside another element cannot end outside. There may be empty elements. 
+* &lt;code&gt;&lt;select&gt;&lt;/code&gt; - start tag for the &lt;code&gt;select&lt;/code&gt; element
+* &lt;code&gt;&lt;/select&gt;&lt;/code&gt; - corrsponding end tag 
+* &lt;code&gt;&lt;order by=&quot;name&quot; /&gt;&lt;/code&gt; - empty element with an attribute
+* &lt;code&gt;&amp;lt;!-- this is a comment --&amp;gt;&lt;/code&gt; - comments may be inserted anywhere between tags, but they may not contain &lt;code&gt;--&lt;/code&gt; .
+The XML parser crashes - with an error message - at the first occurence of an XML error, for example a missing end tag, an unclosed attribute value, an undefined character entity (those of HTML are unknown), etc.
+=== Encoding and Character Entities ===
+Dbat specifications should always be written in the UTF-8 character set, and be declared as such. A common mistake is 
+* to use an XML declaration attribute &lt;code&gt;encoding=&quot;UTF-8&quot;&lt;/code&gt;
+* to use an editor which stores the file in ANSI = ISO-8859-1 encoding, 
+* but to write accented characters directly with that editor.
+Though an UTF-8-enabled editor like [http://www.ultraedit.com/ UltraEdit] is preferrable, the problem can still be avoided when non-ASCII characters are always denoted by their corresponding character entities:
+ ä  &amp;amp;#xe4;     Ä &amp;amp;#xc4
+ ö  &amp;amp;#xf6;     Ö &amp;amp;#xd6;   
+ ü  &amp;amp;#xfc;     Ü &amp;amp;#xdc;
+ ß  &amp;amp;#xdf;     &amp;#xd8; &amp;amp;#xd8;    
+ &amp;#x2211;  &amp;amp;#x2211;    &amp;#xa0; &amp;amp;#xa0; (non-breaking space)
+The following characters are part of the XML syntax. Therefore they must always be replaced by the corresponding charater entities when they should occur in element content or attribute values:
+ &amp;lt; &amp;amp;lt;
+ &amp;gt; &amp;amp;gt;
+ &amp;amp; &amp;amp;amp;
+&lt;blockquote&gt;
+Please note that the comparision characters commonly occur in SQL &lt;code&gt;SELECT ... WHERE ...&lt;/code&gt; clauses, where they ''must'' be escaped.
+&lt;/blockquote&gt;
+
+Attribute values may be enclosed in single or double quotes. There are two more character entities when such quotes are needed inside quotes:
+ &amp;apos; &amp;amp;apos;
+ &amp;quot; &amp;amp;quot;
+
+Self-defined entities can be used to achieve an [[Include Feature]] when some portion of specification text is repeated needed in different Dbat specification files. 
+
+===XML Namespaces ===
+=== XML Namespaces ===
+XML files may contain a mixture of several XML languages with different purposes. In Dbat specifications it is very common to insert HTML language elements, and particular cases like &lt;code&gt;&lt;select&gt;&lt;/code&gt; the tag names may even clash. XML namespaces come to the rescue and solve this problem.
+
+An XML namespace has an URI (Universal Resource Identifier) which usually looks like an URL, but which does not necessarily point to a real file, and a corresponding tag prefix. Any required namespaces should be declared in the start tag of the root element:
+ &lt;dbat  xmlns   =&quot;http://www.teherba.org/2007/dbat&quot;
+        xmlns:ht=&quot;http://www.w3.org/1999/xhtml&quot;
+        encoding=&quot;UTF-8&quot; lang=&quot;en&quot;  &gt;
+XML elements which should be interpreted by Dbat must belong to the namespace
+ xmlns:db=&quot;http://www.teherba.org/2007/dbat&quot;
+The root element may also contain plain HTML elements, which are passed by Dbat to the result page
+(if that is in HTML format) without modifications. The HTML elements must belong to the namespace
+ xmlns:ht=&quot;http://www.w3.org/1999/xhtml&quot;
+The namespace prefixes &lt;code&gt;db:&lt;/code&gt; and &lt;code&gt;ht:&lt;/code&gt; are used by convention. One of them 
+can be omitted. It is a matter of taste whether the Dbat elements or the HTML elements are placed
+in the default namespace (without prefix). Usually that prefix is omitted which occurs most often.
+
+With the above declaration all interspersed HTML elements must have an &lt;code&gt;ht:&lt;/code&gt; prefix:
+ &lt;ht:h2&gt;This is a 2nd level heading&lt;/ht:h2&gt;
+If there are many HTML elements and only a few Dbat elements, it may be more convenient to declare the (arbitrary) prefixes the other way around:
+ &lt;dbat  xmlns:db=&quot;http://www.teherba.org/2007/dbat&quot;
+        xmlns   =&quot;http://www.w3.org/1999/xhtml&quot;&gt;
+There may also be even more namespace declarations, for example for SVG or for the [[Dbiv Layer]].
+===XSD Schema===
+The precise syntax of Dbat specification files and for the [[Dbiv Layer]] is defined in the XML schemata
+ dbat/etc/schema/dbat.2007.xsd 
+ dbat/etc/schema/dbiv.2011.xsd

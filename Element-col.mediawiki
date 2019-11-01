@@ -1,0 +1,105 @@
+=== &amp;lt;col attributes ...&amp;gt;SQL expression&amp;lt;/col&amp;gt; ===The &lt;code&gt;col&lt;/code&gt; element is the most important and also most complicated element
+in any Dbat XML specification. It connects the column expressions in SQL with
+the HTML table cells which are generated to show the former.
+
+The &lt;code&gt;col&lt;/code&gt; element is a subelement of the elements for SQL
+* &lt;code&gt;[[Element select|select]]&lt;/code&gt;, 
+* &lt;code&gt;call&lt;/code&gt; (of Stored Procedures),
+* &lt;code&gt;insert&lt;/code&gt; and
+* &lt;code&gt;update&lt;/code&gt;.
+
+The content of the &lt;code&gt;col&lt;/code&gt; element is the SQL expression for the value. 
+When &lt;code&gt;href=&lt;/code&gt;, &lt;code&gt;image=&lt;/code&gt; or &lt;code&gt;link=&lt;/code&gt; attributes 
+are used, the SQL expression would normally result in a concatenated list of
+parameter values with the visible value at the end. 
+
+The &lt;code&gt;col&lt;/code&gt; element has a multitude of optional attributes
+which allow the fine-tuning of the presentation of that value as a cell
+(&lt;code&gt;&lt;td&gt;value&lt;/td&gt;&lt;/code&gt; in HTML)
+in the result table. All attribute names and their values are case-sensitive. 
+In alphabetical order, these attributes are:
+* &lt;code&gt;align=&quot;left|right|center&quot;&lt;/code&gt; - alignment of the value (generates the corresponding HTML element)
+* &lt;code&gt;dir=&quot;in|inout|out&quot;&lt;/code&gt; - for the usage of the column as a parameter in a stored procedure call
+* &lt;code&gt;href=&lt;/code&gt; - specification of an external link to some URL
+* &lt;code&gt;key=&lt;/code&gt; - specifies the usage of the column as part of the (search) key for the data row
+* &lt;code&gt;label=&lt;/code&gt; - the text for the header cell (&lt;code&gt;&lt;th&gt;value&lt;/th&gt;&lt;/code&gt; in HTML)
+* &lt;code&gt;link=&lt;/code&gt; - specification of an internal link to another Dbat specification
+* &lt;code&gt;name=&lt;/code&gt; - Dbat's name for the column, which should be identical to the SQL name
+* &lt;code&gt;pseudo=&quot;image|style|attr|parm&quot;&lt;/code&gt; - special processing where the SQL column's value is not directly shown
+* &lt;code&gt;remark=&lt;/code&gt; - a comment describing the column
+* &lt;code&gt;style=&lt;/code&gt; - presentation style(s) in CSS notation
+* &lt;code&gt;type=&lt;/code&gt; - explicit declaration of an SQL data type for the column
+* &lt;code&gt;width=&lt;/code&gt; - width of the column in character positions, for fixed with output
+* &lt;code&gt;wrap=&lt;/code&gt; - wrap the value of the column into a Javascript call, or in some other way
+
+All these attributes are stored in a Java data structure (i.e. class &lt;code&gt;TableColumn&lt;/code&gt;) which 
+is used during the generation of the presentation. There are a few more attributes in the structure for 
+a column which are directly filled from the SQL instruction, namely:
+* ''autoIncrement'' - whether the column is automatically incremented
+* ''decimal'' - the number of decimal places for SQL type DECIMAL
+* ''defaultValue'' - the SQL default value of the column
+* ''expr'' - the original expression in the SQL instruction
+* ''index'' - a sequential number of the column in the SQL row
+* ''nullable'' - whether the column can be ''null''
+* ''value'' - the complete value from the SQL result set
+These properties cannot be specified in a Dbat specification.
+====Attributes &lt;code&gt;href=&lt;/code&gt;, &lt;code&gt;link=&lt;/code&gt;====
+These attributes generate a hypertext link on the data cell for some output formats. 
+Currently links are supported in the [[Format_html|HTML]], [[Format_xls|Excel]] and [[Format_wiki|Wiki]] output formats.
+
+The difference between &lt;code&gt;href=&lt;/code&gt; and &lt;code&gt;link=&lt;/code&gt; is that &lt;code&gt;link=&lt;/code&gt; always
+points to another Dbat specification file, while arbitrary URLs can be generated with &lt;code&gt;href=&lt;/code&gt; .
+Thus
+ &lt;col href=&quot;servlet?spec=test/fragment01.xml&amp;amp;name=&quot;&gt;name&lt;/col&gt;
+ &lt;col link=&quot;test/fragment01&amp;amp;name=&quot;&gt;name&lt;/col&gt;
+are equivalent. 
+With &lt;code&gt;link=&lt;/code&gt; the XML extension of the specification file is omitted, and 
+it is possible to replace the slashes in the directory tree by dots:
+ &lt;col link=&quot;test.fragment01&amp;amp;name=&quot;&gt;name&lt;/col&gt;
+=====Ampersands=====
+Parameters in HTML links (URLs) are introduced by ampersand signs &quot;&amp;&quot;:
+  &amp;name1=value1&amp;name2=value2...
+Dbat specifications are strict XML, and in XML an ampersand sign cannot stand alone (except for the introduction of an XML entity). 
+Therefore,  the link parameters in Dbat specifications must always be started with the character entity &lt;code&gt;&amp;amp;amp;&lt;/code&gt;.
+The query string above then becomes
+ &amp;amp;amp;name1=value1&amp;amp;amp;name2=value2...
+
+=====Fragments=====
+Sometimes a link should not only point to another document, but to some specific location 
+in the document. In HTML, this can be achieved by a so-called ''fragment'' which is
+appended to the URL after a hash sign &quot;#&quot;:
+ &lt;a href=&quot;some/document.html#paragraph2&quot;&gt;Paragraph 2&lt;/a&gt;
+In Dbat specifications such fragments can also be generated, but if they are variable
+and depending on database values, they usually cannot be placed at the end of the URL.
+Before the final output of the generated URL, Dbat checks whether it contains a hash sign (#)
+and in that case automatically rearranges the URL from
+ leading part # fragment part &amp; trailing part
+to 
+ leading part &amp; trailing part # fragment part
+
+====Attribute &lt;code&gt;wrap=&lt;/code&gt;====
+This attribute provides for a general syntax escape mechanism for column values. It works together with the attribute &lt;code&gt;sep=&lt;/code&gt; which defines a separator, usually the comma (&lt;code&gt;sep=,&lt;/code&gt; is the default). The SQL column value should be a list of substrings separated by this separator. The value is transformed as follows:
+* &lt;code&gt;wrap=javascript&lt;/code&gt; - generate a Javascript function call with the first substring as function name and the following substrings as parameters for this function. If there is not at least one parameter,  the whole call is suppressed. If the SQL column is not of type &lt;code&gt;INT&lt;/code&gt; or &lt;code&gt;DEC&lt;/code&gt;, the substrings are enclosed in double quotes for the Javascript function call.
+* &lt;code&gt;wrap=verbatim&lt;/code&gt; - if the SQL column value contains HTML tags, they are passed unchanged into the resulting web page
+* all other values of &lt;code&gt;wrap=&lt;/code&gt; are presently ignored
+====Attribute &lt;code&gt;pseudo=&lt;/code&gt;====
+This attribute announces some special processing of the value of the SQL column. In most cases,
+this attribute will suppress the generation of corresponding HTML column, but it will influence
+the ''next'' HTML table column.
+===== &lt;code&gt;pseudo=&quot;style&quot;&lt;/code&gt;=====
+The value of a column with attribute &lt;code&gt;pseudo=&quot;style&quot;&lt;/code&gt; is applied to the ''next'' HTML table column,
+or, if is set on the last SQL column, to the entire HTML table row.
+
+The value consists:
+* either of a single word without any punctuation, which is the name of a class which must be defined in a CSS stylesheet, 
+* or of a string containing at least one &quot;:&quot;, which is the definition of one or more style definitions separated by &quot;;&quot;, for example:
+ color:white;background-color:red
+When the value is applied to the next column, a corresponding HTML attribute is generated:
+ &lt;td class=&quot;red&quot;&gt; ... &lt;/td&gt;
+ &lt;td style=&quot;color:white;background-color:red&quot;&gt; ... &lt;/td&gt;
+When the value is applied to the entire table row, suitable Javascript code is generated behind the HTML &lt;code&gt;tr&lt;/code&gt; element.
+
+====Implementation====
+The &lt;code&gt;col&lt;/code&gt; element is mainly implemented:
+* in &lt;code&gt;SpecificationHandler&lt;/code&gt;
+* in &lt;code&gt;TableColumn&lt;/code&gt;

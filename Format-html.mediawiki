@@ -1,0 +1,30 @@
+HTML is the format which is used most often in Dbat applications, and itimplements the most complete and specialized set of table presentation features,
+among them cascaded styles (e.g. colored table cells), sortable columns, clickable
+links on column values and the like.
+
+===Sortable Columns===
+Under certain conditions all columns in the output tables in a Dbat specification
+can be made sortable. The rows of the table are reordered with respect to the
+values in a column when the user clicks on that column's header cell. A second
+click on the same header cell reverses the ordering (ascending &amp;lt;-&amp;gt; descending).
+
+The sort feature is enabled when:
+# the root element of the specification contains an attribute &lt;code&gt;&lt;dbat ... javascript=&quot;spec/sorttable.js&quot; ...&gt;&lt;/code&gt;,
+# there is a corresponding JavaScript file &lt;code&gt;dbat/web/spec/sorttable.js&lt;/code&gt;.
+The script &lt;code&gt;sorttable.js&lt;/code&gt; was written by Stuart Langridge and placed under the very open [http://www.kryogenix.org/code/browser/licence.html MIT license].
+The script can be downloaded from [http://www.kryogenix.org/code/browser/licence.html kryogenix.org].
+
+Furthermore, there should be a style declaration in all applicable stylesheets in the subdirectories under &lt;code&gt;dbat/web/spec&lt;/code&gt;:
+ table.sortable thead {
+     cursor: pointer
+     }
+
+===Implementation===
+&lt;code&gt;HTMLTable&lt;/code&gt; is derived from &lt;code&gt;XMLTable&lt;/code&gt; which is in turn 
+derived from &lt;code&gt;BaseTable&lt;/code&gt;. It is language sensitive
+and makes use of &lt;code&gt;Messages&lt;/code&gt; for language dependant text portions.
+
+For the sort feature a local variable &lt;code&gt;isSortable&lt;/code&gt; is used to
+control the special behaviour. This variable is set to &lt;code&gt;true&lt;/code&gt;
+whenever the &lt;code&gt;javascript=&lt;/code&gt; attribute ''starts with'' &lt;code&gt;spec/sort&lt;/code&gt; or &lt;code&gt;./sort&lt;/code&gt;. 
+Therefore, several variants of sorting JavaScripts with differing names can be used.

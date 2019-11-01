@@ -1,0 +1,7 @@
+==SQL SELECT syntax and existance check==The pseudo format &lt;code&gt;probe&lt;/code&gt; wraps any generated SQL SELECT statement with a construction
+ SELECT * FROM (
+ ... original generated SQL ...
+ ) probe WHERE 1=0
+Such a query is very fast if the database system has a good optimizer. It has no output and merely checks the SQL syntax and the existance of all specified tables and columns.
+
+Any elements &lt;code&gt;&amp;lt;with&amp;gt;&lt;/code&gt; and &lt;code&gt;&amp;lt;order&amp;gt;&lt;/code&gt; or not enclosed in the additional SELECT construction.

@@ -1,0 +1,131 @@
+==Test Procedure==Subdirectory &lt;code&gt;dbat/test&lt;/code&gt; contains a set of more than 300 elementary test cases.
+They are defined in file &lt;code&gt;dbat/test/mysql.tests&lt;/code&gt; and address almost all features of Dbat
+on the commandline and in the web application. In mid-2016 all tests were executed in less than 30 seconds on a modern notebook.
+
+The test cases have short names of one or two uppercase letters, and two or one digits.
+They are grouped by the initial letter codes.
+
+===Test Driver===
+The tests are run in a Java virtual machine by the program &lt;code&gt;org.teherba.common.RegressionTester&lt;/code&gt;.
+For each individual tests there are two files
+&lt;code&gt;dbat/test/XXX.prev.tst&lt;/code&gt; for the (valid) results of a former test run, and
+&lt;code&gt;dbat/test/XXX.this.tst&lt;/code&gt; for the (questionable) results of the current test run.
+These files are compared, and a log file is written to the console and to &lt;code&gt;dbat/test/regression_mysql.log&lt;/code&gt;.
+A summary of the number of tests which
+* were recreated,
+* passed, or
+* failed
+is shown at the end.
+===Running the Tests===
+All tests are run with the default target &lt;code&gt;regression&lt;/code&gt; in &lt;code&gt;dbat/makefile&lt;/code&gt;, i.e. with
+ cd ../dbat
+ make
+
+A single test or a subgroup of testcases can be run with the command
+ make TEST=X%
+Either the name of the testcase ist specified, or the group is denoted with an (SQL) wildcard letter.
+
+There are some dependencies between the test cases, for example, tables must be created and filled because they
+can be shown by a Dbat specification. Therefore, running of a subset of test cases may shown invalid differences
+which do not occur when the complete set is run sequentially.
+
+===Amending the test cases===
+Since the regression test runs so fast, it should be activated before every &lt;code&gt;git commit&lt;/code&gt;
+to make sure that no unwanted differences were introduced by recent code modifications.
+
+On the other side, enhancements and feature addition will introduce test differences from time to time.
+It is very important that the (human) software tester carefully decides whether a difference is
+unwanted or caused be a (wanted) software modification. In the latter case, he invalidates the
+old result files by simply deleting &lt;code&gt;dbat/test/XXX.*.tst&lt;/code&gt;.
+The next run will recreate both result files, assuming that they contain the (now) valid new results.
+
+Again: if the human tester makes wrong decisions, i.e. if he deletes too many test cases,
+he will state that invalid results are valid, and these cases will pass unnoticed
+in all future regression test runs.
+===Non-empty result files===
+All testcases must be such that they generate some output. This is checked internally in &lt;code&gt;RegressionTester&lt;/code&gt;. Empty files indicate a severe error which may only be diagnosed in the Tomcat logfile.
+
+==Regression Test Language==
+===Input File for the Test Driver===
+&lt;code&gt;org.teherba.common.RegressionTester&lt;/code&gt; reads a text file sequentially and interpretes therein
+macro definitions and commands which both start at the
+beginning of the lines with a word in uppercase letters by convention.
+
+Blank lines and comments starting with &quot;#&quot; in column 1 may also be used in the test case file.
+===Macro Definitions===
+If the leading word is followed by a &quot;=&quot; sign, the line contains a macro definition which is little more than an
+abbreviation for a parameter set to be used in commands.
+There are a few standard macros which can be redefined:
+The following macro definitions are recognized:
+&lt;table&gt;
+&lt;tr&gt;&lt;td&gt;&lt;code&gt;ARGS=   &lt;/code&gt;&lt;/td&gt;&lt;td&gt;commandline arguments which are appended to the CALL command&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;&lt;code&gt;CASE    &lt;/code&gt;&lt;/td&gt;&lt;td&gt;built-in macro which returns the name of the current testcase&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;&lt;code&gt;DATA    &lt;/code&gt;&lt;/td&gt;&lt;td&gt;built-in macro which returns the name of the current data file&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;&lt;code&gt;DIFF=   &lt;/code&gt;&lt;/td&gt;&lt;td&gt;define the diff command and its options (default: &lt;code&gt;diff -Z &lt;/code&gt;&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;&lt;code&gt;MAKE=   &lt;/code&gt;&lt;/td&gt;&lt;td&gt;define the make command and its options (default: &lt;code&gt;make -s -f makefile&lt;/code&gt;&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;&lt;code&gt;PACKAGE=&lt;/code&gt;&lt;/td&gt;&lt;td&gt;define the class name prefix for all following CALL commands (default: &lt;code&gt;org.teherba.&lt;/code&gt;)&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;&lt;code&gt;REQUEST=&lt;/code&gt;&lt;/td&gt;&lt;td&gt;define a list of pairs &lt;code&gt;key:value&lt;/code&gt; (separated by spaces) for Http request properties&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;&lt;code&gt;PWD     &lt;/code&gt;&lt;/td&gt;&lt;td&gt;built-in macro which returns the current working directory&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;&lt;code&gt;SORT=   &lt;/code&gt;&lt;/td&gt;&lt;td&gt;define the sort command and its options (default: &lt;code&gt;sort &lt;/code&gt;&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;&lt;code&gt;URL=    &lt;/code&gt;&lt;/td&gt;&lt;td&gt;define the URL prefix for all following HTTP commands (default: &lt;code&gt;http://localhost:8080/dbat/servlet&lt;/code&gt;) &lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;&lt;code&gt;XSLT=   &lt;/code&gt;&lt;/td&gt;&lt;td&gt;define the XSLT processor command (default: &lt;code&gt;xsltproc &lt;/code&gt;)&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;(other)=&lt;/td&gt;&lt;td&gt;user defined macro&lt;/td&gt;&lt;/tr&gt;
+&lt;/table&gt;
+===Commands===
+The following commands are recognized by RegressionTester:
+&lt;table&gt;
+&lt;tr&gt;&lt;td&gt;&lt;code&gt;CALL&lt;/code&gt; classname args          &lt;/td&gt;&lt;td&gt;activate the main method in the specified Java class file&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;&lt;code&gt;DATA&lt;/code&gt; filename                &lt;/td&gt;&lt;td&gt;starts a block of lines with &quot;here is&quot; content which is stored in the named auxiliary test file&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;&lt;code&gt;DIFF&lt;/code&gt; file1 file2             &lt;/td&gt;&lt;td&gt;compare two files and print the differences&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;&lt;code&gt;ECHO&lt;/code&gt; comment                 &lt;/td&gt;&lt;td&gt;output the rest of the line in the test logfile&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;&lt;code&gt;EXIT&lt;/code&gt;                         &lt;/td&gt;&lt;td&gt;immediately stop execution of test commands&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;&lt;code&gt;HTTP&lt;/code&gt; spec=test/spec1 p2=v2 p3=v3...&lt;/td&gt;&lt;td&gt;get a Web page from an URL&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;&lt;code&gt;MAKE&lt;/code&gt; target                  &lt;/td&gt;&lt;td&gt;calls some target in a &lt;code&gt;makefile&lt;/code&gt; with the &lt;em&gt;make&lt;/em&gt; utility&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;&lt;code&gt;SORT&lt;/code&gt; filename                &lt;/td&gt;&lt;td&gt;sort a file&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;&lt;code&gt;TEST&lt;/code&gt; name comment            &lt;/td&gt;&lt;td&gt;start of a test case with description&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;&lt;code&gt;XSLT&lt;/code&gt; xsl xmlfile             &lt;/td&gt;&lt;td&gt;execute an XSLT stylesheet&lt;/td&gt;&lt;/tr&gt;
+&lt;/table&gt;
+====URL requests====
+The arguments of the &lt;code&gt;HTTP&lt;/code&gt; command are used to build a query string for an Http GET message, or for the body of an Http POST message. The command looks simple in the normal case, but there are several advanced features.
+* The Http request URL is predefined and can be changed by the &lt;code&gt;URL=&lt;/code&gt; macro. 
+* The arguments of the &lt;code&gt;HTTP&lt;/code&gt; command are space-separated pairs of &lt;em&gt;name=value&lt;/em&gt; which define the parameters of the query string. They are concatenated by &lt;code&gt;&amp;amp;&lt;/code&gt; for a GET request.
+* Additional Http request headers can be set by the &lt;code&gt;REQUEST=&lt;/code&gt; macro. The arguments are space-separated pairs of &lt;em&gt;header-name:value&lt;/em&gt;. If the &lt;em&gt;value&lt;/em&gt; is empty, the header is removed from the following requests. Example:
+    REQUEST=User-Agent:Firefox/46  # set 
+    REQUEST=User-Agent:            # remove
+* File-upload parameters are introduced by a single &lt;code&gt;-F&lt;/code&gt; (c.f. below).
+====File Upload Parameters====
+Any &lt;em&gt;name=value&lt;/em&gt; pair which is preceeded by a single &lt;code&gt;-F&lt;/code&gt; option introduces a file upload. Instead of the normal Http GET a POST request is issued. The syntax is similiar to that of the &lt;code&gt;'''[https://curl.haxx.se/docs/manpage.html#-F curl]'''&lt;/code&gt; utility. The argument behind &lt;code&gt;-F&lt;/code&gt; is better enclosed in quotes. It is a semicolon-separated sequence of &lt;em&gt;key=value&lt;/em&gt; pairs. There are the following pairs, which are optional except for the first, required pair:
+* ''form-field-name=@local-file-name''
+* ''&lt;code&gt;type=&lt;/code&gt;mime-type''
+* ''&lt;code&gt;filename=&lt;/code&gt;alternate-filename''
+* ''&lt;code&gt;binary[=true]&lt;/code&gt;''
+Example:
+    HTTP view=index -F &quot;infile=@quixote0.html;type=text/html&quot; lang=de enc=UTF-8
+
+==Suppressing Differences==
+Some differences in test run result files are inevitable, for example date/time values or version numbers. Such differences can be suppressed by a file &lt;code&gt;regression.properties&lt;/code&gt; which resides in
+the same directory as the test case files, and which is read by the program in the beginning.
+This property file contains one or more pairs of lines
+ text with (Perl/Java) patterns to be replaced
+ replacement content
+The pairs of lines can be separated by comment lines, like in &lt;code&gt;dbat/test/replacement.properties&lt;/code&gt; below:
+  \d{4}\-\d{2}\-\d{2} \d{2}\:\d{2}\:\d{2}\.\d{1,3}
+  yyyy-mm-dd hh:mm:ss.SSS
+ #------------------
+  \d{4}\-\d{2}\-\d{2} \d{2}\:\d{2}\:\d{2}
+  yyyy-mm-dd hh:mm:ss
+ #------------------
+  rows? in \d+ ms
+  rows in ... ms
+ #------------------
+ Dbat V\d+\.\w+\/\d{4}\-\d{2}\-\d{2} \- DataBase Application Tool
+ Dbat Vx.hhhh/yyyy-mm-dd - DataBase Application Tool
+ #-------------------
+ \d{4}\-\d{2}\-\d{2}T\d{2}\:\d{2}\:\d{2}Z
+ yyyy-mm-ddThh:mm:ssZ
+ #------------------
+ \@\(\#\) \$Id(\: [^\$]+ )?\$
+ \@\(\#\) S/Id/S
+ #------------------
+ (C\:)?\/var\/lib\/tomcat\d*
+ x\:\/var\/lib\/tomcat

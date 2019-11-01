@@ -1,0 +1,40 @@
+Most frequently Dbat runs one or more queries against a database and presents the corresponding result sets in some output format.This can be HTML for web pages, XML, tab or comma separated text, or several other formats which are suitable for further automatic processing.
+The desired output format is specified
+* behind the &lt;code&gt;-m&lt;/code&gt; option on the commandline, or
+* with parameter &lt;code&gt;&amp;amp;mode=&lt;/code&gt; in an HTTP request.
+
+The codes for the implemented output formats are shown with &lt;code&gt;-h&lt;/code&gt; on the commandline or on the [[Help Page|help page]].
+====Structured Formats====
+* '''[[Format html|html]]''' - [https://en.wikipedia.org/wiki/XHTML XHTML]
+* '''[[Format xml|xml]]''' - [https://en.wikipedia.org/wiki/XML XML]
+* '''[[Format xls|xls]]''' - Microsoft Excel (97 and below) old, binary spreadsheet format
+* '''[[Format xlsx|xlsx]]''' - Microsoft Excel (2007 and above) default, zipped XML spreadsheet format
+* '''[[Format json|json]]''' -  [https://en.wikipedia.org/wiki/JSON JavaScript Object Notation]
+* '''[[Format wiki|wiki]]''' -  [http://www.mediawiki.org MediaWiki] table format (for the [http://www.wikipedia.org Wikipedia] projects)
+
+====Plain Text Formats====
+* '''[[Format csv|csv]]''' - column values separated by a delimiter (comma, semicolon etc.)
+* '''[[Format tsv|tsv]]''' - column values separated by a tabs
+* '''[[Format fix|fix]]''' - column values in with fixed width fields (&quot;Host&quot; format)
+* '''[[Format taylor|taylor]]''' - file tayloring: a text pattern contains placeholders which are repeatedly replaced by the column values
+====SQL Formats====
+These formats can be used to transport table contents to other tables or database systems.
+* '''[[Format sql|sql]]''' - SQL INSERT statements
+* '''[[Format update|update]]''' - SQL UPDATE statements
+* '''[[Format jdbc|jdbc]]''' - like sql&lt;/code&gt;, but date and timestamp values with portable JDBC escape sequences
+====XSLT Pipelining====
+* '''[[Format trans|trans]]''' - XML + [https://en.wikipedia.org/wiki/XSLT XSLT] stylesheet transformation 
+* '''[[Format gen|gen]]''' - Generator for [https://en.wikipedia.org/wiki/Simple_API_for_XML SAX Events]
+====Special Purpose Formats====
+These formats replicate the SQL SELECT statements (in some modified form). They do not generate a result table.
+* '''[[Format spec|spec]]''' - generate a default Dbat XML [[Specification Files|specification file]]
+* '''[[Format dbiv|dbiv]]''' - generate a default XML file for an [[Interactive Views|Dbat Interactive View]]
+* '''[[Format echo|echo]]''' - show the plain SQL statement to be executed (with parameters replaced)
+* '''[[Format sqlj|sqlj]]''' - generate a [https://en.wikipedia.org/wiki/SQLJ Java program with embedded SQL]
+* '''[[Format probe|probe]]''' - wrap the generated SQL by &lt;code&gt;SELECT * FROM ( ... ) probe WHERE 1=0 &lt;/code&gt; for a quick SQL syntax and existance check
+
+===Implementation===
+The classes for output formatting are in subpackage &lt;code&gt;org.teherba.dbat.format&lt;/code&gt;.
+They are derived from class &lt;code&gt;BaseTable&lt;/code&gt; which contains the default implementation (columns separated by some delimiter).
+The specific class is delivered by &lt;code&gt;TableFactory&lt;/code&gt;.
+[[Category:Dbat]]

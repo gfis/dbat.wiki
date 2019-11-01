@@ -1,3 +1,21 @@
-The '''Dbat wiki''' has been moved over to '''[http://www.teherba.org/dbat www.teherba.org/dbat]'''. 
+The &lt;code&gt;wiki&lt;/code&gt; output format represents a subset of the HTML formatting features in the internal markup language of [http://www.mediawiki.org MediaWiki] projects, most notably used by the free encyclopedia [http://www.wikipedia.org Wikipedia]. The generated code for a data table can directly be copied into a Wikipedia article.
 
-Please write to [mailto:dr.georg.fischer@gmail.com] if you desire write access there.
+===Example===
+ &lt;nowiki&gt; java -jar dist/dbat.jar -c worddb -e UTF-8 -m wiki -4 words
+ &lt;!-- SQL:
+ SELECT * FROM words --&gt;
+ 
+ \{| border=&quot;1&quot;
+ |entry||morph||enrel||morel
+ |-
+ |backen||VbSIn0||backen||null
+ |-
+ |backe||VbSPr11||backen||null
+ |-
+ |bäckst||VbSPr12||backen||null
+ |-
+ |baeckst||ExUE||bäckst||VbSPr12
+ |-
+ |4+ row
+ |-l
+ |\}&lt;/nowiki&gt;

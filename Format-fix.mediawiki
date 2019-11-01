@@ -1,0 +1,26 @@
+This format displays column values in a table cell with fixed width.It is often used on IBM mainframe (&quot;host&quot;) systems. 
+
+The width of the cell is determined from the character width of the column 
+in the database table, or from the &lt;code&gt;width=&lt;/code&gt; attribute of the
+[[Element col|col]] element. On the commandline, it can be overwritten by the &lt;code&gt;-l&lt;/code&gt; option which is followed by a comma-separated list of column widths:
+ -l 4,8,8,12,20
+
+The column's value is truncated or padded with spaces in order to fit into the 
+specified width. The only presentation feature obeyed by this 
+format is the alignment attribute: for &lt;code&gt;align=&quot;right&quot;&lt;/code&gt; any
+padding spaces are attached to the left of the value, and for 
+&lt;code&gt;align=&quot;right&quot;&lt;/code&gt; the spaces are equally distributed on both sides.
+Column headings are never output.
+
+The format can be used as input for IBM's [https://en.wikipedia.org/wiki/IBM_DB2 DB2] LOAD utility program.
+====Example====
+ java -jar dist/dbat.jar -c worddb -e UTF-8  -m fix -l 8,10,20,8 -4 words
+ backen  VbSIn0    backen                      
+ backe   VbSPr11   backen                      
+ bäckst  VbSPr12   backen                      
+ baeckst ExUE      bäckst              VbSPr12
+
+===Implementation===
+The format is implemented by &lt;code&gt;FixedWidthTable&lt;/code&gt;.
+
+Testcases: D06, P06, R03, R04, S06, S07, S14, S15, S26, W06

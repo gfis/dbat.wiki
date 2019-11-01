@@ -1,0 +1,45 @@
+==Run an SQL Query==The most important element of a [[Specification Files|Dbat specification file]] is the &lt;code&gt;&amp;lt;select&amp;gt;&lt;/code&gt; element. It defines the SQL for the data to be retrieved, and it contains a series of optional  attributes for special presentation features of the result table (links, coloring, horizontal grouping etc.).
+
+The &lt;code&gt;&amp;lt;select&amp;gt;&lt;/code&gt; element always contains one or more [[Element col|&lt;code&gt;&amp;lt;col&amp;gt;&lt;/code&gt;]] elements which specify the properties of the result column values.
+:The syntactical analysis of SQL SELECT statements is not really simple: the column expressions are separated by commas, but the comma (and parentheses) may also occur in function calls like &lt;code&gt;SUBSTR(s, n, m)&lt;/code&gt;. Dbat must interprete the individual column expressions separately, and therefore the explicit notation in a &lt;code&gt;&amp;lt;col&amp;gt;&lt;/code&gt; element is mandatory. 
+::Only the result columns of the outermost SELECT carry presentation properties. Therefore all subqueries may be formulated in ordinary SQL without any XML tags. The [[XML Features and Caveats|XML restrictions]] (for character entities, comments etc.) still apply in nested SELECT clauses.
+===Nested Elements===
+Some keywords in SQL queries can also be noted with XML elements:
+ &lt;select&gt;
+   &lt;col&gt; ... &lt;/col&gt;
+   &lt;col&gt; ... &lt;/col&gt;
+   ...
+   &lt;from&gt;table expressions
+   &lt;/from&gt;
+   &lt;where&gt;conditions
+   &lt;/where&gt;
+   &lt;group by=&quot;grouping&quot; /&gt;
+   &lt;order by=&quot;sort fields&quot; /&gt;
+ &lt;/select&gt;
+A complete XML coding with a &lt;code&gt;&amp;lt;where&amp;gt;&lt;/code&gt; element which contains only the conditions is the recommended form which is needed by the pseudo output [[Format probe|format &lt;code&gt;probe&lt;/code&gt;]]. The XML elements &lt;code&gt;&amp;lt;from&amp;gt;&lt;/code&gt;, &lt;code&gt;&amp;lt;where&amp;gt;&lt;/code&gt; and &lt;code&gt;&amp;lt;group&amp;gt;&lt;/code&gt; are not required, however, but they can also be written with SQL syntax:
+     FROM table expressions
+     WHERE conditions
+     GROUP BY grouping
+or
+     FROM table expressions
+   &lt;where&gt;conditions
+     GROUP BY grouping
+   &lt;/where&gt;
+The &lt;code&gt;&amp;lt;order&amp;gt;&lt;/code&gt; element may be empty with an attribute &lt;code&gt;by=&quot;...&quot;&lt;/code&gt; containing the sort fields and other processing clauses:
+   &lt;order by=&quot;1,2 fetch 200 rows only&quot; /&gt;
+or it has a start and end tag which enclose the sort order:
+ &amp;lt;select&gt;
+   ...
+   &lt;order&gt;
+     by name, birth
+   &lt;/order&gt;
+   limit 20
+   &lt;counter desc=&quot;Person,s&quot; /&gt;lt;
+ &amp;lt;/select&gt;
+The only requirement is that the usual sequence of SQL language elements is maintained. It enables a simple SQL syntax and existance check with the pseudo output [[Format probe|format &lt;code&gt;probe&lt;/code&gt;]].
+===Attributes===
+The &lt;code&gt;&amp;lt;select&amp;gt;&lt;/code&gt; element has the following optional attributes: 
+* &lt;code&gt;distinct=&quot;yes&quot;&lt;/code&gt;&lt;br /&gt;for SELECT DISTINCT
+* &lt;code&gt;limit=&quot;n&quot;&lt;/code&gt;&lt;br /&gt;The output is stopped after n rows. If the SQL result set contained more rows, a &quot;+&quot; sign is noted behind the row count which is output by an eventually specified [[Element counter|&lt;code&gt;&amp;lt;counter&amp;gt;&lt;/code&gt; element]].
+* &lt;code&gt;group=&quot;name1,name2...&quot;&lt;/code&gt;&lt;br /&gt;Names of the columns which participate in a group change. Whenever the value of such a column changes, the header row with the labels for the columns is inserted again in the presentation of the table.
+* &lt;code&gt;into=&quot;parm&quot;&lt;/code&gt;&lt;br /&gt;Normally the result set of the SQL SELECT is output in a (HTML) table. This attribute causes the column values to be stored in HTTP request parameters only. One parameter stores all values of columns with the same name. It can later be used by a [[Element parm|&lt;code&gt;&lt;parm&gt;&lt;/code&gt; element]] or in the HTTP response.

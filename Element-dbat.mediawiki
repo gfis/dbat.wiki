@@ -1,0 +1,75 @@
+=== Root Element &amp;lt;dbat attributes ...&amp;gt; ... &amp;lt;/dbat&amp;gt; ===The root element of Dbat specifications contains a series of HTML and SQL oriented sub-elements, which together
+generate one dynamic web page. There must be exactly one such root element in each Dbat specification XML file,
+and the root element is only preceeded by the XML declaration. No other elements may follow.
+==== Minimal Example ====
+test/minimal.xml:
+    &lt;?xml version=&quot;1.0&quot; encoding=&quot;UTF-8&quot; ?&gt;
+    &lt;dbat   xmlns   =&quot;http://www.teherba.org/2007/dbat&quot;
+            xmlns:ht=&quot;http://www.w3.org/1999/xhtml&quot;&gt;
+        &lt;ht:h3&gt;This page is intentionally left blank.&lt;/ht:h3&gt;
+        &lt;trailer select=&quot;&quot; /&gt;
+    &lt;/dbat&gt;
+==== Attributes ====
+The root has a few namespace declarations (&quot;xmlns attributes&quot;), and a set of optional attributes which
+define overall properties of the specification. The possible attributes and their values are defined
+in the Java method &lt;code&gt;SpecificationHandler.startElement&lt;/code&gt; in the section for &lt;code&gt;ROOT_TAG&lt;/code&gt;
+rather at the beginning. The following example specifies all possible attributes:
+    &lt;?xml version=&quot;1.0&quot; encoding=&quot;UTF-8&quot; ?&gt;
+    &lt;dbat   xmlns   =&quot;http://www.teherba.org/2007/dbat&quot;
+            xmlns:ht=&quot;http://www.w3.org/1999/xhtml&quot;
+            conn=&quot;worddb&quot;
+            encoding=&quot;ISO-8859-1&quot;
+            headers=&quot;false&quot;
+            javascript=&quot;ajax1.js&quot;
+            lang=&quot;de&quot;
+            stylesheet=&quot;/other.css&quot;
+            target=&quot;_blank&quot;
+            title=&quot;Complete Example&quot;
+            xslt=&quot;identity.xsl&quot;
+            &gt;
+        &lt;ht:h3&gt;This page is intentionally left blank.&lt;/ht:h3&gt;
+        &lt;trailer select=&quot;&quot; /&gt;
+    &lt;/dbat&gt;
+Descriptions of the root element's attributes now follow in alphabetical order.
+===== conn =====
+This attribute defines which database connection should be used for SQL instructions.
+The value of the &lt;code&gt;conn=&lt;/code&gt; attribute is usually a short identifier which refers
+to a datasource, or a database connection which is defined in a properties file.
+===== encoding =====
+Dbat emits web pages in UTF-8 by default. With this attribute, another output encoding, for example &lt;code&gt;ISO-8859-1&lt;/code&gt;
+(Latin-1, &quot;ANSI&quot;, a subset of Windows codepage 1252) can be specified.
+===== headers =====
+This boolean attribute defaults to &quot;true&quot;, which means that the generated HTML tables carry header rows.
+With &lt;code&gt;headers=&quot;false&quot;&lt;/code&gt; the headers can be suppressed, which sometimes yields in more pleasing layout
+if the SQL query result has zero rows.
+===== javascript =====
+This attribute specifies a Javascript file which should be referenced in the HTML &lt;code&gt;head&lt;/code&gt; element.
+&lt;code&gt;.js&lt;/code&gt; is appended to the specified name if such an ending is missing.
+===== lang =====
+The value is a two-letter ISO country code and defines the user interface language.
+It influences comments, help texts, other auxillary pages and messages.
+Except for the default &quot;en&quot; (English), Dbat currently only knows &quot;de&quot; (Deutsch, German).
+===== stylesheet =====
+By default, a Dbat specification expects a cascaded stylesheet file with the name &lt;code&gt;stylesheet.css&lt;/code&gt;
+in the same subdirectory as the specification itself.
+
+The &lt;code&gt;stylesheet=&lt;/code&gt; attribute denotes a different link to the CSS file. 
+===== target =====
+This attribute acts on all links in the generated HTML page, and sets the attribute &lt;code&gt;target=&lt;/code&gt; of the
+corresponding &lt;code&gt;a&lt;/code&gt; elements. For example, &lt;code&gt;target=&quot;_blank&quot;&lt;/code&gt; will open all links
+in a new browser windows or tab.
+===== title =====
+This attribute specifies the content of the &lt;code&gt;title&lt;/code&gt; element of the generated HTML page,
+that is the text in the (blue) top line of the browser window or tab.
+===== xslt =====
+This attribute specifies a XSLT transformation stylesheet which is applied before the resulting
+XML content is output.
+&lt;code&gt;.xsl&lt;/code&gt; is appended to the specified name if such an ending is missing.
+====List of Filenames====
+The values of the attributes &lt;code&gt;javascript=&lt;/code&gt;, &lt;code&gt;stylesheet=&lt;/code&gt; and &lt;code&gt;xslt=&lt;/code&gt; may contain a list of several filenames separated by whitespace, for example:
+ javascript=&quot;/javascript.js ajax1.js&quot;
+====Path to Filenames====
+In the web application, the path to the files specified in the attributes &lt;code&gt;javascript=&lt;/code&gt;, &lt;code&gt;stylesheet=&lt;/code&gt; and &lt;code&gt;xslt=&lt;/code&gt; is determined as follows:
+* When the file starts with &quot;/&quot;, it is ''absolute'', and it is appended to the disk file path of Dbat's ''spec'' directory, which may be something like &lt;code&gt;c:/var/lib/tomcat/webapps/dbat/spec&lt;/code&gt;.
+* Otherwise, the file path is ''relative'' to the position of the XML specification file which contains the &lt;code&gt;&amp;lt;dbat&amp;gt;&lt;/code&gt; element.
+This behaviour is implemented in &lt;code&gt;SpecificationHandler.getFilesFromAttribute&lt;/code&gt;, and it is tested by testcase &lt;code&gt;MU3&lt;/code&gt; with XML specification &lt;code&gt;test/pathstyle.xml&lt;/code&gt;.

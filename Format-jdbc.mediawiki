@@ -1,0 +1,15 @@
+#REDIRECT [[Format_sql#JDBC_Output_Format]]</text>      <sha1>qh3k2wf52ct896tw7h4ivqp18w6d1yc</sha1>
+    </revision>
+    <revision>
+      <id>78</id>
+      <parentid>75</parentid>
+      <timestamp>2016-08-08T07:43:55Z</timestamp>
+      <contributor>
+        <username>Gfis</username>
+        <id>2</id>
+      </contributor>
+      <minor/>
+      <comment>different link</comment>
+      <model>wikitext</model>
+      <format>text/x-wiki</format>
+      <text xml:space="preserve" bytes="36">#REDIRECT [[Format_sql#Format_jdbc]]

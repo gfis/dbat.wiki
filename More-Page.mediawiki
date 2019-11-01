@@ -1,0 +1,6 @@
+This page is an [[Auxiliary Web Pages|auxiliary web page]] where a Dbat specification can be activated with explicit control over:* (request) parameters
+* output format
+* target language
+* target encoding
+
+Besides this, the More Page links to  other auxiliary pages and information like API docs, JAR manifest, github repository etc.

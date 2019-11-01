@@ -1,0 +1,28 @@
+==Create a default Dbat specification file==This format generates a [[Specification Files|specification file]] which can be used as a starting point for manual refinement. All columns of a table are SELECTed. The format is only useful on the commandline.
+===Example===
+ &lt;?xml version=&quot;1.0&quot; encoding=&quot;UTF-8&quot; ?&gt;
+ &lt;dbat encoding=&quot;UTF-8&quot;
+     xmlns=&quot;http://www.teherba.org/2007/dbat&quot;
+     xmlns:ht=&quot;http://www.w3.org/1999/xhtml&quot;
+     &gt;
+ &lt;!--|
+     @(#) S/Id/S
+ --&gt;
+     &lt;ht:h2&gt;c01&lt;/ht:h2&gt;
+     &lt;ht:form method=&quot;get&quot;&gt;
+         &lt;ht:input label=&quot;Prefix&quot; name=&quot;prefix&quot; maxsize=&quot;20&quot; size=&quot;10&quot; /&gt;
+         &lt;ht:input type=&quot;submit&quot; value=&quot;Submit&quot; /&gt;
+     &lt;/ht:form&gt;
+     &lt;select&gt;
+         &lt;col label=&quot;name&quot;&gt;a.name&lt;/col&gt;
+         &lt;col label=&quot;univ&quot;&gt;a.univ&lt;/col&gt;
+         &lt;col label=&quot;year&quot; align=&quot;right&quot;&gt;a.year&lt;/col&gt;
+         &lt;col label=&quot;gender&quot;&gt;a.gender&lt;/col&gt;
+         &lt;col label=&quot;birth&quot;&gt;a.birth&lt;/col&gt;
+     &lt;constraint name=&quot;PK29&quot; type=&quot;primary&quot;&gt;
+             &lt;key name=&quot;name&quot; /&gt;
+     &lt;/constraint&gt;
+ 
+     &lt;/select&gt;
+     &lt;counter /&gt;
+ &lt;/dbat&gt;

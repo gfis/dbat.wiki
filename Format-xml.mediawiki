@@ -1,0 +1,20 @@
+The XML output file format is a simplified version of the [[Format html|HTML]] format. It is meant for further processing, for example by an XSLT stylesheet. The generated elements correspond with those of an HTML table.
+===Example===
+ java -jar dist/dbat.jar -c worddb -e UTF-8 -m xml -4 words
+ &amp;lt;?xml version=&quot;1.0&quot; encoding=&quot;UTF-8&quot;?&amp;gt;
+ &amp;lt;dbat&amp;gt;
+ &amp;lt;!-- SQL:
+ SELECT * FROM words --&amp;gt;
+ &amp;lt;table name=&quot;words&quot;&amp;gt;
+ &amp;lt;tr&amp;gt;&amp;lt;th&amp;gt;entry&amp;lt;/th&amp;gt;
+ &amp;lt;th&amp;gt;morph&amp;lt;/th&amp;gt;
+ &amp;lt;th&amp;gt;enrel&amp;lt;/th&amp;gt;
+ &amp;lt;th&amp;gt;morel&amp;lt;/th&amp;gt;
+ &amp;lt;/tr&amp;gt;
+ &amp;lt;tr&amp;gt;&amp;lt;td&amp;gt;backen&amp;lt;/td&amp;gt;&amp;lt;td&amp;gt;VbSIn0&amp;lt;/td&amp;gt;&amp;lt;td&amp;gt;backen&amp;lt;/td&amp;gt;&amp;lt;td&amp;gt;null&amp;lt;/td&amp;gt;&amp;lt;/tr&amp;gt;
+ &amp;lt;tr&amp;gt;&amp;lt;td&amp;gt;backe&amp;lt;/td&amp;gt;&amp;lt;td&amp;gt;VbSPr11&amp;lt;/td&amp;gt;&amp;lt;td&amp;gt;backen&amp;lt;/td&amp;gt;&amp;lt;td&amp;gt;null&amp;lt;/td&amp;gt;&amp;lt;/tr&amp;gt;
+ &amp;lt;tr&amp;gt;&amp;lt;td&amp;gt;bäckst&amp;lt;/td&amp;gt;&amp;lt;td&amp;gt;VbSPr12&amp;lt;/td&amp;gt;&amp;lt;td&amp;gt;backen&amp;lt;/td&amp;gt;&amp;lt;td&amp;gt;null&amp;lt;/td&amp;gt;&amp;lt;/tr&amp;gt;
+ &amp;lt;tr&amp;gt;&amp;lt;td&amp;gt;baeckst&amp;lt;/td&amp;gt;&amp;lt;td&amp;gt;ExUE&amp;lt;/td&amp;gt;&amp;lt;td&amp;gt;bäckst&amp;lt;/td&amp;gt;&amp;lt;td&amp;gt;VbSPr12&amp;lt;/td&amp;gt;&amp;lt;/tr&amp;gt;
+ &amp;lt;!-- 4+ rows --&amp;gt;
+ &amp;lt;/table&amp;gt;
+ &amp;lt;/dbat&amp;gt;

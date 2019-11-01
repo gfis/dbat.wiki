@@ -1,0 +1,70 @@
+#REDIRECT [[Format_sql#Format_update]]</text>      <sha1>ivumudhqhx4yz73bn8q1ncldjsqw9cx</sha1>
+    </revision>
+  </page>
+  <page>
+    <title>Format trans</title>
+    <ns>0</ns>
+    <id>44</id>
+    <revision>
+      <id>79</id>
+      <timestamp>2016-08-08T08:08:59Z</timestamp>
+      <contributor>
+        <username>Gfis</username>
+        <id>2</id>
+      </contributor>
+      <comment>new</comment>
+      <model>wikitext</model>
+      <format>text/x-wiki</format>
+      <text xml:space="preserve" bytes="1828">==XML-Stylesheet-Transformation (XSLT)==
+This format starts with generating XML (like the [[Format xml|format xml]] and continues by applying an [https://en.wikipedia.org/wiki/XSLT XSLT] stylesheet transformation. The filename of the stylesheet to be applied may be specified:
+# in the &lt;code&gt;xslt=&quot;...&quot;&lt;/code&gt; attribute of the &lt;code&gt;&amp;lt;dbat&amp;gt;&lt;/code&gt; root element in a [[Specification Files|specification file]],
+# on the commandline as option &lt;code&gt;-p xslt=...&lt;/code&gt; with an absolute or relative pathname,
+# in the HTTP request (URL) as parameter &lt;code&gt;&amp;amp;xslt=...&lt;/code&gt;.
+The &quot;outer&quot; specifications overwrite those in the specification file. When no stylesheet is specified, then the XML is output unchanged. The attribute/parameter &lt;code&gt;xslt&lt;/code&gt; takes effect only for [[Format trans|format &lt;code&gt;trans&lt;/code&gt;]] and is ignored by [[Format xml|format &lt;code&gt;xml&lt;/code&gt;]] and [[Format html|format &lt;code&gt;html&lt;/code&gt;]].
+===Example - Format '''xml'''===
+ &lt;nowiki&gt; &lt;dbat&gt;
+ &lt;table id=&quot;tab1&quot; name=&quot;c01&quot;&gt;
+ &lt;tr&gt;
+ &lt;th&gt;Name&lt;/th&gt;
+ &lt;th&gt;University&lt;/th&gt;
+ &lt;th&gt;Year&lt;/th&gt;
+ &lt;th&gt;Gender&lt;/th&gt;
+ &lt;th&gt;Birthdate&lt;/th&gt;
+ &lt;/tr&gt;
+ &lt;tr&gt;
+ &lt;td&gt;Martha&lt;/td&gt;
+ &lt;td&gt;Freiburg&lt;/td&gt;
+ &lt;td&gt;1999&lt;/td&gt;
+ &lt;td&gt;&amp;&lt;/td&gt;
+ &lt;td&gt;1909-11-17&lt;/td&gt;
+ &lt;/tr&gt;
+ ...
+ &lt;!--  5 Persons  --&gt;
+ &lt;/table&gt;
+ &lt;!--
+  Output on 2016-08-08 10:02:42 by Dbat script test/xslt_brackets, Excel, more
+  
+ --&gt;
+ &lt;/dbat&gt;&lt;/nowiki&gt;
+===Example - Format '''trans''' ===
+The same query in testcase TW3 with &lt;code&gt;dbat/web/spec/test/formed.xsl&lt;/code&gt; generates:
+ &lt;nowiki&gt; &lt;dbat&gt;
+ &lt;table name=&quot;c01&quot;&gt;
+ &lt;tr&gt;
+ &lt;th&gt;Name&lt;/th&gt;
+ &lt;th&gt;University&lt;/th&gt;
+ &lt;th&gt;Year&lt;/th&gt;
+ &lt;th&gt;Gender&lt;/th&gt;
+ &lt;th&gt;Birthdate&lt;/th&gt;
+ &lt;/tr&gt;
+ &lt;tr&gt;
+ &lt;td trans=&quot;formed&quot;&gt;Martha&lt;/td&gt;
+ &lt;td trans=&quot;formed&quot;&gt;Freiburg&lt;/td&gt;
+ &lt;td trans=&quot;formed&quot;&gt;1999&lt;/td&gt;
+ &lt;td trans=&quot;formed&quot;&gt;&amp;&lt;/td&gt;
+ &lt;td trans=&quot;formed&quot;&gt;1909-11-17&lt;/td&gt;
+ &lt;/tr&gt;
+ ... 
+ &lt;/tr&gt;
+ &lt;/table&gt;
+ &lt;/dbat&gt;&lt;/nowiki&gt;

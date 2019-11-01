@@ -1,0 +1,22 @@
+The [[XML Features and Caveats|XML]] elements in Dbat specifications define an application specific language which is recognized and interpreted by the SAX handler class &lt;code&gt;SpecificationHandler&lt;/code&gt;. 
+Using XML has the advantages that
+* there is a well-defined definition of the lexical properties of the new application language,
+* there are established and fast parsers for such languages,
+* the application language can very easily be extended by new language elements.
+
+The following XML elements are currently recognized:
+* &lt;code&gt;[[Element call|&lt;call&gt;]]&lt;/code&gt; - executes a stored SQL procedure
+* [[Conditional_Interpretation|&lt;code&gt;&lt;choose&gt; - &lt;when&gt; - &lt;otherwise&gt;&lt;/code&gt;]] - for the conditional interpretation of the source text of a specification
+* &lt;code&gt;[[Element col|&lt;col&gt;]]&lt;/code&gt; - describes the source and presentation of a column's value in the &lt;code&gt;[[Element call|&lt;call&gt;]]&lt;/code&gt;, &lt;code&gt;[[Element delete|&lt;delete&gt;]]&lt;/code&gt;, &lt;code&gt;[[Element insert|&lt;insert&gt;]]&lt;/code&gt;, &lt;code&gt;[[Element select|&lt;select&gt;]]&lt;/code&gt; and &lt;code&gt;[[Element update|&lt;update&gt;]]&lt;/code&gt; elements for SQL statements
+* &lt;code&gt;[[Element comment|&lt;comment&gt;]]&lt;/code&gt; - adds a language-specific comment subelement for the purpose of the specification file
+* &lt;code&gt;[[Element dbat|&lt;dbat&gt;]]&lt;/code&gt; - the XML document root element
+* &lt;code&gt;[[Element delete|&lt;delete&gt;]]&lt;/code&gt; &lt;code&gt;&lt;from&gt; ... &lt;where&gt; ...&lt;/code&gt; - executes an SQL DELETE statement 
+* &lt;code&gt;[[Element describe|&lt;describe&gt;]]&lt;/code&gt; - describes a database table or view
+* &lt;code&gt;[[Element insert|&lt;insert&gt;]]&lt;/code&gt; &lt;code&gt;&lt;into&gt; ... &lt;/code&gt; - executes an SQL INSERT statement
+* &lt;code&gt;[[Element parm|&lt;parm&gt;]]&lt;/code&gt; - a placeholder for dynamic &quot;host&quot; variables which is textually replaced by the value of a HTTP parameter
+* &lt;code&gt;[[Element select|&lt;select&gt;]]&lt;/code&gt; &lt;code&gt;... &lt;from&gt; ... &lt;where&gt; ...  &lt;group&gt; ... &lt;order&gt;&lt;/code&gt; - runs an SQL query and presents the results as a table
+* &lt;code&gt;[[Element trailer|&lt;trailer&gt;]]&lt;/code&gt;  - specifies the components of the informative line at the end of an HTML output page
+* &lt;code&gt;[[Element update|&lt;update&gt;]]&lt;/code&gt; &lt;code&gt; ... &lt;where&gt; ...&lt;/code&gt; - executes an SQL UPDATE statement
+* &lt;code&gt;[[Element var|&amp;lt;var&amp;gt;]]&lt;/code&gt; - similiar to &lt;code&gt;&lt;parm&gt;&lt;/code&gt;, but for &quot;host&quot; variables in static SQL
+* &lt;code&gt;[[Element with|&lt;with&gt;]]&lt;/code&gt; - for the definition of [https://en.wikipedia.org/wiki/Hierarchical_and_recursive_queries_in_SQL#Common_table_expression SQL Common Table Expressions]
+* [[Include Feature|Include feature]] - how to include common code fragments with standard XML syntax (entities)

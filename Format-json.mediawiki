@@ -1,0 +1,24 @@
+[https://en.wikipedia.org/wiki/JSON JSON] (JavaScript Object Notation) is a file format used to define data which can directly be assigned to objects in [https://en.wikipedia.org/wiki/JavaScript JavaScript], but it can also be used independantly from JavaScript. In JSON there are:* numbers
+* string values
+* arrays 
+* objects with a set of keys and values
+* combinations of the above
+===Example ===
+ { &quot;tables&quot;: 
+ [ { &quot;table&quot;:
+   { &quot;name&quot;: &quot;table1&quot;
+   , &quot;thead&quot;: [&quot;Year&quot;,&quot;Name&quot;,&quot;University&quot;,&quot;Gender&quot;,&quot;Birthdate&quot;]
+   , &quot;tbody&quot;: 
+     [ [&quot;1999&quot;,&quot;Martha&quot;,&quot;Freiburg&quot;,&quot;&amp;&quot;,&quot;1909-11-17&quot;]
+     , [&quot;1992&quot;,&quot;Johannes&quot;,&quot;Schramberg&quot;,&quot;&lt;&quot;,&quot;1911-06-03&quot;]
+     , [&quot;1945&quot;,&quot;Eberhard&quot;,&quot;Groß-Gerau&quot;,&quot;&gt;&quot;,&quot;1912-11-17&quot;]
+     , [&quot;1995&quot;,&quot;Fritz&quot;,&quot;Waldshut&quot;,&quot;&lt;&quot;,&quot;1907-08-08&quot;]
+     , [&quot;1999&quot;,&quot;Maria&quot;,&quot;Hermsdorf&quot;,&quot;#&quot;,&quot;1914-09-17&quot;]
+     , [&quot;1983&quot;,&quot;Ilse&quot;,&quot;Lübars&quot;,&quot;$&quot;,&quot;1909-02-09&quot;]
+     , [&quot;1985&quot;,&quot;Dorothea&quot;,&quot;Lübars&quot;,&quot;$&quot;,&quot;1910-02-07&quot;]
+     , [&quot;1984&quot;,&quot;Lucie&quot;,&quot;Lübars&quot;,&quot;'&quot;,&quot;1887-07-09&quot;]
+     ]
+   }
+   }
+ ]
+ }

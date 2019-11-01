@@ -1,0 +1,9 @@
+=== tsv - Tab Separated Values ===This output format is the default in the commandline utility. Usually a ''tab'' will not occur in the columns' values and therefore is very suitable as value separator.
+
+===Example ===
+ java -jar dist/dbat.jar -c worddb -e UTF-8 -4 words
+ entry	morph	enrel	morel
+ backen	VbSIn0	backen	null
+ backe	VbSPr11	backen	null
+ bäckst	VbSPr12	backen	null
+ baeckst	ExUE	bäckst	VbSPr12
