@@ -6,18 +6,18 @@ Using XML has the advantages that
 * the application language can very easily be extended by new language elements.
 
 The following XML elements are currently recognized:
-* <code>[[Element call|&lt;call&gt;]]</code> - executes a stored SQL procedure
-* [[Conditional_Interpretation|<code>&lt;choose&gt; - &lt;when&gt; - &lt;otherwise&gt;</code>]] - for the conditional interpretation of the source text of a specification
-* <code>[[Element col|&lt;col&gt;]]</code> - describes the source and presentation of a column's value in the <code>[[Element call|&lt;call&gt;]]</code>, <code>[[Element delete|&lt;delete&gt;]]</code>, <code>[[Element insert|&lt;insert&gt;]]</code>, <code>[[Element select|&lt;select&gt;]]</code> and <code>[[Element update|&lt;update&gt;]]</code> elements for SQL statements
-* <code>[[Element comment|&lt;comment&gt;]]</code> - adds a language-specific comment subelement for the purpose of the specification file
-* <code>[[Element dbat|&lt;dbat&gt;]]</code> - the XML document root element
-* <code>[[Element delete|&lt;delete&gt;]]</code> <code>&lt;from&gt; ... &lt;where&gt; ...</code> - executes an SQL DELETE statement 
-* <code>[[Element describe|&lt;describe&gt;]]</code> - describes a database table or view
-* <code>[[Element insert|&lt;insert&gt;]]</code> <code>&lt;into&gt; ... </code> - executes an SQL INSERT statement
-* <code>[[Element parm|&lt;parm&gt;]]</code> - a placeholder for dynamic &quot;host&quot; variables which is textually replaced by the value of a HTTP parameter
-* <code>[[Element select|&lt;select&gt;]]</code> <code>... &lt;from&gt; ... &lt;where&gt; ...  &lt;group&gt; ... &lt;order&gt;</code> - runs an SQL query and presents the results as a table
-* <code>[[Element trailer|&lt;trailer&gt;]]</code>  - specifies the components of the informative line at the end of an HTML output page
-* <code>[[Element update|&lt;update&gt;]]</code> <code> ... &lt;where&gt; ...</code> - executes an SQL UPDATE statement
-* <code>[[Element var|&lt;var&gt;]]</code> - similiar to <code>&lt;parm&gt;</code>, but for &quot;host&quot; variables in static SQL
-* <code>[[Element with|&lt;with&gt;]]</code> - for the definition of [https://en.wikipedia.org/wiki/Hierarchical_and_recursive_queries_in_SQL#Common_table_expression SQL Common Table Expressions]
-* [[Include Feature|Include feature]] - how to include common code fragments with standard XML syntax (entities)
+* [[Element-call|&lt;call&gt;]] - executes a stored SQL procedure
+* [[Conditional-Interpretation]] - <code><choose> - <when> - <otherwise></code>, for the conditional interpretation of the source text of a specification
+* [[Element-col|&lt;col&gt;]] - describes the source and presentation of a column's value in the [[Element-call|&lt;call&gt;]], [[Element-delete|&lt;delete&gt;]], [[Element-insert|&lt;insert&gt;]], [[Element-select|&lt;select&gt;]] and [[Element-update|&lt;update&gt;]] elements for SQL statements
+* [[Element-comment|&lt;comment&gt;]] - adds a language-specific comment subelement for the purpose of the specification file
+* [[Element-dbat|&lt;dbat&gt;]] - the XML document root element
+* [[Element-delete|&lt;delete&gt;]] <code><from> ... <where> ...</code> - executes an SQL DELETE statement 
+* [[Element-describe|&lt;describe&gt;]] - describes a database table or view
+* [[Element-insert|&lt;insert&gt;]] <code><into> ... </code> - executes an SQL INSERT statement
+* [[Element-parm|&lt;parm&gt;]] - a placeholder for dynamic &quot;host&quot; variables which is textually replaced by the value of a HTTP parameter
+* [[Element-select|&lt;select&gt;]] <code>... <from> ... <where> ...  <group> ... <order></code> - runs an SQL query and presents the results as a table
+* [[Element-trailer|&lt;trailer&gt;]]  - specifies the components of the informative line at the end of an HTML output page
+* [[Element-update|&lt;update&gt;]] <code> ... <where> ...</code> - executes an SQL UPDATE statement
+* [[Element-var|&lt;var&gt;]] - similiar to <code><parm></code>, but for ''host'' variables in static SQL
+* [[Element-with|&lt;with&gt;]] - for the definition of [https://en.wikipedia.org/wiki/Hierarchical_and_recursive_queries_in_SQL#Common_table_expression SQL Common Table Expressions]
+* [[Include-Feature|Include feature]] - how to include common code fragments with standard XML syntax (entities)
