@@ -1,0 +1,22 @@
+The <code>wiki</code> output format represents a subset of the HTML formatting features in the internal markup language of [http://www.mediawiki.org MediaWiki] projects, most notably used by the free encyclopedia 
+[http://www.wikipedia.org Wikipedia]. The generated code for a data table can directly be copied into a Wikipedia article.
+
+===Example===
+ <nowiki> java -jar dist/dbat.jar -c worddb -e UTF-8 -m wiki -4 words
+ <!-- SQL:
+ SELECT * FROM words -->
+ 
+ \{| border="1"
+ |entry||morph||enrel||morel
+ |-
+ |backen||VbSIn0||backen||null
+ |-
+ |backe||VbSPr11||backen||null
+ |-
+ |bäckst||VbSPr12||backen||null
+ |-
+ |baeckst||ExUE||bäckst||VbSPr12
+ |-
+ |4+ row
+ |-l
+ |\}</nowiki>
