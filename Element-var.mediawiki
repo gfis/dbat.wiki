@@ -1,5 +1,5 @@
-=== &lt;var name=&quot;Name&quot; [type=&quot;sqlType&quot;] [init=&quot;initialValue&quot;] [ix=&quot;index&quot;] /&gt; ===
-This element is very similiar to the  <code>&lt;parm/&gt;</code> element. It inserts a &quot;host&quot; variable into the SQL statement. The value of the variable will be taken from an identically named HTTP request parameter, or, if the latter is missing, from the <code>init=</code> attribute of the <code>&lt;var/&gt;</code> element. If there are several HTTP request parameters with the same name, the <code>ix=</code> attribute can specify which one to take: the first occurrence of the parameter is addressed by <code>ix=&quot;0&quot;</code>, the second by <code>ix=&quot;1&quot;</code> and so on.
+=== <var name="Name" type="sqlType" init="initialValue" ix="index" /> ===
+This element is very similiar to the <code><parm/></code> element. It inserts a ''host'' variable into the SQL statement. The value of the variable will be taken from an identically named HTTP request parameter, or, if the latter is missing, from the <code>init=</code> attribute of the <code><var/></code> element. If there are several HTTP request parameters with the same name, the <code>ix=</code> attribute can specify which one to take: the first occurrence of the parameter is addressed by <code>ix="0"</code>, the second by <code>ix="1"</code> and so on.
 ==== Example ====
 test/var01.xml:
     <select>
@@ -18,12 +18,12 @@ test/var01.xml:
         <order by="1" />
     </select>
 ==== Parameter Marker for Prepared Statement ====
-The difference between the  <code>&lt;var/&gt;</code> and <code>&lt;parm/&gt;</code> element is that <code>&lt;var/&gt;</code> generates a so called &quot;parameter marker&quot; or &quot;placeholder&quot;, that is a question mark in the SQL statement. The statement is ''prepared'', and the values are set with special method calls, which depend on the SQL data type of the variable. The <code>&lt;var/&gt;</code> element is not enclosed with apostrophes, and any SQL wildcard characters (&quot;%&quot; and &quot;_&quot;)  must be contained in the variable's value. 
+The difference between the  <code><var/></code> and <code><parm/></code> element is that <code><var/></code> generates a so called "parameter marker" or "placeholder", that is a question mark in the SQL statement. The statement is ''prepared'', and the values are set with special method calls, which depend on the SQL data type of the variable. The <code><var/></code> element is not enclosed with apostrophes, and any SQL wildcard characters ("%" and "_")  must be contained in the variable's value. 
 
-Such variables can only be used instead of SQL colummn names. If the column's SQL data type is not CHAR or VARCHAR, the data type must be specified with the <code>type=</code> attribute. The generator currently &quot;understands&quot; DATE, DECIMAL, INT, TIME and TIMESTAMP only.
-==== &quot;Static&quot; SQL ====
-The advantages of <code>&lt;var/&gt;</code> over <code>&lt;parm/&gt;</code> are the following:
-# The preparation of the SQL statement leads to so called &quot;static&quot; SQL. The database system can better optimize and cache such statements.
-# It is more difficult (impossible?) to use a so called &quot;SQL injection&quot; attack, where the statement itself is modified by inserting special delimiters like apostrophes or semicolons in the parameter values.
-==== &quot;Dynamic&quot; SQL ====
-In contrast, the <code>&lt;parm/&gt;</code> element is really textually replaced in the SQL statement before any preparation. For character values, it must be enclosed with apostrophes, and for example after LIKE, it can be followed directly by a &quot;%&quot; wildcard. <code>&lt;parm/&gt;</code> can be used not only for column names, but at almost any place, for table and catalog (schema) names, and even for SQL keywords (e.g. &quot;LIKE&quot; or &quot;=&quot;). In cooperation with the <code>&lt;choose&gt; ... &lt;/choose&gt;</code> element it can lead to very &quot;dynamic&quot; SQL statements.
+Such variables can only be used instead of SQL colummn names. If the column's SQL data type is not CHAR or VARCHAR, the data type must be specified with the <code>type=</code> attribute. The generator currently "understands" DATE, DECIMAL, INT, TIME and TIMESTAMP only.
+==== "Static" SQL ====
+The advantages of <code><var/></code> over <code><parm/></code> are the following:
+# The preparation of the SQL statement leads to so called "static" SQL. The database system can better optimize and cache such statements.
+# It is more difficult (impossible?) to use a so called "SQL injection" attack, where the statement itself is modified by inserting special delimiters like apostrophes or semicolons in the parameter values.
+==== "Dynamic" SQL ====
+In contrast, the <code><parm/></code> element is really textually replaced in the SQL statement before any preparation. For character values, it must be enclosed with apostrophes, and for example after LIKE, it can be followed directly by a "%" wildcard. <code><parm/></code> can be used not only for column names, but at almost any place, for table and catalog (schema) names, and even for SQL keywords (e.g. "LIKE" or "="). In cooperation with the <code><choose> ... </choose></code> element it can lead to very "dynamic" SQL statements.

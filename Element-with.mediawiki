@@ -3,9 +3,9 @@ The <code>WITH</code> clause in SQL defines one or more so-called Common Table E
 The clause is supported by DB2, Microsoft SQL Server, Oracle (where CTEs are called ''subquery factoring'') and other RDBMs, but not by MySQL.
 WITH improves code conciseness and runtime, and is needed for recursive queries.
 
-The <code>&lt;with&gt; ... &lt;/with&gt;</code> element in a Dbat XML specification has no attributes. 
+The <code><with> ... </with></code> element in a Dbat XML specification has no attributes. 
 It contains the comma separated list of common table expressions of the WITH clause as plain SQL text, except for the SQL WITH keyword (but with the AS keyword).
-The element must immediately be followed by a [[Element select|<code>select</code> element].
+The element must immediately be followed by a [[Element select|&lt;select&gt;]] element.
 
 <code>web/spec/test/with_cte.xml</code> contains a simple test example:
     <with>cte as
