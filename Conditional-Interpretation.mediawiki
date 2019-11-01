@@ -1,4 +1,5 @@
-=== &amp;lt;choose&amp;gt; ... &amp;lt;when&amp;gt; ... &amp;lt;otherwise&amp;gt; ... &amp;lt;/choose&amp;gt; ===The interpretation of code can be made dependant on the value of HTTP request parameters
+=== &lt;choose&gt; ... &lt;when&gt; ... &lt;otherwise&gt; ... &lt;/choose&gt; ===
+The interpretation of code can be made dependant on the value of HTTP request parameters
 almost everywhere in a Dbat specification. This is achieved by a construction of the form
  &lt;choose&gt;
      &lt;when name=&quot;parmName&quot; match=&quot;regex1&quot;&gt;
@@ -12,16 +13,16 @@ almost everywhere in a Dbat specification. This is achieved by a construction of
          content text 3
      &lt;/otherwise&gt;
  &lt;/choose&gt;
-For a certain value of the named HTTP parameter (&lt;code&gt;parmName&lt;/code&gt;), all &lt;code&gt;when&lt;/code&gt; elements which have
+For a certain value of the named HTTP parameter (<code>parmName</code>), all <code>when</code> elements which have
 a matching regular expression attribute are interpreted, and their content is interpreted,
-while it is ignored if the regular expression did not match. If none of the &lt;code&gt;when&lt;/code&gt; elements
-had a match, the content of the &lt;code&gt;otherwise&lt;/code&gt; element (if one is present) is 
+while it is ignored if the regular expression did not match. If none of the <code>when</code> elements
+had a match, the content of the <code>otherwise</code> element (if one is present) is 
 interpreted.
 === Nesting ===
-The content of the &lt;code&gt;when&lt;/code&gt; and &lt;code&gt;otherwise&lt;/code&gt; elements may contain nested &lt;code&gt;choose&lt;/code&gt;
+The content of the <code>when</code> and <code>otherwise</code> elements may contain nested <code>choose</code>
 constructions, other Dbat elements, HTML elements, or other text (SQL).
 === Regular Expressions ===
-The &lt;code&gt;match=&lt;/code&gt; attribute has values which are interpreted as regular expressions. 
+The <code>match=</code> attribute has values which are interpreted as regular expressions. 
 The rules for Java regex patterns apply, but in contrast to Java source code, the backslashes
 must not be duplicated. For example:
  test/choose07.xml
@@ -37,9 +38,9 @@ must not be duplicated. For example:
    		&lt;/otherwise&gt;
    	&lt;/choose&gt;
 === Implementation ===
-The &lt;code&gt;choose&lt;/code&gt; element and its subelements are implemented:
-* in &lt;code&gt;SpecificationHandler&lt;/code&gt;, at the beginning of the big switches for all start and end tags
+The <code>choose</code> element and its subelements are implemented:
+* in <code>SpecificationHandler</code>, at the beginning of the big switches for all start and end tags
 * with the aid of a stack for the nested conditions
-* in test cases &lt;code&gt;CH1 ... CH6&lt;/code&gt;
+* in test cases <code>CH1 ... CH6</code>
 Rather intensive use of the conditional interpretation feature is made by the preprocessor which generates Dbat specifications
 for interactive forms.
