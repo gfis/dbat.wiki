@@ -1,4 +1,4 @@
-=== <parm name="Name" [type="sqlType"] [init="initialValue"] [ix="index"] [list="box|char|int"] /> ===
+=== <parm name="Name" type="sqlType" init="initialValue" ix="index" list="box|char|int" /> ===
 This element inserts the value of a ''parameter'' as text into the generated SQL or HTML code.
 It can occur more or less anywhere in an Dbat specification, as far as the XML remains 
 wellformed. Because of the wellformedness restriction, it cannot 
