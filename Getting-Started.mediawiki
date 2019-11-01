@@ -1,7 +1,7 @@
 ===Prerequisites ===
-[[Main_Page|Dbat]] needs:
+[[Home|Dbat]] needs:
 * a running Java Virtual Machine (Version 1.5 or higher),
-* at least one JDBC driver for the connection to a relational database (MySQL and SQLite3 drivers are built into Dbat).
+* at least one JDBC driver for the connection to a relational database (MySQL/MariaDB and SQLite3 drivers are built into Dbat).
 Additional components are optional, but often used together with Dbat:
 * a web application server (IBM WebSphere AS, [http://jbossas.jboss.org/ JBoss], [https://glassfish.java.net/ GlassFish]), or a simple servlet container (Apache Tomcat, Winstone)
 * an XSLT processor, e.g. <code>xsltproc</code>
@@ -10,7 +10,7 @@ Additional components are optional, but often used together with Dbat:
 Web services are rarely used. This functionality can be removed by modifying the <code>ant</code> build file,
 and by removing the two source files <code>DbatService.java</code> and <code>DbatClient.java</code>.
 
-Dbat was tested in Unix (Ubuntu Linux) and Windows (XP, 7, 8.1) environments with MySQL, DB2 and Oracle database systems.
+Dbat was tested in Unix (Ubuntu Linux) and Windows (XP, 7, 8.1, 10) environments with MySQL, MariaDB, DB2 and Oracle database systems.
 ===Distribution Contents===
 The executable Dbat comes as three bundled files
 * <code>dbat.jar</code> - for the execution on a commandline or in a <code>makefile</code>
@@ -24,7 +24,7 @@ The following components are recommended for a recompilation:
 * Apache Ant build tool
 * the additional components mentioned above under [[Getting-Started#wiki-Prerequisites|Prerequisites]].
 ===First Steps===
-# Make sure that a Java SDK (&gt;= Version 6), Apache Ant (V1.8), Tomcat (&gt;= V6), and a MySQL database server (&gt;= V5.1) are [http://www.teherba.org/index.php/Installation_Guide properly installed].
+# Make sure that a Java SDK (&gt;= Version 6), Apache Ant (V1.8), Tomcat (&gt;= V6), and a MariaDB or MySQL database server (&gt;= V5.1) are [http://www.teherba.org/index.php/Installation_Guide properly installed].
 # A lot of Dbat specifications use '||' as the SQL concatenation operator. See [http://stackoverflow.com/questions/8212192/can-mysql-concatenate-strings-with this question at stackoverflow.com] how to add a MySQL configuration setting which enables this operator. For example, manually create an additional configuration file <code>/etc/mysql../mysql.conf.d/ansi.cnf</code>:
      root@dubhe:/etc/mysql/mysql.conf.d# cat ansi.cnf 
      [mysqld] 
