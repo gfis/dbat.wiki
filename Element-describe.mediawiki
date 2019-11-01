@@ -1,5 +1,5 @@
 == Description of a Database Table or View ==
-The element <code>&lt;describe&gt;</code> generates the structure description of a database table or view. The content of the element is the name of the table/view, possibly with SQL wildcard characters (<code>_</code> for an arbitray single character, <code>%</code> for an arbitrary string). 
+The element <code><describe></code> generates the structure description of a database table or view. The content of the element is the name of the table/view, possibly with SQL wildcard characters (<code>_</code> for an arbitray single character, <code>%</code> for an arbitrary string). 
 
 On the commandline, there is an option <code>-d name</code> with almost the same functionality.
 
