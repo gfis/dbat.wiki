@@ -1,18 +1,18 @@
 === &lt;choose&gt; ... &lt;when&gt; ... &lt;otherwise&gt; ... &lt;/choose&gt; ===
 The interpretation of code can be made dependant on the value of HTTP request parameters
 almost everywhere in a Dbat specification. This is achieved by a construction of the form
- &lt;choose&gt;
-     &lt;when name=&quot;parmName&quot; match=&quot;regex1&quot;&gt;
+ <choose>
+     <when name="parmName" match="regex1">
          content text 1
-     &lt;/when&gt;
-     &lt;when name=&quot;parmName&quot; match=&quot;regex2&quot;&gt;
+     </when>
+     <when name="parmName" match="regex2">
          content text 2                                            
-     &lt;/when&gt;
+     </when>
      ...
-     &lt;otherwise&gt;           
+     <otherwise>           
          content text 3
-     &lt;/otherwise&gt;
- &lt;/choose&gt;
+     </otherwise>
+ </choose>
 For a certain value of the named HTTP parameter (<code>parmName</code>), all <code>when</code> elements which have
 a matching regular expression attribute are interpreted, and their content is interpreted,
 while it is ignored if the regular expression did not match. If none of the <code>when</code> elements
@@ -26,17 +26,17 @@ The <code>match=</code> attribute has values which are interpreted as regular ex
 The rules for Java regex patterns apply, but in contrast to Java source code, the backslashes
 must not be duplicated. For example:
  test/choose07.xml
-  	&lt;choose&gt;
-   		&lt;when name=&quot;par&quot; match=&quot;\d+&quot;&gt;
-   			&quot;&lt;parm name=&quot;par&quot; /&gt;&quot; is numeric&lt;ht:br /&gt;
-   		&lt;/when&gt;
-   		&lt;when name=&quot;par&quot; match=&quot;\w+&quot;&gt;
-   			&quot;&lt;parm name=&quot;par&quot; /&gt;&quot; is alphanumeric&lt;ht:br /&gt;
-   		&lt;/when&gt;
-   		&lt;otherwise&gt;
-   			&quot;&lt;parm name=&quot;par&quot; /&gt;&quot; contains non-word characters&lt;ht:br /&gt;
-   		&lt;/otherwise&gt;
-   	&lt;/choose&gt;
+  	<choose>
+   		<when name="par" match="\d+">
+   			"<parm name="par" />" is numeric<ht:br />
+   		</when>
+   		<when name="par" match="\w+">
+   			"<parm name="par" />" is alphanumeric<ht:br />
+   		</when>
+   		<otherwise>
+   			"<parm name="par" />" contains non-word characters<ht:br />
+   		</otherwise>
+   	</choose>
 === Implementation ===
 The <code>choose</code> element and its subelements are implemented:
 * in <code>SpecificationHandler</code>, at the beginning of the big switches for all start and end tags
