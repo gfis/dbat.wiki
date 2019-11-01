@@ -1,13 +1,12 @@
 === &lt;col attributes ...&gt;SQL expression&lt;/col&gt; ===
-The <code>col</code> element is the most important and also most complicated element
-in any Dbat XML specification. It connects the column expressions in SQL with
-the HTML table cells which are generated to show the former.
+The <code>col</code> element is the most important (and also most complicated) element in any Dbat XML specification. It connects the column expressions in SQL with the HTML table cells which are generated to show the former.
 
-The <code>col</code> element is a subelement of the elements for SQL
-* <code>[[Element select|select]]</code>, 
-* <code>call</code> (of Stored Procedures),
-* <code>insert</code> and
-* <code>update</code>.
+The <code>col</code> element is a child of the XML elements for the corresponding SQL instructions:
+* [[Element select|select]]
+* [[Element call|call]] (of stored procedures),
+* [[Element delete|delete]]
+* [[Element insert|insert]]
+* [[Element update|update]]
 
 The content of the <code>col</code> element is the SQL expression for the value. 
 When <code>href=</code>, <code>image=</code> or <code>link=</code> attributes 
@@ -16,17 +15,17 @@ parameter values with the visible value at the end.
 
 The <code>col</code> element has a multitude of optional attributes
 which allow the fine-tuning of the presentation of that value as a cell
-(<code>&lt;td&gt;value&lt;/td&gt;</code> in HTML)
+(<code><td>value</td></code> in HTML)
 in the result table. All attribute names and their values are case-sensitive. 
 In alphabetical order, these attributes are:
-* <code>align=&quot;left|right|center&quot;</code> - alignment of the value (generates the corresponding HTML element)
-* <code>dir=&quot;in|inout|out&quot;</code> - for the usage of the column as a parameter in a stored procedure call
+* <code>align="left|right|center"</code> - alignment of the value (generates the corresponding HTML element)
+* <code>dir="in|inout|out"</code> - for the usage of the column as a parameter in a stored procedure call
 * <code>href=</code> - specification of an external link to some URL
 * <code>key=</code> - specifies the usage of the column as part of the (search) key for the data row
-* <code>label=</code> - the text for the header cell (<code>&lt;th&gt;value&lt;/th&gt;</code> in HTML)
+* <code>label=</code> - the text for the header cell (<code><th>value</th></code> in HTML)
 * <code>link=</code> - specification of an internal link to another Dbat specification
 * <code>name=</code> - Dbat's name for the column, which should be identical to the SQL name
-* <code>pseudo=&quot;image|style|attr|parm&quot;</code> - special processing where the SQL column's value is not directly shown
+* <code>pseudo="image|style|attr|parm"</code> - special processing where the SQL column's value is not directly shown
 * <code>remark=</code> - a comment describing the column
 * <code>style=</code> - presentation style(s) in CSS notation
 * <code>type=</code> - explicit declaration of an SQL data type for the column
@@ -46,7 +45,7 @@ a column which are directly filled from the SQL instruction, namely:
 These properties cannot be specified in a Dbat specification.
 ====Attributes <code>href=</code>, <code>link=</code>====
 These attributes generate a hypertext link on the data cell for some output formats. 
-Currently links are supported in the [[Format_html|HTML]], [[Format_xls|Excel]] and [[Format_wiki|Wiki]] output formats.
+Currently links are supported in the [[Format-html|HTML]], [[Format-xls|Excel]] and [[Format-wiki|Wiki]] output formats.
 
 The difference between <code>href=</code> and <code>link=</code> is that <code>link=</code> always
 points to another Dbat specification file, while arbitrary URLs can be generated with <code>href=</code> .
@@ -61,14 +60,14 @@ it is possible to replace the slashes in the directory tree by dots:
 Parameters in HTML links (URLs) are introduced by ampersand signs &quot;&&quot;:
   &name1=value1&name2=value2...
 Dbat specifications are strict XML, and in XML an ampersand sign cannot stand alone (except for the introduction of an XML entity). 
-Therefore,  the link parameters in Dbat specifications must always be started with the character entity <code>&amp;amp;</code>.
+Therefore,  the link parameters in Dbat specifications must always be started with the character entity <code>&amp;</code>.
 The query string above then becomes
  &amp;name1=value1&amp;name2=value2...
 
 =====Fragments=====
 Sometimes a link should not only point to another document, but to some specific location 
 in the document. In HTML, this can be achieved by a so-called ''fragment'' which is
-appended to the URL after a hash sign &quot;#&quot;:
+appended to the URL after a hash sign <code>#</code>:
  <a href="some/document.html#paragraph2">Paragraph 2</a>
 In Dbat specifications such fragments can also be generated, but if they are variable
 and depending on database values, they usually cannot be placed at the end of the URL.
@@ -87,13 +86,13 @@ This attribute provides for a general syntax escape mechanism for column values.
 This attribute announces some special processing of the value of the SQL column. In most cases,
 this attribute will suppress the generation of corresponding HTML column, but it will influence
 the ''next'' HTML table column.
-===== <code>pseudo=&quot;style&quot;</code>=====
-The value of a column with attribute <code>pseudo=&quot;style&quot;</code> is applied to the ''next'' HTML table column,
+===== <code>pseudo="style"</code>=====
+The value of a column with attribute <code>pseudo="style"</code> is applied to the ''next'' HTML table column,
 or, if is set on the last SQL column, to the entire HTML table row.
 
 The value consists:
 * either of a single word without any punctuation, which is the name of a class which must be defined in a CSS stylesheet, 
-* or of a string containing at least one &quot;:&quot;, which is the definition of one or more style definitions separated by &quot;;&quot;, for example:
+* or of a string containing at least one ":", which is the definition of one or more style definitions separated by ";", for example:
  color:white;background-color:red
 When the value is applied to the next column, a corresponding HTML attribute is generated:
  <td class="red"> ... </td>
