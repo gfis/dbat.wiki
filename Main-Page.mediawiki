@@ -1,9 +1,10 @@
-'''Dbat''' is a tool that facilitates the interaction with JDBC-compatible relational databases like mySQL, DB2, Oracle, SQLite, ODBCand - with appropriate JDBC drivers - even MS-Excel spreadsheets and plain text files.
+'''Dbat''' is a tool that facilitates the interaction with JDBC-compatible relational databases like mySQL, DB2, Oracle, SQLite, ODBC
+and - with appropriate JDBC drivers - even MS-Excel spreadsheets and plain text files.
 The tool is called on the commandline, in a ''makefile'' or an ''ant'' script.
 It can query tables, issue other SQL statements like CREATE, INSERT, UPDATE, DELETE, and it may export the SQL definition of a table and its contents. Dbat is the most prominent Java program in the collection at '''[http://www.teherba.org teherba.org]'''.
 
 SQL statements can be read from a file. The results can be presented in plain (tab separated) text, XHTML, XML, SQL, MediaWiki tables, JSON
-and several other [[Output Formats|formats]]. For common queries like &lt;code&gt;count(*)&lt;/code&gt; or &lt;code&gt;x, count(x) ... group by x&lt;/code&gt;
+and several other [[Output Formats|formats]]. For common queries like <code>count(*)</code> or <code>x, count(x) ... group by x</code>
 there are commandline shortcuts.
 
 The tool can be called from Java programs for a quick and simple query from a database.

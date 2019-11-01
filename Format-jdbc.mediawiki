@@ -1,4 +1,5 @@
-#REDIRECT [[Format_sql#JDBC_Output_Format]]</text>      <sha1>qh3k2wf52ct896tw7h4ivqp18w6d1yc</sha1>
+#REDIRECT [[Format_sql#JDBC_Output_Format]]</text>
+      <sha1>qh3k2wf52ct896tw7h4ivqp18w6d1yc</sha1>
     </revision>
     <revision>
       <id>78</id>

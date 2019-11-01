@@ -1,31 +1,32 @@
-=== &amp;lt;counter [desc=&quot;particleList&quot;] /&amp;gt; ===The number of rows retrieved by a &lt;code&gt;[[Element select|select]]&lt;/code&gt; element can be shown below 
-the result table with the optional &lt;code&gt;&lt;counter desc=&quot;...&quot; /&gt;&lt;/code&gt; element. 
-The &lt;code&gt;&lt;counter /&gt;&lt;/code&gt; element is a subelement of the [[Element select|select]] element,
+=== &lt;counter [desc=&quot;particleList&quot;] /&gt; ===
+The number of rows retrieved by a <code>[[Element select|select]]</code> element can be shown below 
+the result table with the optional <code>&lt;counter desc=&quot;...&quot; /&gt;</code> element. 
+The <code>&lt;counter /&gt;</code> element is a subelement of the [[Element select|select]] element,
 and it should be noted directly before the end tag of the latter:
- &lt;select&gt;
+ <select>
    ...
-   &lt;counter desc=&quot;row,s&quot; /&gt;
- &lt;/select&gt;
+   <counter desc="row,s" />
+ </select>
 The row counter is visible for the following formats only:
 * HTML
 * Wiki
 For all other formats, the row counter is shown in a comment (if that format supports comments at all).
 
 The element has the form
-  &lt;counter desc=&quot;...&quot; /&gt;
-with a single, optional attribute &lt;code&gt;desc=&quot;...&quot;&lt;/code&gt; 
+  <counter desc="..." />
+with a single, optional attribute <code>desc=&quot;...&quot;</code> 
 which specifies the word (a noun) to be written behind the row count. 
 To some degree, this noun can be declined depending on the row count.
-The &lt;code&gt;desc=&lt;/code&gt; attribute may consist of up to 3 word particles which are separated by commas:
+The <code>desc=</code> attribute may consist of up to 3 word particles which are separated by commas:
  singular[,plural-ending[,zero-form]]
 Depending on the number of word particles (resp. the number of commas), the following cases are possible:
-* (0) 0 particles, attribute &lt;code&gt;desc=&quot;&quot;&lt;/code&gt; is missing or empty: a language specific default applies, namely &quot;row,s&quot; for English and &quot;Zeile,n&quot; for German
+* (0) 0 particles, attribute <code>desc=&quot;&quot;</code> is missing or empty: a language specific default applies, namely &quot;row,s&quot; for English and &quot;Zeile,n&quot; for German
 * (1) 1 particle: this noun is used for 0, 1 or more rows in the result set
 * (2) 2 particles: the first is used for 1 result row, whereas the second is used for 0 or more than 1 rows in the result set; if the second particle is shorter than the first, it is appended to the first (singular) form to yield the plural form
 * (3) same as for 2 particles, but the third particle is used if there are 0 result rows. The counter is totally suppressed if that third particle is empty (because of a trailing comma). The third particle is ''not'' prefixed by the count &quot;0&quot;; if that ist desired, the &quot;0&quot; must be included in the 3rd particle.
 ====Implementation====
-The &lt;code&gt;&lt;counter desc=&quot;...&quot; /&gt;&lt;/code&gt; element is implemented:
-* in &lt;code&gt;SpecificationHandler&lt;/code&gt;, switch entry for &lt;code&gt;COUNTER_TAG&lt;/code&gt;
-* in &lt;code&gt;TableMetaData.{g|s}setCounterDesc&lt;/code&gt;
-* in &lt;code&gt;Messages&lt;/code&gt;, method &lt;code&gt;getDefaultCounterDesc&lt;/code&gt;, where the language specific default nouns are selected
-* in test cases &lt;code&gt;CN1 ... CN5&lt;/code&gt;
+The <code>&lt;counter desc=&quot;...&quot; /&gt;</code> element is implemented:
+* in <code>SpecificationHandler</code>, switch entry for <code>COUNTER_TAG</code>
+* in <code>TableMetaData.{g|s}setCounterDesc</code>
+* in <code>Messages</code>, method <code>getDefaultCounterDesc</code>, where the language specific default nouns are selected
+* in test cases <code>CN1 ... CN5</code>

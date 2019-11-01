@@ -1,20 +1,21 @@
-===Prerequisites ===[[Main_Page|Dbat]] needs:
+===Prerequisites ===
+[[Main_Page|Dbat]] needs:
 * a running Java Virtual Machine (Version 1.5 or higher),
 * at least one JDBC driver for the connection to a relational database (MySQL and SQLite3 drivers are built into Dbat).
 Additional components are optional, but often used together with Dbat:
 * a web application server (IBM WebSphere AS, [http://jbossas.jboss.org/ JBoss], [https://glassfish.java.net/ GlassFish]), or a simple servlet container (Apache Tomcat, Winstone)
-* an XSLT processor, e.g. &lt;code&gt;xsltproc&lt;/code&gt;
-* Unix &lt;code&gt;make&lt;/code&gt; for the execution of series of operating system commands
+* an XSLT processor, e.g. <code>xsltproc</code>
+* Unix <code>make</code> for the execution of series of operating system commands
 * Apache Axis (Version 1.x) for web services, deployed as web application into Tomcat
-Web services are rarely used. This functionality can be removed by modifying the &lt;code&gt;ant&lt;/code&gt; build file,
-and by removing the two source files &lt;code&gt;DbatService.java&lt;/code&gt; and &lt;code&gt;DbatClient.java&lt;/code&gt;.
+Web services are rarely used. This functionality can be removed by modifying the <code>ant</code> build file,
+and by removing the two source files <code>DbatService.java</code> and <code>DbatClient.java</code>.
 
 Dbat was tested in Unix (Ubuntu Linux) and Windows (XP, 7, 8.1) environments with MySQL, DB2 and Oracle database systems.
 ===Distribution Contents===
 The executable Dbat comes as three bundled files
-* &lt;code&gt;dbat.jar&lt;/code&gt; - for the execution on a commandline or in a &lt;code&gt;makefile&lt;/code&gt;
-* &lt;code&gt;dbat.war&lt;/code&gt; - for the deployment as web application in a servlet container (e.g. Apache Tomcat)
-* &lt;code&gt;dbat.ear&lt;/code&gt; - for web application servers like Glassfish, Geronimo, IBM Websphere etc.
+* <code>dbat.jar</code> - for the execution on a commandline or in a <code>makefile</code>
+* <code>dbat.war</code> - for the deployment as web application in a servlet container (e.g. Apache Tomcat)
+* <code>dbat.ear</code> - for web application servers like Glassfish, Geronimo, IBM Websphere etc.
 ===Development Tools===
 Dbat is an Open Source application and can rather easily be rebuilt from scratch.
 The development tool suite was held as simple (primitive?) as possible.
@@ -24,24 +25,24 @@ The following components are recommended for a recompilation:
 * the additional components mentioned above under [[Getting-Started#wiki-Prerequisites|Prerequisites]].
 ===First Steps===
 # Make sure that a Java SDK (&gt;= Version 6), Apache Ant (V1.8), Tomcat (&gt;= V6), and a MySQL database server (&gt;= V5.1) are [http://www.teherba.org/index.php/Installation_Guide properly installed].
-# A lot of Dbat specifications use '||' as the SQL concatenation operator. See [http://stackoverflow.com/questions/8212192/can-mysql-concatenate-strings-with this question at stackoverflow.com] how to add a MySQL configuration setting which enables this operator. For example, manually create an additional configuration file &lt;code&gt;/etc/mysql../mysql.conf.d/ansi.cnf&lt;/code&gt;:
+# A lot of Dbat specifications use '||' as the SQL concatenation operator. See [http://stackoverflow.com/questions/8212192/can-mysql-concatenate-strings-with this question at stackoverflow.com] how to add a MySQL configuration setting which enables this operator. For example, manually create an additional configuration file <code>/etc/mysql../mysql.conf.d/ansi.cnf</code>:
      root@dubhe:/etc/mysql/mysql.conf.d# cat ansi.cnf 
      [mysqld] 
      sql_mode=PIPES_AS_CONCAT
-# Set the working directory one level above the desired dbat location (for example &lt;code&gt;../gfis/work/gits&lt;/code&gt;) and then run &lt;code&gt;git clone https://github.com/gfis/dbat&lt;/code&gt; in order to obtain the Dbat development file tree in &lt;code&gt;../gfis/work/gits/dbat&lt;/code&gt;.
-# [http://www.teherba.org/index.php/Installation_Guide#Apache_Tomcat Prepare Tomcat] to use a directory &lt;code&gt;tomcat/openlib&lt;/code&gt;with JAR files shared by several web applications.
-# Download the additional libraries into &lt;code&gt;dbat/lib&lt;/code&gt; as mentioned under [http://www.teherba.org/index.php/Dependencies Dependencies].
-# Manually create a file &lt;code&gt;dbat/etc/META-INF/context.xml&lt;/code&gt; using &lt;code&gt;etc/sample_context.xml&lt;/code&gt; and adopting the database parameters therein.
-# Manually create a MySQL database named &lt;code&gt;worddb&lt;/code&gt; with the access parameters consistent with those in &lt;code&gt;dbat/etc/worddb.properties&lt;/code&gt; (c.f. section below).
-# Store the adapted version of &lt;code&gt;dbat/etc/worddb.properties&lt;/code&gt; as &lt;code&gt;dbat/dbat.properties&lt;/code&gt;
-# Check and maybe adjust the path properties for Tomcat at the beginning of &lt;code&gt;dbat/build-import.xml&lt;/code&gt;.
-# Run &lt;code&gt;ant clean deploy&lt;/code&gt; to rebuild the &lt;code&gt;dbat.jar, dbat.war, dbat.ear&lt;/code&gt; files, and to deploy &lt;code&gt;dbat.war&lt;/code&gt; into Tomcat.
-# Run a basic installation test on the commandline with &lt;code&gt;java -jar dist/dbat.jar -h&lt;/code&gt; (the commandline usage message should appear).
+# Set the working directory one level above the desired dbat location (for example <code>../gfis/work/gits</code>) and then run <code>git clone https://github.com/gfis/dbat</code> in order to obtain the Dbat development file tree in <code>../gfis/work/gits/dbat</code>.
+# [http://www.teherba.org/index.php/Installation_Guide#Apache_Tomcat Prepare Tomcat] to use a directory <code>tomcat/openlib</code>with JAR files shared by several web applications.
+# Download the additional libraries into <code>dbat/lib</code> as mentioned under [http://www.teherba.org/index.php/Dependencies Dependencies].
+# Manually create a file <code>dbat/etc/META-INF/context.xml</code> using <code>etc/sample_context.xml</code> and adopting the database parameters therein.
+# Manually create a MySQL database named <code>worddb</code> with the access parameters consistent with those in <code>dbat/etc/worddb.properties</code> (c.f. section below).
+# Store the adapted version of <code>dbat/etc/worddb.properties</code> as <code>dbat/dbat.properties</code>
+# Check and maybe adjust the path properties for Tomcat at the beginning of <code>dbat/build-import.xml</code>.
+# Run <code>ant clean deploy</code> to rebuild the <code>dbat.jar, dbat.war, dbat.ear</code> files, and to deploy <code>dbat.war</code> into Tomcat.
+# Run a basic installation test on the commandline with <code>java -jar dist/dbat.jar -h</code> (the commandline usage message should appear).
 # Run a web installation test by exploring [http://localhost:8080/dbat http://localhost:8080/dbat] (maybe adjust the URL for your Tomcat installation).
-# Check and maybe adjust some variables at the beginning of &lt;code&gt;test/mysql.tests&lt;/code&gt;.
-# Run the regression tests with &lt;code&gt;ant regression&lt;/code&gt; . They should all pass (maybe with the exception of the Internet tests UR2, UR3).
+# Check and maybe adjust some variables at the beginning of <code>test/mysql.tests</code>.
+# Run the regression tests with <code>ant regression</code> . They should all pass (maybe with the exception of the Internet tests UR2, UR3).
 ====Creation of the sample database====
-* Prepare an SQL source file similiar to &lt;code&gt;etc/sql/worddb_create.sql&lt;/code&gt;:
+* Prepare an SQL source file similiar to <code>etc/sql/worddb_create.sql</code>:
  DROP   DATABASE IF EXISTS worddb;
  CREATE DATABASE worddb DEFAULT CHARACTER SET utf8 COLLATE utf8_bin;
  USE             worddb;

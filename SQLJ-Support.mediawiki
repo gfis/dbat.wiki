@@ -1,4 +1,5 @@
 Normally Dbat processes all SQL instructions via JDBC methods of the driver for the configured database system. This programming style is simple and the common technique for many applications. It has several issues, however, with respect to the stability of the access path, authorization etc.
+
 SQLJ is an ISO standard which addresses these issues. Once agreed between a series of database vendors, it lost popularity over the years, and in the meantime is mainly supported by IBM's DB2 and Oracle. MySQL never had SQLJ support.
 
 A Dbat specification can be used 
@@ -6,9 +7,9 @@ A Dbat specification can be used
 * to process the specification such that the generated methods are used instead of direct JDBC calls.
 
 ===SQLJ Generator===
-&lt;code&gt;mode=&quot;sqlj&quot;&lt;/code&gt; generates the Java program containing the SQLJ instructions. Like &lt;code&gt;mode=&quot;probe&quot;&lt;/code&gt;, this output format is meant to be used offline. The generated Java programs must be translated with an SQLJ translator in order to extract the embedded SQLJ instructions and to generate a package. This must later be bound to the Dbat application.
+<code>mode=&quot;sqlj&quot;</code> generates the Java program containing the SQLJ instructions. Like <code>mode=&quot;probe&quot;</code>, this output format is meant to be used offline. The generated Java programs must be translated with an SQLJ translator in order to extract the embedded SQLJ instructions and to generate a package. This must later be bound to the Dbat application.
 
 ===Specification Attributes for SQLJ===
 In a normal Dbat specfication file, two attributes must be used to enable SQLJ processing:
-# the &lt;code&gt;&lt;dbat&gt;...&lt;/dbat&gt;&lt;/code&gt; root element must carry an attribute &lt;code&gt;manner=&quot;sqlj&quot;&lt;/code&gt; to tell the processor that the methods in the previously generated Java program should be used,
-# each individual SQL instruction (SELECT, DELETE, INSERT, UPDATE, CALL) in the specification must have an &lt;code&gt;id=&quot;methodName&quot;&lt;/code&gt; attribute which identifies the name of the corresponding Java method.
+# the <code>&lt;dbat&gt;...&lt;/dbat&gt;</code> root element must carry an attribute <code>manner=&quot;sqlj&quot;</code> to tell the processor that the methods in the previously generated Java program should be used,
+# each individual SQL instruction (SELECT, DELETE, INSERT, UPDATE, CALL) in the specification must have an <code>id=&quot;methodName&quot;</code> attribute which identifies the name of the corresponding Java method.

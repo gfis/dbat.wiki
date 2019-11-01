@@ -1,26 +1,27 @@
-=== &amp;lt;with&amp;gt; ===The &lt;code&gt;WITH&lt;/code&gt; clause in SQL defines one or more so-called Common Table Expressions (CTEs) which are temporary, named result sets.
+=== &lt;with&gt; ===
+The <code>WITH</code> clause in SQL defines one or more so-called Common Table Expressions (CTEs) which are temporary, named result sets.
 The clause is supported by DB2, Microsoft SQL Server, Oracle (where CTEs are called ''subquery factoring'') and other RDBMs, but not by MySQL.
 WITH improves code conciseness and runtime, and is needed for recursive queries.
 
-The &lt;code&gt;&lt;with&gt; ... &lt;/with&gt;&lt;/code&gt; element in a Dbat XML specification has no attributes. 
+The <code>&lt;with&gt; ... &lt;/with&gt;</code> element in a Dbat XML specification has no attributes. 
 It contains the comma separated list of common table expressions of the WITH clause as plain SQL text, except for the SQL WITH keyword (but with the AS keyword).
-The element must immediately be followed by a [[Element select|&lt;code&gt;select&lt;/code&gt; element].
+The element must immediately be followed by a [[Element select|<code>select</code> element].
 
-&lt;code&gt;web/spec/test/with_cte.xml&lt;/code&gt; contains a simple test example:
-    &lt;with&gt;cte as
+<code>web/spec/test/with_cte.xml</code> contains a simple test example:
+    <with>cte as
         ( select entry, enrel 
           from words
-          where entry like '&lt;parm name=&quot;prefix&quot; /&gt;%'
+          where entry like '<parm name="prefix" />%'
         )
-    &lt;/with&gt;
-    &lt;select&gt;
-        &lt;col label=&quot;Word&quot;&gt;word&lt;/col&gt;
-        &lt;from&gt;
+    </with>
+    <select>
+        <col label="Word">word</col>
+        <from>
         (
             ( select entry as word from cte )
             union
             ( select enrel as word from cte )
         ) as subs
-        &lt;/from&gt;
-        &lt;order by=&quot;1&quot; /&gt;
-    &lt;/select&gt;
+        </from>
+        <order by="1" />
+    </select>

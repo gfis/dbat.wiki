@@ -26,17 +26,17 @@ The <code>match=</code> attribute has values which are interpreted as regular ex
 The rules for Java regex patterns apply, but in contrast to Java source code, the backslashes
 must not be duplicated. For example:
  test/choose07.xml
-  	<choose>
-   		<when name="par" match="\d+">
-   			"<parm name="par" />" is numeric<ht:br />
-   		</when>
-   		<when name="par" match="\w+">
-   			"<parm name="par" />" is alphanumeric<ht:br />
-   		</when>
-   		<otherwise>
-   			"<parm name="par" />" contains non-word characters<ht:br />
-   		</otherwise>
-   	</choose>
+    <choose>
+        <when name="par" match="\d+">
+            "<parm name="par" />" is numeric<ht:br />
+        </when>
+        <when name="par" match="\w+">
+            "<parm name="par" />" is alphanumeric<ht:br />
+        </when>
+        <otherwise>
+            "<parm name="par" />" contains non-word characters<ht:br />
+        </otherwise>
+    </choose>
 === Implementation ===
 The <code>choose</code> element and its subelements are implemented:
 * in <code>SpecificationHandler</code>, at the beginning of the big switches for all start and end tags

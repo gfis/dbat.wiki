@@ -1,36 +1,37 @@
-=== &amp;lt;parm name=&quot;Name&quot; [type=&quot;sqlType&quot;] [init=&quot;initialValue&quot;] [ix=&quot;index&quot;]  [list=&quot;box|char|int&quot;] /&amp;gt; ===This element inserts the value of a ''parameter'' as text into the generated SQL or HTML code.
+=== &lt;parm name=&quot;Name&quot; [type=&quot;sqlType&quot;] [init=&quot;initialValue&quot;] [ix=&quot;index&quot;]  [list=&quot;box|char|int&quot;] /&gt; ===
+This element inserts the value of a ''parameter'' as text into the generated SQL or HTML code.
 It can occur more or less anywhere in an Dbat specification, as far as the XML remains 
 wellformed. Because of the wellformedness restriction, it cannot 
-occur in an attribute of another XML element, for example in the &lt;code&gt;link=&quot;...&quot;&lt;/code&gt;
-attribute of a &lt;code&gt;&amp;lt;col&amp;gt;&lt;/code&gt; element.
-However, the &lt;code&gt;&amp;lt;parm&amp;gt;&lt;/code&gt; element can, and in practice often will,
+occur in an attribute of another XML element, for example in the <code>link=&quot;...&quot;</code>
+attribute of a <code>&lt;col&gt;</code> element.
+However, the <code>&lt;parm&gt;</code> element can, and in practice often will,
 occur in quoted SQL literals (&quot;constant&quot; strings), which become dynamic
 in this case, for example:
  SELECT  location 
    FROM  locations
-   WHERE location  LIKE '%&lt;parm name=&quot;name&quot; init=&quot;burg&quot; /&gt;'
+   WHERE location  LIKE '%<parm name="name" init="burg" />'
 
 The parameters are mainly passed into the generator from the HTTP request,
 that is from the link which calls the Dbat specification.
-They may also be passed with the &lt;code&gt;-p&lt;/code&gt; option of the
+They may also be passed with the <code>-p</code> option of the
 commandline version of Dbat.
-====Attribute &lt;code&gt;init=&quot;...&quot;&lt;/code&gt;====
+====Attribute <code>init=&quot;...&quot;</code>====
 If the parameter did not occur in the HTTP request, the value
-is taken from the &lt;code&gt;init=&quot;...&quot;&lt;/code&gt; attribute of the 
-&lt;code&gt;&amp;lt;parm&amp;gt;&lt;/code&gt; element. This attribute should be set in the first
+is taken from the <code>init=&quot;...&quot;</code> attribute of the 
+<code>&lt;parm&gt;</code> element. This attribute should be set in the first
 occurrence of the parameter with that name, and it remains set for the
 rest of the particular specification. 
-====Attribute &lt;code&gt;type=&quot;char|int|dec&quot;&lt;/code&gt;====
-If the parameter is missing and there is no &lt;code&gt;init&lt;/code&gt; attribute, 
-the value normally is the empty string, or 0 if the parameter has a &lt;code&gt;type=&quot;int|dec&quot;&lt;/code&gt;
+====Attribute <code>type=&quot;char|int|dec&quot;</code>====
+If the parameter is missing and there is no <code>init</code> attribute, 
+the value normally is the empty string, or 0 if the parameter has a <code>type=&quot;int|dec&quot;</code>
 attribute.
-====Attribute &lt;code&gt;name=&quot;...&quot;&lt;/code&gt;====
+====Attribute <code>name=&quot;...&quot;</code>====
 This attribute is mandatory. It should consist of a sequence
 of uppercase or lowercase letters, digits, and the underscore character. 
 It is case sensitive, and wrong capitalization is one of the most frequent
 mistakes. A parameter with a name which is not exactly the same as one of
 the HTTP request parameters is silently ignored, or - if it has a
-&lt;code&gt;init=&quot;...&quot;&lt;/code&gt; attribute - its initial value is taken. 
+<code>init=&quot;...&quot;</code> attribute - its initial value is taken. 
 
 There is a special processing for parameter names which contain no lowercase
 letters, but uppercase letters (and digits) only. The values of such parameters
@@ -38,46 +39,46 @@ are automatically transformed into uppercase when they are entered by the
 user in input fields of an HTML form. Again, the case of the parameter name
 must be consistent in all usages.
 
-====Attribute &lt;code&gt;ix=&quot;...&quot;&lt;/code&gt;====
+====Attribute <code>ix=&quot;...&quot;</code>====
 The name of a HTTP parameter can occur more than once in a HTTP query string.
 This is a common case for list boxes which allow multiple selection, and for
 check box collections. In order to distinguish the individual values of such
-parameters, the &lt;code&gt;ix=&quot;...&quot;&lt;/code&gt; attribute can be used with a numerical value.
+parameters, the <code>ix=&quot;...&quot;</code> attribute can be used with a numerical value.
 The first occurrence of the name has index 0 (not 1). This is the default,
 which also applies silently if the value contains non-digit characters.                         
 
-====Attribute &lt;code&gt;list=&quot;box|char|int&quot;&lt;/code&gt;====
+====Attribute <code>list=&quot;box|char|int&quot;</code>====
 With this attribute, the parameter generates a list of values for an SQL expression.
 
-For &lt;code&gt;box&lt;/code&gt;, the values of several occurrences of the same parameter name are
+For <code>box</code>, the values of several occurrences of the same parameter name are
 taken, surrounding whitespace is removed, and the values are enclosed in single quotes and separated by
 commas to form the SQL list expression.
 
-For &lt;code&gt;char&lt;/code&gt;, only one (the first) occurrence of the parameter is assumed 
+For <code>char</code>, only one (the first) occurrence of the parameter is assumed 
 to contain a comma separated list of character values. These values are surrounded
 by single quotes to form the SQL list expression.
 
-Likewise the attribute value &lt;code&gt;int&lt;/code&gt; assumes a list of number values separated
+Likewise the attribute value <code>int</code> assumes a list of number values separated
 by commas or whitespace, which is transformed into a comma separated list  to form the SQL list expression.
 ==== Example ====
 test/var01.xml:
-    &lt;select&gt;
-        &lt;col label=&quot;Name&quot;           &gt;name&lt;/col&gt;
-        &lt;col label=&quot;Family&quot;         &gt;family&lt;/col&gt;
-        &lt;col label=&quot;Gender&quot;         align=&quot;center&quot;&gt;gender&lt;/col&gt;
-        &lt;col label=&quot;Birthdate&quot;      &gt;birth&lt;/col&gt;
-        &lt;col label=&quot;Decease&quot;        &gt;decease&lt;/col&gt;
-        &lt;col label=&quot;Changed&quot;        &gt;changed&lt;/col&gt;
-        &lt;from&gt; relatives &lt;/from&gt;
-        &lt;where&gt; name    &amp;gt;= '&lt;parm name=&quot;name&quot;                      /&gt;'
-            and birth   &amp;gt;= '&lt;parm name=&quot;birth&quot;     type=&quot;date&quot;     /&gt;'
-            and decease &amp;gt;=  &lt;parm name=&quot;decease&quot;   type=&quot;int&quot;      /&gt;
-            and changed &amp;gt;= '&lt;parm name=&quot;changed&quot;   type=&quot;timestamp&quot;/&gt;'
-        &lt;/where&gt;
-        &lt;order by=&quot;1&quot; /&gt;
-    &lt;/select&gt;
+    <select>
+        <col label="Name"           >name</col>
+        <col label="Family"         >family</col>
+        <col label="Gender"         align="center">gender</col>
+        <col label="Birthdate"      >birth</col>
+        <col label="Decease"        >decease</col>
+        <col label="Changed"        >changed</col>
+        <from> relatives </from>
+        <where> name    >= '<parm name="name"                      />'
+            and birth   >= '<parm name="birth"     type="date"     />'
+            and decease >=  <parm name="decease"   type="int"      />
+            and changed >= '<parm name="changed"   type="timestamp"/>'
+        </where>
+        <order by="1" />
+    </select>
 ==== &quot;Dynamic&quot; vs. &quot;Static&quot; SQL ====
-Since the &lt;code&gt;&lt;parm&gt;&lt;/code&gt; element is really textually replaced in the 
+Since the <code>&lt;parm&gt;</code> element is really textually replaced in the 
 SQL statement, it leads to so-called &quot;dynamic SQL&quot;, which is textually generated on-the-fly and which is very flexible, 
 but which sometimes has undesireable properties in production environments. 
-The [[Element var|&lt;code&gt;var&lt;/code&gt; element]] can be used to generate static SQL.
+The [[Element var|<code>var</code> element]] can be used to generate static SQL.

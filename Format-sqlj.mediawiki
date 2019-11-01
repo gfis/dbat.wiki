@@ -1,6 +1,7 @@
-== Generate Java source code with embedded SQL =='''[https://en.wikipedia.org/wiki/SQLJ SQLJ]''' is a deprecated effort to embed SQL in [https://en.wikipedia.org/wiki/Java_(programming_language) Java] programs. Dbat has a preliminary support for this concept.
+== Generate Java source code with embedded SQL ==
+'''[https://en.wikipedia.org/wiki/SQLJ SQLJ]''' is a deprecated effort to embed SQL in [https://en.wikipedia.org/wiki/Java_(programming_language) Java] programs. Dbat has a preliminary support for this concept.
 ===Example===
-The specification &lt;code&gt;dbat/web/spec/test/selecde1.xml&lt;/code&gt; generates the following Java stub:
+The specification <code>dbat/web/spec/test/selecde1.xml</code> generates the following Java stub:
  /*  Generated SQLJ class Selecde1 - DO NOT EDIT here!                                  
   *  @(#) $Id: 4ccb97dd641636a952def71924108510477fa4e3 $                                                                 
   *  2016-08-08 10:23:01 by org.teherba.dbat.format.GenerateSQLJ
@@ -22,7 +23,7 @@ The specification &lt;code&gt;dbat/web/spec/test/selecde1.xml&lt;/code&gt; gener
   *  here are called if the specification is processed in the SQLJ manner.     
   */                                                                           
  public class Selecde1 {
-     public final static String CVSID = &quot;@(#) $Id$&quot;;                    
+     public final static String CVSID = "@(#) $Id$";                    
                                                                                
      public void table1(SQLAction callBack, TableMetaData tbMetaData
              , ) {

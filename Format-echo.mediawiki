@@ -1,4 +1,5 @@
-== Show the generated SQL ==The pseudo format &lt;code&gt;echo&lt;/code&gt; does not execute any query or modification statement. It should run rather fast even for long and complicated statements, full table scans etc. There is no proper SQL syntax check, nor a check for the existance of tables or columns. The format simply shows the generated SQL which would have been executed. The output may be useful for error correction, or it may be copied into other tools (for example [https://en.wikipedia.org/wiki/IBM_Spufi IBM SPUFI]). 
+== Show the generated SQL ==
+The pseudo format <code>echo</code> does not execute any query or modification statement. It should run rather fast even for long and complicated statements, full table scans etc. There is no proper SQL syntax check, nor a check for the existance of tables or columns. The format simply shows the generated SQL which would have been executed. The output may be useful for error correction, or it may be copied into other tools (for example [https://en.wikipedia.org/wiki/IBM_Spufi IBM SPUFI]). 
 
 Some comment lines are inserted in the output. The individual SELECT statements are numbered, and the whitespacing is kept close to that of the Dbat XML specification file.
 ===Example ===

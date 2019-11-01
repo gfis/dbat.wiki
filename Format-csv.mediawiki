@@ -1,18 +1,19 @@
-===Comma Separated Values===For this output format the separator character or string can be explicitely specified:
-* behind the option &lt;code&gt;'''-s'''&lt;/code&gt; in the commandline utility,
-* as the value of the &lt;code&gt;sep=&lt;/code&gt; parameter in an HTTP request (URL).
+===Comma Separated Values===
+For this output format the separator character or string can be explicitely specified:
+* behind the option <code>'''-s'''</code> in the commandline utility,
+* as the value of the <code>sep=</code> parameter in an HTTP request (URL).
 The default is the ''tab'' character. The following two lines define the same output:
- &lt;code&gt;tsv&lt;/code&gt;
- &lt;code&gt;-m csv -s &quot;\t&quot;&lt;/code&gt;
+ <code>tsv</code>
+ <code>-m csv -s "\t"</code>
 ===Example===
  java -jar dist/dbat.jar -c worddb -m csv -s , -2 words
  entry,morph,enrel,morel
  backen,VbSIn0,backen,null
  backe,VbSPr11,backen,null
 ===-s, -sa, -sp - Separators===
-Separators for column values, aggregated columns and statements in [[Format sproc|stored procedures]] are denoted behind the commandline options &lt;code&gt;-s, -sa &lt;/code&gt; bzw. &lt;code&gt;-sp&lt;/code&gt;. A single character or a string may be specified. If the characters are relevant for the shell's syntax, the must be enclosed in single or double quotes. Such quotes are removed from the value of the separator. Newline and tab characters must be escaped. Examples are:
- -s &quot;;&quot;
- -s &quot;\t&quot;
- -s &quot;\r\n&quot;
+Separators for column values, aggregated columns and statements in [[Format sproc|stored procedures]] are denoted behind the commandline options <code>-s, -sa </code> bzw. <code>-sp</code>. A single character or a string may be specified. If the characters are relevant for the shell's syntax, the must be enclosed in single or double quotes. Such quotes are removed from the value of the separator. Newline and tab characters must be escaped. Examples are:
+ -s ";"
+ -s "\t"
+ -s "\r\n"
  -s '\'
- -sa &quot;, &quot;
+ -sa ", "

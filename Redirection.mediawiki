@@ -1,12 +1,13 @@
 During the development an application developper may want to change the name of a Dbat specification, but he may be unable or unwilling to change all references to the old name immediately. In such cases, the old specification file may be replaced by a so-called '''redirection''' file.
-The redirection file has the former name of the specification, with &lt;code&gt;.redir&lt;/code&gt; appended. It contains only one line with 3 parameters:
+
+The redirection file has the former name of the specification, with <code>.redir</code> appended. It contains only one line with 3 parameters:
  [wait;[lang;]]target-spec
 * The optional wait time is in seconds, typical values are 3 (the default) or 0.
-* The optional language is the 2-letter code like &lt;code&gt;en&lt;/code&gt;, &lt;code&gt;de&lt;/code&gt; ... for the message which appears during the ''wait'' time (it that is greater zero). If that parameter is missing, the language is taken from the &lt;code&gt;&amp;amp;lang=&quot;...&quot;&lt;/code&gt; parameter of the Http request, and if that is missing too, &lt;code&gt;en&lt;/code&gt; is assumed.
-* The target-spec is the new name of the specification file (without &lt;code&gt;.xml&lt;/code&gt;, which is loaded and interpreted after the wait time (if it exists).
+* The optional language is the 2-letter code like <code>en</code>, <code>de</code> ... for the message which appears during the ''wait'' time (it that is greater zero). If that parameter is missing, the language is taken from the <code>&amp;lang=&quot;...&quot;</code> parameter of the Http request, and if that is missing too, <code>en</code> is assumed.
+* The target-spec is the new name of the specification file (without <code>.xml</code>, which is loaded and interpreted after the wait time (if it exists).
 
 Technically the redirection is accomplished by an HTML head element of the form
- &lt;nowiki&gt;&lt;meta http-equiv=&quot;refresh&quot; content=&quot;3; URL=/dbat/servlet?spec=test/selec01&quot; /&gt;&lt;/nowiki&gt;
+ <nowiki><meta http-equiv="refresh" content="3; URL=/dbat/servlet?spec=test/selec01" /></nowiki>
 
 ====Examples====
  dbat/web/spec/test/select01.redir

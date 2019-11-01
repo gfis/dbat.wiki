@@ -1,23 +1,24 @@
-On Dbat's commandline there is an action switch  -r table [url]
-which loads the values from a file or URL (or even an URI with the &lt;code&gt;data:&lt;/code&gt; schema) into &lt;code&gt;table&lt;/code&gt;. If &lt;code&gt;url&lt;/code&gt; is missing, the input values are read from &lt;code&gt;STDIN&lt;/code&gt;.
+On Dbat's commandline there is an action switch 
+ -r table [url]
+which loads the values from a file or URL (or even an URI with the <code>data:</code> schema) into <code>table</code>. If <code>url</code> is missing, the input values are read from <code>STDIN</code>.
 
-The &lt;code&gt;-r&lt;/code&gt; actin should always be written at the end of the commandline. Other options for
-* &lt;code&gt;-m&lt;/code&gt; input format (csv, tsv, xls(x))
-* &lt;code&gt;-e&lt;/code&gt; input encoding (UTF-8, ISO-8859-1)
-* &lt;code&gt;-s&lt;/code&gt; separator
-* &lt;code&gt;-x&lt;/code&gt; ignore first row
+The <code>-r</code> actin should always be written at the end of the commandline. Other options for
+* <code>-m</code> input format (csv, tsv, xls(x))
+* <code>-e</code> input encoding (UTF-8, ISO-8859-1)
+* <code>-s</code> separator
+* <code>-x</code> ignore first row
 must be placed before that action.
 
 ===Separated Input===
 The default format of the load file is whitespace separated, which may explicitely specified by
- -m csv -s &quot;\\s+&quot;
+ -m csv -s "\\s+"
 Tab-separated input should be specified by 
- -m csv -s &quot;\t&quot;
+ -m csv -s "\t"
 
 ===Excel Input===
 With 
  -m xls     -r tab1   sample1.xls
- -m xlsx -x -r tab2 &lt; sample2.xlsx
-the first sheet of an Excel file can be loaded into &lt;code&gt;table&lt;/code&gt;. The data types of Excel and SQL are not always matching, but strings. numbers, booleans, dates should work.
+ -m xlsx -x -r tab2 < sample2.xlsx
+the first sheet of an Excel file can be loaded into <code>table</code>. The data types of Excel and SQL are not always matching, but strings. numbers, booleans, dates should work.
 
-Normally the first row of the Excel sheet is ignored during the load. If it should be included, as in the 2nd example, the option &lt;code&gt;-x&lt;/code&gt; may be used.
+Normally the first row of the Excel sheet is ignored during the load. If it should be included, as in the 2nd example, the option <code>-x</code> may be used.

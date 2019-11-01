@@ -1,18 +1,19 @@
-Dbat's web application contains an '''SQL Console''' page in order to combine the simplicity of a direct SQL command with the flexibility of Dbat's output formats.The console page is linked on the ''more'' page. It has several input fields for 
+Dbat's web application contains an '''SQL Console''' page in order to combine the simplicity of a direct SQL command with the flexibility of Dbat's output formats.
+The console page is linked on the ''more'' page. It has several input fields for 
 * the target language,
 * the output encoding,
 * the desired output format (mode),
 * the database connection to be used,
 * a limit for the maximum number of rows to be returned by a query.
 
-The lower part of the page has a big &lt;tt&gt;&amp;lt;textarea&amp;gt;&lt;/tt&gt; field, where an SQL instruction (SELECT, INSERT, UPDATE, DELETE, and also DDL) can be entered.
+The lower part of the page has a big &lt;tt&gt;&lt;textarea&gt;&lt;/tt&gt; field, where an SQL instruction (SELECT, INSERT, UPDATE, DELETE, and also DDL) can be entered.
 This SQL instruction is run against the selected database system, and the results are output in the desired format on a separate page.
 ===Implementation===
-Though the general control flow is similiar to that in &lt;code&gt;SpecificationHandler&lt;/code&gt;, there is currently no separate handler for direct SQL.
-The console page is entered in &lt;code&gt;DbatServlet&lt;/code&gt; via parameter &lt;code&gt;view=con&lt;/code&gt;, and the output is generated in &lt;code&gt;DbatServlet&lt;/code&gt; 
-with &lt;code&gt;view=con2&lt;/code&gt;. 
+Though the general control flow is similiar to that in <code>SpecificationHandler</code>, there is currently no separate handler for direct SQL.
+The console page is entered in <code>DbatServlet</code> via parameter <code>view=con</code>, and the output is generated in <code>DbatServlet</code> 
+with <code>view=con2</code>. 
 
-Since the SQL instruction in the &lt;tt&gt;&amp;lt;textarea&amp;gt;&lt;/tt&gt; field may be lengthy (SQL with more than 100 lines is not unusual), 
-the HTTP request is sent with &lt;code&gt;method=post&lt;/code&gt; by the console page .
+Since the SQL instruction in the &lt;tt&gt;&lt;textarea&gt;&lt;/tt&gt; field may be lengthy (SQL with more than 100 lines is not unusual), 
+the HTTP request is sent with <code>method=post</code> by the console page .
 ===Test Cases===
 SC1, SC2
