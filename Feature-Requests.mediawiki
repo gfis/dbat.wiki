@@ -1,0 +1,17 @@
+== Feature Requests and Problems ==
+* Duplication of single quotes during INSERT
+* INSERT values of type DECIMAL, INT, DATE (empty?) with (no) quoting
+* DESCRIBE -m dbiv still not complete, compare with XSLT?
+* lang=&quot;fr&quot; not carried through, other parameters as well
+== from Customers ==
+* invisible with link - not blank (with parameters differnt from the column?) 2017-06-16
+== Dbast - Dbat static ==
+* Emulate recursive <code>wget</code>
+* Read a start page (Inselbücher, punched cards ...) 
+* Convert internal (Dbat) links to canonical static links
+* get the corresponding page and store it under the static name
+* Repeat for all such static pages until the set of static pages is closed
+* Also add referenced CSS, Javascript and auxiliary HTML files to the set
+* Process on the commandline
+* possibly create a ZIP file on the fly
+* download the ZIP from the servlet
