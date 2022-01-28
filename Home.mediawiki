@@ -24,7 +24,9 @@ The main entry points to the English documentation are the following:
 * [[Software Quality]], [[Change Management]], [[Regression Testing]]
 * [[SQLJ Support]]
 
+There is a German [[Umstellung von Log4j|guide for the migration]] from Apache Log4j V1.2.17 to V2.17 that takes place in February 2022.
+
 The acronym ''Dbat'' can be read as an abbreviation of '''''D'''ata'''b'''ase '''a'''dministration '''t'''ool'' or of '''''D'''ata'''b'''ase '''A'''pplication '''T'''ool''.
 
-Georg Fischer 2019-10-31
+Georg Fischer 2022-01-28
 
