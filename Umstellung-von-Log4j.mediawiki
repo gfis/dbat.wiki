@@ -1,0 +1,32 @@
+Das Open-Source-Softwarepaket Dbat benutzt zurzeit die Komponente log4j Version 1.2.17 der Apache Foundation. Diese Komponente ist zwar von den aktuellen Sicherheitsproblemen in dem neuen log4j V2.5x nicht betroffen, aber die alte V1.2x wird nicht mehr gewartet, und es gibt in dieser Version andere Sicherheitsmängel. Das Softwarepaket Dbat und alle benutzen Unterpakete (common, xtrans) werden deshalb im Februar 2022 auf die neueste Version log4j V2.17 umgestellt.
+===Downloads===
+* Von der [https://logging.apache.org/log4j/2.x/download.html Apache-Dowload-Seite]:
+** Apache Log4j 2 binary (zip):	apache-log4j-2.17.1-bin.zip mit der Prüfsummendatei apache-log4j-2.17.1-bin.zip.sha512
+** Nach dem Download sollte <code>sha512sum apache-log4j-2.17.1-bin.zip</code> zur Zeit die Prüfsumme 60f52940...e87470ac ergeben.
+
+===Konfiguration===
+Die Datei <code>dbat/etc/log4j2.properties</code> sollte wie folgt erstellt werden. Sie wird mit <code>ant dist</code> in <code>dbat.{jar|war|ear}</code> umkopiert und steht damit der Anwendung im Java-Klassenpfad zur Verfügung.
+ # etc/log4j2.properties -> classpath
+ # 2022-01-28, Georg Fischer
+ log4j.rootCategory=info,console
+ log4j.appender.console=org.apache.log4j.ConsoleAppender
+ log4j.appender.console.target=System.out
+ log4j.appender.console.immediateFlush=true
+ log4j.appender.console.encoding=UTF-8
+ #log4j.appender.console.threshold=info
+ log4j.appender.console.layout=org.apache.log4j.PatternLayout
+ log4j.appender.console.layout.conversionPattern=%d{yyyy-MM-dd'T'HH:mm:ss.SSSZ} %p %m%n
+
+Auf <code>dbat/etc/log4j2.xml</code> steht eine XML-Konfigurationsdatei, mit der die Logdateien jeden Tag rotiert und nach 30 Tagen gelöscht werden.
+Am Anfang ist dort ist der richtige Ablageort für die Logdateien anzugeben:
+		&gt;Property name="basePath"&lt;C:/Program Files/Apache Software Foundation/Tomcat 9.0/logs&gt;/Property&lt;
+
+
+=== <code>dbat/build-import.xml, build.xml</code>===
+Die Datei <code>dbat/etc/log4j2.xml</code> muss in <code>dbat/build-import.xml</code> in den Klassenpfad kopiert werden. Dazu wird im Target <code>prepare</code> eine Zeile eingefügt:
+                &lt;include name="*.properties"/&gt;
+                &lt;include name="*.xml"/&lt;  &gt;!-- neue Zeile --&gt;
+
+Am Anfang von <code>build-import.xml</code> sollte die JDK-Version auf 1.8 eingestellt werden:
+    &lt;property name="jdk.version"        value="1.8" /&gt;
+
