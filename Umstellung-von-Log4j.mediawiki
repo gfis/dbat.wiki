@@ -1,32 +1,118 @@
-Das Open-Source-Softwarepaket Dbat benutzt zurzeit die Komponente log4j Version 1.2.17 der Apache Foundation. Diese Komponente ist zwar von den aktuellen Sicherheitsproblemen in dem neuen log4j V2.5x nicht betroffen, aber die alte V1.2x wird nicht mehr gewartet, und es gibt in dieser Version andere Sicherheitsmängel. Das Softwarepaket Dbat und alle benutzen Unterpakete (common, xtrans) werden deshalb im Februar 2022 auf die neueste Version log4j V2.17 umgestellt.
+Das Open-Source-Softwarepaket Dbat benutzt zurzeit die Komponente log4j Version 1.2.17 der Apache Foundation. 
+Diese Komponente ist zwar von den aktuellen Sicherheitsproblemen in dem neuen log4j V2.5x nicht betroffen, 
+aber die alte V1.2x wird nicht mehr gewartet, und es gibt in dieser Version andere Sicherheitsmängel. 
+Das Softwarepaket Dbat und alle benutzen Unterpakete (common, xtrans) werden deshalb im Februar 2022 auf die neueste Version log4j V2.17 umgestellt.
+
+===Versionierung - git checksum===
+Damit in allen neuen Quellen die git(hub)-Prüfsumme hinter $Id ... $ eingesetzt wird, muss man im Hauptverzeichnis des Windows-Users
+eine datei <code>.gitattributes</code> anlegen, die nur eine Zeile
+ ident
+enthält. Damit verhält sich <em>git</em> wie das alte <em>CVS</em> und setzt <strong>beim Download</strong> die Prüfsumme des letzten Commits auf dem Repository ein.
 ===Downloads===
 * Von der [https://logging.apache.org/log4j/2.x/download.html Apache-Dowload-Seite]:
 ** Apache Log4j 2 binary (zip):	apache-log4j-2.17.1-bin.zip mit der Prüfsummendatei apache-log4j-2.17.1-bin.zip.sha512
 ** Nach dem Download sollte <code>sha512sum apache-log4j-2.17.1-bin.zip</code> zur Zeit die Prüfsumme 60f52940...e87470ac ergeben.
+Das ZIP-Archiv sollte in einem temporären Verzeichnis entpackt werden. 
+* Update des lokalen git-Repositories von https://github.com/gfis/dbat mit:
+ cd ../dbat
+ git pull
+Dadurch werden u.a. die geänderten Quellprogramme geladen:
+  10341 Jan 28 16:04 CommandTokenizer.java
+  37563 Jan 28 16:04 RegressionTester.java
+  35578 Jan 28 16:04 URIReader.java
+  28195 Jan 28 16:04 BasePage.java
+   5052 Jan 28 16:04 ErrorServlet.java
+  46956 Jan 28 16:04 Configuration.java
+  35886 Jan 28 21:08 Dbat.java
+   4456 Jan 28 16:04 LDAPSearch.java
+   8109 Jan 28 16:04 PlaceholderList.java
+  92376 Jan 28 16:04 SQLAction.java
+ 110741 Jan 28 16:04 SpecificationHandler.java
+  23260 Jan 28 16:04 StaticMirror.java
+  34656 Jan 28 16:04 TableColumn.java
+  37478 Jan 28 22:42 TableMetaData.java
+  43735 Jan 28 16:04 BaseTable.java
+   7990 Jan 28 16:04 TableFactory.java
+   7859 Jan 28 16:04 TayloredTable.java
+   3212 Jan 28 16:04 ConfigurationPage.java
+  11490 Jan 28 16:04 ConsolePage.java
+  26299 Jan 28 16:04 DbatServlet.java
+   4384 Jan 28 16:04 HelpPage.java
+  20204 Jan 28 16:04 MorePage.java
+  29198 Jan 28 16:04 BaseRecord.java
+  92301 Jan 28 16:04 BaseTransformer.java
+  44381 Jan 28 16:04 ByteRecord.java
+  13800 Jan 28 16:04 CharRecord.java
+   7868 Jan 28 16:04 CharTransformer.java
+   8521 Jan 28 16:04 TeeFilter.java
+  12823 Jan 28 16:04 XMLTransformer.java
+  28802 Jan 28 16:04 XtransFactory.java
+   6436 Jan 28 16:04 LevelFilter.java
+
+===Verzeichnis <code>dbat/lib</code>===
+In diesem Verzeichnis 
+* wird die bisherige Datei <code>log4j-1.2.17.jar</code> gelöscht und 
+* durch die beiden Dateien <code>log4j-{api|core}-2.17.1.jar</code> aus dem heruntergeladenen ZIP-Archiv ersetzt.
+Achtung, leider sind die Versionsnummern verwechselbar: alt = 1.2.17, neu = 2.17.1 !
+Das lib-Verzeichnis hat zur Zeit folgenden Inhalt:
+        55.147 activation.jar
+       284.184 commons-codec-1.10.jar
+        70.282 commons-fileupload-1.3.2.jar
+       208.696 commons-io-2.5.jar
+        61.829 commons-logging-1.2.jar
+       301.873 log4j-api-2.17.1.jar
+     1.790.452 log4j-core-2.17.1.jar
+       587.708 mariadb-java-client-2.4.2.jar.nyi
+     1.267.297 mssql-jdbc-8.2.2.jre8.jar
+       732.657 mysql-connector-java-5.1.11-bin.jar
+     2.528.204 poi-3.14-20160307.jar
+     1.286.511 poi-ooxml-3.14-20160307.jar
+     5.919.795 poi-ooxml-schemas-3.14-20160307.jar
+           266 README.txt
+       192.629 serializer.jar
+       163.006 tomcat-dbcp.jar
+     2.730.866 xmlbeans-2.6.0.jar
+===<code>tomcat/openlib</code>===
+In gleicher Weise wird hier die alte <code>log4j-1.2.17.jar<code> durch die beiden neuen <code>log4j-{api|core}-2.17.1.jar</code> ersetzt.
 
 ===Konfiguration===
-Die Datei <code>dbat/etc/log4j2.properties</code> sollte wie folgt erstellt werden. Sie wird mit <code>ant dist</code> in <code>dbat.{jar|war|ear}</code> umkopiert und steht damit der Anwendung im Java-Klassenpfad zur Verfügung.
- # etc/log4j2.properties -> classpath
- # 2022-01-28, Georg Fischer
- log4j.rootCategory=info,console
- log4j.appender.console=org.apache.log4j.ConsoleAppender
- log4j.appender.console.target=System.out
- log4j.appender.console.immediateFlush=true
- log4j.appender.console.encoding=UTF-8
- #log4j.appender.console.threshold=info
- log4j.appender.console.layout=org.apache.log4j.PatternLayout
- log4j.appender.console.layout.conversionPattern=%d{yyyy-MM-dd'T'HH:mm:ss.SSSZ} %p %m%n
+Mitgeliefert wird eine XML-Konfigurationsdatei <code>dbat/etc/log4j2.xml</code>, die die Log-Meldungen auf STDOUT ausgibt. 
+Standardmäßig erscheinen die Meldungen damit in der Tomcat-Logdatei für STDOUT. 
+Mit einer Vielzahl von Optionen kann die Log-Ausgabe auf spezifische Dateien umgelenkt werden, und die Dateien können nach einer einstellbaren Zeit gelöscht werden.
 
-Auf <code>dbat/etc/log4j2.xml</code> steht eine XML-Konfigurationsdatei, mit der die Logdateien jeden Tag rotiert und nach 30 Tagen gelöscht werden.
-Am Anfang ist dort ist der richtige Ablageort für die Logdateien anzugeben:
-		&gt;Property name="basePath"&lt;C:/Program Files/Apache Software Foundation/Tomcat 9.0/logs&gt;/Property&lt;
-
+Die von log4j V1.x benutzte Konfigurationsdatei <code>dbat/etc/log4j.properties</code> wird nicht mehr benötigt und sollte gelöscht werden.
 
 === <code>dbat/build-import.xml, build.xml</code>===
-Die Datei <code>dbat/etc/log4j2.xml</code> muss in <code>dbat/build-import.xml</code> in den Klassenpfad kopiert werden. Dazu wird im Target <code>prepare</code> eine Zeile eingefügt:
-                &lt;include name="*.properties"/&gt;
-                &lt;include name="*.xml"/&lt;  &gt;!-- neue Zeile --&gt;
+Die Datei <code>dbat/etc/log4j2.xml</code> muss in <code>dbat/build-import.xml</code> in den Klassenpfad kopiert werden. 
+Dazu wird im Target <code>prepare</code> eine Zeile eingefügt:
+  ...
+  <include name="*.properties"/>
+  <include name="*.xml"/>  <!-- neue Zeile -->
+  ...
 
 Am Anfang von <code>build-import.xml</code> sollte die JDK-Version auf 1.8 eingestellt werden:
-    &lt;property name="jdk.version"        value="1.8" /&gt;
+  <property name="jdk.version"        value="1.8" />
+
+=== Recompile ===
+Nach diesen Vorbereitungen kann die Anwendung neu erstellt und deployed werden:
+ ant deploy
+
+=== Regressionstests ===
+Datum und Uhrzeit in den Fehlermeldungen von <em>log4j2</em> wechseln bei jedem Test. 
+In code>test/regression.properties</code> muss deshalb am Ende ein weiteres Muster (2 Zeilen) eingefügt werden:
+ ...
+ #------------------
+ (C\:)?\/var\/lib\/tomcat\d*
+ x\:\/var\/lib\/tomcat
+ #------------------
+ \d{4}\-\d{2}\-\d{2}T\d{2}\:\d{2}\:\d{2}\.\d+\+\d+
+ yyyy-mm-ddThh:mm:ss.sss+zzzz
+
+Mit <code>make</code> im Dbat-Hauptverzeichnis werden alle Regressionstests durchgeführt. 
+Das Ergebnis steht in <code>test/regression_mysql.log</code>. Am Schluss erscheint eine Übersicht:
+    0 tests recreated,
+    0 tests FAILED,
+  342 tests passed in 92242 ms
+ grep FAILED test/regression_mysql.log
+    0 tests FAILED,
 

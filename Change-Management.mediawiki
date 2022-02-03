@@ -5,13 +5,10 @@ A change has a unique identifier <code>#nnnnc</code> with a sequential number ''
 
 Below there is a list of the modifications (top = latest) with references to the commit checksum (first 7 of 40 digits)
 in the [https://github.com/gfis/dbat/commits/master githib commit history].
-==Open==
-These changes will be implemented in the future:
-* #1038B the user should be able to enter null values in dbiv forms, and insert/update them into the target table (2014-11-07, bald)
-* ä1037C dbiv recognition in the servlet should depend on the root element name of the source specification (2014-11-06, bald)
-* #1021E New pseudo attribute values &quot;attr&quot;, &quot;parm&quot; (in addition to &quot;image&quot; and &quot;style&quot;) (2013-01-14, Gfis)
-==Closed==
-These changes were released with <code>git commit</code>.
+
+====2021-06-24: 05a92c5====
+* #C     label2= span2=
+...
 ====2018-01-15====
 * #1061C The SQL Console window (linked in MorePage) is accessible only for those connections which are enabled by a new environment variable <code>console=connid:{none|select|update}</code> in <code>etc/META-INF/context.xml</code> (c.f. <code>sample_context.xml</code>). For <code>connid:select</code>, the DB connection is temporarily set to read-only, and any UPDATE/DELETE/CREATE/ALTER etc. will fail (if the JDBC driver supports read-only connections).
 * #1060E The servlet recognizes the hidden parameter &quot;&view=config&quot; which shows the values of most configuration parameters.
@@ -93,6 +90,11 @@ These changes were released with <code>git commit</code>.
 * #1001B The list of format codes in the help page shows <code>null</code> instead of the format description text. (2012-11-22, Gfis)
 * #1005E Testcases TN1, TN2, TN3 for table names in output, H03, H04 for web help page. (2012-11-22, Gfis)
 
+==Open==
+These changes will be implemented in the future:
+* #1038B the user should be able to enter null values in dbiv forms, and insert/update them into the target table (2014-11-07, bald)
+* ä1037C dbiv recognition in the servlet should depend on the root element name of the source specification (2014-11-06, bald)
+* #1021E New pseudo attribute values &quot;attr&quot;, &quot;parm&quot; (in addition to &quot;image&quot; and &quot;style&quot;) (2013-01-14, Gfis)
 ==Postponed==
 These changes can be implemented, but the time horizon is unspecified.
 * #1002E The list of format codes in the help page should be alphabetically ordered (in constructor TableFactory()). (2012-11-22, Gfis)
