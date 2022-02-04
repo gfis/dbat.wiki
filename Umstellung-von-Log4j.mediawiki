@@ -3,20 +3,22 @@ Diese Komponente ist zwar von den aktuellen Sicherheitsproblemen in dem neuen lo
 aber die alte V1.2x wird nicht mehr gewartet, und es gibt in dieser Version andere Sicherheitsmängel. 
 Das Softwarepaket Dbat und alle benutzen Unterpakete (common, xtrans) werden deshalb im Februar 2022 auf die neueste Version log4j V2.17 umgestellt.
 
-===Versionierung - git checksum===
-Damit in allen neuen Quellen die git(hub)-Prüfsumme hinter $Id ... $ eingesetzt wird, muss man im Hauptverzeichnis des Windows-Users
-eine datei <code>.gitattributes</code> anlegen, die nur eine Zeile
+===Versionierung der Quellen===
+Damit in allen neu geladenen Quellen die git(hub)-Prüfsumme ''der Datei'' hinter <code>$Id ... $</code> eingesetzt wird, sollte man im Hauptverzeichnis des Windows-Users
+eine Datei <code>.gitattributes</code> anlegen, die nur eine Zeile
  ident
-enthält. Damit verhält sich <em>git</em> wie das alte <em>CVS</em> und setzt <strong>beim Download</strong> die Prüfsumme des letzten Commits auf dem Repository ein.
+enthält. Damit verhält sich <em>git</em> wie das alte ''CVS'' bzw. ''subversion'' 
+und setzt (nur) '''beim Download''' die Prüfsumme des letzten Commits auf dem Repository ein.
+Die Datei <code>.gitattributes</code> wirkt auf alle git-Repositories des Benutzers (vgl. man gitattributes).
 ===Downloads===
 * Von der [https://logging.apache.org/log4j/2.x/download.html Apache-Dowload-Seite]:
 ** Apache Log4j 2 binary (zip):	apache-log4j-2.17.1-bin.zip mit der Prüfsummendatei apache-log4j-2.17.1-bin.zip.sha512
-** Nach dem Download sollte <code>sha512sum apache-log4j-2.17.1-bin.zip</code> zur Zeit die Prüfsumme 60f52940...e87470ac ergeben.
+** Nach dem Download sollte <code>sha512sum apache-log4j-2.17.1-bin.zip</code> zur Zeit die Prüfsumme <code>60f52940...e87470ac</code> ergeben.
 Das ZIP-Archiv sollte in einem temporären Verzeichnis entpackt werden. 
-* Update des lokalen git-Repositories von https://github.com/gfis/dbat mit:
+* Update des lokalen git-Repositories von [https://github.com/gfis/dbat https://github.com/gfis/dbat] mit:
  cd ../dbat
  git pull
-Dadurch werden u.a. die geänderten Quellprogramme geladen:
+Dadurch werden u.a. die von der log4j2-Umstellung betroffenen/geänderten Quellprogramme geladen:
   10341 Jan 28 16:04 CommandTokenizer.java
   37563 Jan 28 16:04 RegressionTester.java
   35578 Jan 28 16:04 URIReader.java
@@ -48,7 +50,6 @@ Dadurch werden u.a. die geänderten Quellprogramme geladen:
   12823 Jan 28 16:04 XMLTransformer.java
   28802 Jan 28 16:04 XtransFactory.java
    6436 Jan 28 16:04 LevelFilter.java
-
 ===Verzeichnis <code>dbat/lib</code>===
 In diesem Verzeichnis 
 * wird die bisherige Datei <code>log4j-1.2.17.jar</code> gelöscht und 
@@ -90,9 +91,27 @@ Dazu wird im Target <code>prepare</code> eine Zeile eingefügt:
   <include name="*.xml"/>  <!-- neue Zeile -->
   ...
 
+===Versionierung der Applikation===
 Am Anfang von <code>build-import.xml</code> sollte die JDK-Version auf 1.8 eingestellt werden:
   <property name="jdk.version"        value="1.8" />
 
+Die Bestimnung und Ausgabe der Versionsnummer wurde geändert. 
+Es gibt ein neues Skript </code>dbat/etc/util/update_version.pl</code>, 
+das in der ant-Task <code>manifest</code> von <code>build-import.xml</code> gerufen wird und '''3 Bestandteile''' in 
+die Datei <code>dbat/etc/build.number</code> schreibt:
+# Vnn - die "major version" nn wird vom Hersteller in dem Skript manuell hochgezählt (Historie)
+# .cccc - die ersten 4 Zeichen des Hashs von <code>https/github.com/gfis/dbat</code> (Repository-Bezug)
+# /yyyy-mm-tt - das lokale Compile-Datum
+Diese Bestandteile landen in <code>etc/META-INF/MANIFEST.MF</code>. 
+Das Manifest in der jar/war/ear-Datei wird dynamisch von <code>org.teherba.common.web.MetaInfPage</code> ausgelesen, 
+und damit wird der Versionsstring erzeugt, z.B.:
+  Dbat V12.7058/2022-02-04 - DataBase Application Tool
+Die Version sieht man in der Kommandozeilenversion mit <code>java -jar dist/dbat.jar -h</code> 
+und in der Web-Applikation auf der Seite <code>http://localhost:8080/dbat/servlet?view=help</code> sowie <code>http://localhost:8080/dbat/servlet?view=manifest</code>
+
+In <code>build-import.xml</code> bzw. in dem lokalen Äquivalent sind zusammengefasst folgende Änderungen nötig:
+* in der Task <code>prepare</code> das 1. Element <code>propertyfile file="build.number" ...</code> ganz löschen,
+* die Task <code>manifest</code> ganz ersetzen.
 === Recompile ===
 Nach diesen Vorbereitungen kann die Anwendung neu erstellt und deployed werden:
  ant deploy
@@ -115,4 +134,5 @@ Das Ergebnis steht in <code>test/regression_mysql.log</code>. Am Schluss erschei
   342 tests passed in 92242 ms
  grep FAILED test/regression_mysql.log
     0 tests FAILED,
-
+===Stand===
+2022-02-04, Georg Fischer
