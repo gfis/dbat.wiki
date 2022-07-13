@@ -29,6 +29,8 @@ The following components are recommended for a recompilation:
      root@dubhe:/etc/mysql/mysql.conf.d# cat ansi.cnf 
      [mysqld] 
      sql_mode=PIPES_AS_CONCAT
+Alternatively you can set the following options in <code>my.ini</code> in the <code>mysqld</code> section:
+ sql_mode=NO_ZERO_IN_DATE,NO_ZERO_DATE,NO_ENGINE_SUBSTITUTION,ANSI
 # Set the working directory one level above the desired dbat location (for example <code>../gfis/work/gits</code>) and then run <code>git clone https://github.com/gfis/dbat</code> in order to obtain the Dbat development file tree in <code>../gfis/work/gits/dbat</code>.
 # [http://www.teherba.org/index.php/Installation_Guide#Apache_Tomcat Prepare Tomcat] to use a directory <code>tomcat/openlib</code>with JAR files shared by several web applications.
 # Download the additional libraries into <code>dbat/lib</code> as mentioned under [http://www.teherba.org/index.php/Dependencies Dependencies].
