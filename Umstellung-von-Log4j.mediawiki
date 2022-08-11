@@ -136,3 +136,17 @@ Das Ergebnis steht in <code>test/regression_mysql.log</code>. Am Schluss erschei
     0 tests FAILED,
 ===Stand===
 2022-02-04, Georg Fischer
+
+===log4j Startup/Shutdown im Web-Container (2022-08-11)===
+Unter Tomcat müssen zwei zusätzliche Schritte unternommen werden:
+# Eine zur Version passende <code>log4j-web-2.17.0.jar</code> muss in <code>tomcat/openlib</code> kopiert werden.
+# In <code>conf/catalina.properties</code> muss die Zeile für <code>log4j</code> gelöscht werden:
+ tomcat.util.scan.StandardJarScanFilter.jarsToSkip=\
+ annotations-api.jar,\
+ ant-junit*.jar,\
+ ...
+ junit.jar,\
+ log4j*.jar,\    <== löschen!
+ mail*.jar,\
+ ...
+
